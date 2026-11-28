@@ -14,6 +14,8 @@ extends Node3D
 		radius = value
 		$Light.omni_range = value
 		$LightArea/CollisionShape3D.shape.radius = value
+@export var light_up_delay: float = .8
+@export var lightable_by_player: bool = false
 @export_tool_button("Make unique") var make_unique_action = make_unique 
 func make_unique() -> void:
 	_enter_tree()
@@ -29,7 +31,7 @@ func light_up(instant: bool) -> void:
 	lightened = true
 	
 	$Light.light_energy = 0.
-	if not instant: await get_tree().create_timer(.8).timeout
+	if not instant: await get_tree().create_timer(light_up_delay).timeout
 	var tween = get_tree().create_tween()
 	tween.tween_property($Light, "light_energy", energy, .5)
 	light_other_lamps()
