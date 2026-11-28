@@ -123,18 +123,28 @@ misturar lógicas concorrentes.
 Para que os comandos acompanhem o ponto de vista isométrico mesmo durante a rotação livre da
 câmera em {\boldmath $360^\circ$}, a entrada direcional lida do teclado ou do controle é
 rotacionada de acordo com a orientação atual do pivô da câmera e convertida para a direção no
-mundo. Em seguida, essa direção passa por uma interpolação contínua ajustada ao tempo de quadro
-(\textbf{\textit{lerpfd}}), suavizando mudanças bruscas de trajetória e mantendo a resposta
-consistente em diferentes taxas de quadros, respeitando também situações em que o controle é
-bloqueado pelo sistema.
+mundo. Em seguida, essa direção passa por uma função própria de interpolação ajustada ao tempo
+de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do projeto a partir da
+formulação exponencial popularizada por Freya Holmér (cuja palestra pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken}), com
+suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
+padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
+diferentes taxas de quadros.
 
-%TODO: ser mais especifico do porque usamos lerpfd e nao lerp
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{lerp_vs_lerpfd_pt}
+	\caption{Comparação entre a função nativa da Godot e a implementada no projeto.}\label{fig:lerp}
+\end{figure}
+
+Diferente do \textit{lerp} (interpolação linear multiplicada pela variação de tempo a cada quadro),
+a \textit{lerpfd} é definida por $b + (a - b)e^{-k\,\Delta t}$. Com essa formulação exponencial dependente do intervalo de tempo,
+a suavização da trajetória permanece consistente em diferentes aparelhos ou condições.
 
 No deslocamento horizontal, o comportamento varia conforme os comandos do jogador e a velocidade
 atual do personagem. Quando o usuário pressiona uma tecla referente a alguma direção,
 o jogador desloca-se na velocidade base ou em velocidade dobrada quando está correndo, e quando nenhuma tecla
 está sendo pressionada, se o jogador estava em movimento é aplicado um atrito correspondente, parando-o de forma suave.
-Caso o personagem esteja acima da referência de velocidade de corrida, significa que está no meio de um
+Caso o personagem esteja acima do dobro da velocidade de referência do movimento atual, como ocorre em um
 `lançamento' ou deslize, então aplica-se uma desaceleração gradual mais fraca do que o atrito comum ao andar/correr ---
 preservando o momento por mais tempo ao invés de cortá-lo instantâneamente --- enquanto a orientação
 visual do modelo acompanha a direção de movimento (e a normal da superfície durante o deslize).
