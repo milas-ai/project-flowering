@@ -155,3 +155,8 @@ inclinadas. No deslize, o personagem ganha velocidade ao longo da direção de d
 um limite máximo, pode ajustar lateralmente sua trajetória conforme o comando direcional e conta
 com uma pequena janela de tolerância ao sair da inclinação para evitar quedas ou transições
 indevidas entre a rampa e o piso plano.
+
+Para preservar a dinamicidade do deslocamento, as componentes de velocidade do personagem são
+mantidas durante as transições entre ações, evitando paradas bruscas ou inconsistência de
+movimentação. A organização dos comportamentos e das transições por meio de uma máquina de estados será
+detalhada na seção a seguir.
