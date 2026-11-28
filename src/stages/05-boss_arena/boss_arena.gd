@@ -3,7 +3,7 @@ extends BaseStage
 
 var hole_markers: Array[Marker3D]
 var web_entrance: Array[MeshInstance3D]
-var _player_on_center_area: bool = false
+var player_on_center_area: bool = false
 
 @onready var player: Player
 @onready var boss: Boss = $BossComponents/Boss
@@ -56,10 +56,7 @@ func drop_stone(drop_position: Vector3) -> void:
 
 func stomp(spider_leg: SpiderLeg, spot_light: SpotLight3D, stomp_position: Vector3, leg_angle: float, warm_up_time: float = BaseStat.BOSS.STOMP_WARMUP_TIME) -> void:
 	spider_leg.process_mode = Node3D.PROCESS_MODE_INHERIT
-	spider_leg.position = stomp_position
-	spider_leg.rotation.y = leg_angle
-	await spider_leg.reset()
-	spider_leg.show()
+	spider_leg.reset()
 
 	spot_light.position.x = stomp_position.x
 	spot_light.position.z = stomp_position.z
@@ -68,6 +65,9 @@ func stomp(spider_leg: SpiderLeg, spot_light: SpotLight3D, stomp_position: Vecto
 	tween.tween_property(spot_light, "position:y", 6.67, warm_up_time)
 	await tween.finished
 	
+	spider_leg.position = stomp_position
+	spider_leg.rotation.y = leg_angle
+	spider_leg.show()
 	spider_leg.stomp()
 	await get_tree().create_timer(0.27).timeout
 	ParticleSystem.play(ParticleID.RAISE_DUST, stomp_position + Vector3.UP * 0.25)
@@ -113,30 +113,12 @@ func _start_boss_fight() -> void:
 	stomp(spider_leg_side, stomp_light_side, demo_stomp_marker.global_position, PI/2 - angle, 1.0)
 
 
-func _pick_random_close_angle() -> float:
-	var player_position: Vector3 = player.global_transform.origin
-	var _player_quarter: int
-	
-	if player_position.x > 0:
-		if player_position.z > 0:
-			_player_quarter = 1
-		else:
-			_player_quarter = 4
-	else:
-		if player_position.z > 0:
-			_player_quarter = 2
-		else:
-			_player_quarter = 3
-
-	return (PI / 2) * randf_range(_player_quarter - 1, _player_quarter)
-
-
 func _on_center_area_body_entered(_body: Node3D) -> void:
-	_player_on_center_area = true
+	player_on_center_area = true
 
 
 func _on_center_area_body_exited(_body: Node3D) -> void:
-	_player_on_center_area = false
+	player_on_center_area = false
 
 
 func _on_spider_leg_smashed_stone() -> void:
