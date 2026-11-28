@@ -1,4 +1,5 @@
 @tool
+class_name Lamp
 extends Node3D
 
 @export var energy: float = 6.:

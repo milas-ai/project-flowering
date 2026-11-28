@@ -11,6 +11,7 @@ func enter() -> void:
 		if entity.collision_layer & LayerBitmask.ENEMY:
 			entity.apply_stun()
 		if entity.collision_layer & LayerBitmask.LIGHTABLE:
+			if entity is Lamp and not entity.lightable_by_player: return
 			entity.light_up(true)
 	
 	get_tree().create_timer(0.8).timeout.connect(
