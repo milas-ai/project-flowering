@@ -31,7 +31,7 @@ func light_up(instant: bool) -> void:
 	$Light.light_energy = 0.
 	if not instant: await get_tree().create_timer(.8).timeout
 	var tween = get_tree().create_tween()
-	tween.tween_property($Light, "light_energy", 6., .5)
+	tween.tween_property($Light, "light_energy", energy, .5)
 	light_other_lamps()
 
 func light_other_lamps() -> void:
