@@ -21,6 +21,7 @@ func create_fog_volume() -> void:
 	self.add_child(fog_volume)
 	fog_volume.size = collision_shape.shape.size
 	fog_volume.position = collision_shape.position
+	fog_volume.rotation = collision_shape.rotation
 
 func light_up(_instant: bool) -> void:
 	var children: Array[Node] = get_children()
