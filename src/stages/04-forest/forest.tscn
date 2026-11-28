@@ -100,6 +100,9 @@ data = PackedVector3Array(-12.5, 6.5425, 15, 12.5, 6.5425, 15, -12.5, -6.5425, 1
 [sub_resource type="BoxShape3D" id="BoxShape3D_abukt"]
 size = Vector3(32.48242, 16.76535, 31.561523)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2qcf"]
+size = Vector3(7.7646484, 7.989258, 10.058838)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_kgtat"]
 size = Vector3(18.661133, 14.659668, 24)
 
@@ -180,7 +183,7 @@ directional_shadow_max_distance = 8192.0
 visible = false
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -96.4458, 9.196365, -93.039406)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -58.696068, 9.196365, -10.722916)
 visible = false
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
@@ -771,6 +774,130 @@ radius = 7.485
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section2" unique_id=1153710746]
 transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.9201722, -54.847603, 7.882675, 10.690287)
 shape = SubResource("BoxShape3D_abukt")
+
+[node name="Section3" type="StaticBody3D" parent="StageTerrain/SectionMaze" unique_id=1828307561 node_paths=PackedStringArray("fog_volume")]
+script = ExtResource("10_wp64i")
+fog_volume = NodePath("FogVolume")
+
+[node name="Ground" type="Node3D" parent="StageTerrain/SectionMaze/Section3" unique_id=1171400718]
+transform = Transform3D(-0.37305343, 0, -0.92780983, 0, 1, 0, 0.92780983, 0, -0.37305343, -63.974136, -1.9073486e-06, 50.862366)
+
+[node name="Rock" type="MeshInstance3D" parent="StageTerrain/SectionMaze/Section3/Ground" unique_id=667443771]
+transform = Transform3D(1.0000006, 0, -1.7881393e-07, 0, 1, 0, 1.7881393e-07, 0, 1.0000006, -11.223164, -1.7453642, 6.3771057)
+mesh = SubResource("BoxMesh_abukt")
+surface_material_override/0 = ExtResource("12_ku7og")
+
+[node name="GrassGround" type="MeshInstance3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock" unique_id=974761669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.543364, 0)
+mesh = SubResource("PlaneMesh_ku7og")
+surface_material_override/0 = ExtResource("12_ux8ks")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock/GrassGround" unique_id=694029427]
+material_override = ExtResource("18_h03wj")
+multimesh = SubResource("MultiMesh_yqh5f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock/GrassGround/MultiMeshInstance3D" unique_id=1931200950]
+visible = false
+mesh = SubResource("QuadMesh_abukt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock" unique_id=1227506307]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock/StaticBody3D" unique_id=1418897745]
+shape = SubResource("ConcavePolygonShape3D_4nlgn")
+
+[node name="Walls" type="Node3D" parent="StageTerrain/SectionMaze/Section3" unique_id=261088468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4832153)
+
+[node name="Wall52" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1110275272 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.3925773, 0, 0.91971934, 0, 1.7558181, 0, -0.91971934, 0, 0.3925773, -53.13156, 8.299149, 45.858692)
+
+[node name="Wall53" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=2017985404 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.33894566, 0, -0.940806, 0, 1.7558181, 0, 0.940806, 0, -0.33894566, -55.048706, 8.299149, 51.21747)
+
+[node name="Wall54" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1421436894 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.34953368, 0, -0.9369239, 0, 1.7558179, 0, 0.9369239, 0, -0.34953368, -48.17636, 8.711803, 33.044872)
+
+[node name="Wall48" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=2008391909 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.9521768, 0, 0.30554754, 0, 1.7558181, 0, -0.30554754, 0, -0.9521768, -59.934402, 8.711803, 31.537483)
+
+[node name="Wall43" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=95533876 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -80.691864, 8.299149, 43.71085)
+
+[node name="Wall46" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=133454754 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -65.83294, 8.299149, 29.412867)
+
+[node name="Wall45" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=584508847 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.4003264, 0, -0.9163731, 0, 1.7558182, 0, 0.9163731, 0, -0.4003264, -67.28081, 8.299149, 37.409355)
+
+[node name="Wall33" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1482273217 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.9299053, 0, -0.36779904, 0, 1.7558181, 0, 0.36779904, 0, 0.9299053, -64.75949, 8.711803, 50.328175)
+
+[node name="Wall34" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=353692217 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.92990535, 0, 0.36779892, 0, 1.7558181, 0, -0.36779892, 0, -0.92990535, -58.996696, 8.711803, 52.302464)
+
+[node name="Wall41" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=796946652 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.92990535, 0, 0.36779892, 0, 1.7558181, 0, -0.36779892, 0, -0.92990535, -71.168564, 8.711803, 39.68799)
+
+[node name="Wall44" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=886979008 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.9299054, 0, -0.36779884, 0, 1.7558181, 0, 0.36779884, 0, 0.9299054, -65.40852, 8.711803, 41.87567)
+
+[node name="Wall36" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=368427917 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.9299054, 0, -0.36779884, 0, 1.7558181, 0, 0.36779884, 0, 0.9299054, -70.04473, 8.711803, 48.223984)
+
+[node name="Wall35" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1309451213 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.92990535, 0, 0.36779892, 0, 1.7558181, 0, -0.36779892, 0, -0.92990535, -59.389763, 8.711803, 38.287388)
+
+[node name="Wall51" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1087892842 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.39107746, 0, -0.9203578, 0, 1.7558181, 0, 0.9203578, 0, -0.39107746, -68.70677, 8.299149, 26.30151)
+
+[node name="Wall50" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1757417415 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.9494018, 0, -0.31406412, 0, 1.7558179, 0, 0.31406412, 0, 0.9494018, -48.823162, 8.711803, 29.446606)
+
+[node name="Wall11" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1186762300 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.9113004, 0, -0.41174212, 0, 1.7558181, 0, 0.41174212, 0, 0.9113004, -70.003555, 8.299149, 21.20562)
+
+[node name="Wall13" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=200768423 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -55.184883, 8.299149, 26.85262)
+
+[node name="Wall14" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=231701713 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -74.8029, 8.299149, 46.26413)
+
+[node name="Wall17" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=895735020 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.4069036, 0, 0.9134714, 0, 1.7558181, 0, -0.9134714, 0, 0.4069036, -75.24136, 8.299149, 21.501995)
+
+[node name="Wall23" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=2104207525 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.41896158, 0, -0.9080043, 0, 1.7558181, 0, 0.9080043, 0, -0.41896158, -80.65584, 8.299149, 34.211548)
+
+[node name="Wall24" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1234540911 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.3764325, 0, 0.9264442, 0, 1.7558181, 0, -0.9264442, 0, 0.3764325, -83.15291, 8.711803, 40.052895)
+
+[node name="Wall37" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=197496160 instance=ExtResource("17_vchs0")]
+transform = Transform3D(-0.41896158, 0, -0.9080043, 0, 1.7558181, 0, 0.9080043, 0, -0.41896158, -80.65584, 8.299149, 34.211548)
+
+[node name="Wall25" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1209645489 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(-0.37643245, 0, -0.9264442, 0, 1.7558179, 0, 0.9264442, 0, -0.37643245, -70.82983, 8.711803, 30.891949)
+
+[node name="Wall39" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=537147701 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.41896152, 0, 0.9080043, 0, 1.7558181, 0, -0.9080043, 0, 0.41896152, -73.3269, 8.299149, 36.733295)
+
+[node name="Wall38" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1603972317 instance=ExtResource("18_3uu5s")]
+transform = Transform3D(0.3764325, 0, 0.9264442, 0, 1.7558181, 0, -0.9264442, 0, 0.3764325, -83.15291, 8.711803, 40.052895)
+
+[node name="Wall42" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=1299388522 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.33768767, 0, 0.9412583, 0, 1.7558184, 0, -0.9412583, 0, 0.33768767, -50.663563, 8.299149, 39.43574)
+
+[node name="Wall40" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=949129990 instance=ExtResource("17_vchs0")]
+transform = Transform3D(0.39260313, 0, 0.919708, 0, 1.7558181, 0, -0.919708, 0, 0.39260313, -57.65812, 8.299149, 34.6453)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section3" unique_id=1763611441]
+transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.9201722, -76.36617, 7.882675, 9.59404)
+shape = SubResource("BoxShape3D_e2qcf")
+
+[node name="FogVolume" type="FogVolume" parent="StageTerrain/SectionMaze/Section3" unique_id=1138824356]
+transform = Transform3D(0.93092686, 0, -0.3652057, 0, 1, 0, 0.3652057, 0, 0.93092686, -65.65621, 5.6503983, 38.466812)
+size = Vector3(33.002136, 19.580078, 29.468811)
 
 [node name="SectionItem" type="Node3D" parent="StageTerrain" unique_id=1184706310]
 
