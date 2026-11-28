@@ -1,8 +1,7 @@
 extends StaticBody3D
 
 @export var fog_color: Color = Color(0.18, 0.137, 0.176, 1.0)
-
-var fog_volume: FogVolume
+@export var fog_volume: FogVolume
 
 
 func _ready() -> void:
@@ -13,10 +12,17 @@ func _ready() -> void:
 	create_fog_volume()
 
 func create_fog_volume() -> void:
-	var collision_shape: CollisionShape3D = find_children("*", "CollisionShape3D", false, false)[0]
 	var fog_mat := FogMaterial.new()
-	fog_volume = FogVolume.new()
 	fog_mat.emission = fog_color
+	
+	# extistent fog volume
+	if fog_volume != null:
+		fog_volume.material = fog_mat
+		return
+	
+	# no fog volume
+	var collision_shape: CollisionShape3D = find_children("*", "CollisionShape3D", false, false)[0]
+	fog_volume = FogVolume.new()
 	fog_volume.material = fog_mat
 	self.add_child(fog_volume)
 	fog_volume.size = collision_shape.shape.size
