@@ -2,6 +2,7 @@ extends BaseStage
 
 
 var hole_markers: Array[Marker3D]
+var web_entrance: Array[MeshInstance3D]
 var _player_on_center_area: bool = false
 
 @onready var player: Player
@@ -10,6 +11,8 @@ var _player_on_center_area: bool = false
 @onready var spider_leg_side: SpiderLeg = $BossComponents/SpiderLegSide
 @onready var stomp_light_center: SpotLight3D = $BossComponents/StompLightCenter
 @onready var stomp_light_side: SpotLight3D = $BossComponents/StompLightSide
+@onready var transition_area: TransitionArea = $TransitionArea
+@onready var door_wall: StaticBody3D = %DoorCollision
 @onready var _state_machine: StateMachine = $StateMachine
 @onready var _stone_scene: PackedScene = preload(SceneUID.ENTITIES.BOSS_ARENA_STONE)
 @onready var _stone_fall_protection_box: StaticBody3D = %StoneFallProtectionBox
@@ -18,11 +21,18 @@ var _player_on_center_area: bool = false
 func _ready() -> void:
 	super._ready()
 	player = _main_game.player
+	
 	hole_markers = [
 		$Markers/HoleMarker,
 		$Markers/HoleMarker2,
 		$Markers/HoleMarker3,
 		$Markers/HoleMarker4
+	]
+
+	web_entrance = [
+		%WebEntrance,
+		%WebEntrance2,
+		%WebEntrance3
 	]
 
 	spider_leg_center.smashed_stone.connect(_on_spider_leg_smashed_stone)
@@ -73,7 +83,7 @@ func _on_door_closing_area_body_entered(_body: Node3D) -> void:
 
 func _close_door() -> void:
 	%DoorClosingArea.process_mode = Node3D.PROCESS_MODE_DISABLED
-	%DoorCollision.process_mode = Node3D.PROCESS_MODE_INHERIT
+	door_wall.process_mode = Node3D.PROCESS_MODE_INHERIT
 
 	var spawned_bullet: WebShot = boss.web_shot_scene.instantiate()
 	spawned_bullet.collision_mask = LayerBitmask.WORLD
@@ -86,9 +96,8 @@ func _close_door() -> void:
 
 
 func _on_door_closing_shot_collided() -> void:
-	%WebEntrance.show()
-	%WebEntrance2.show()
-	%WebEntrance3.show()
+	for web in web_entrance:
+		web.show()
 	_start_boss_fight()
 
 
