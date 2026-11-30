@@ -146,30 +146,21 @@
 	aguardam para celebrar a vitória, concluindo a narrativa do jogo.
 }
 
-\posterbox[adjusted title = Examples of pangrams (half width)]
-          {below=game, column=1, span=6, rowspan=1.115}{
+
+\posterbox[adjusted title = A Table (one third width),
+					top=.5\baselineskip, bottom=.5\baselineskip]
+					{name=tablebox, between=game and footerbox, column=1, span=4}{
 
 }
 
-% \posterbox[adjusted title = The IME/USP logo (half width)]
-%           {name=halflogo, below=context,
-%            column=7, span=6, rowspan=2.1}{
 
-% }
-
-\posterbox[adjusted title = Bibli (assimetrical
-           columns -- two thirds width), smallmargins]
-          {name=bibbox, between=game and footerbox, column=1, span=8}{
+\posterbox[adjusted title = Referências, smallmargins]
+          {name=bibbox, between=game and footerbox, column=5, span=8}{
 
     \nocite{*}
     \printbibliography
 }
 
-\posterbox[adjusted title = A Table (one third width),
-          top=.5\baselineskip, bottom=.5\baselineskip]
-          {name=tablebox, between=game and footerbox, column=9, span=4}{
-
-}
 
 \end{tcbposter}
 
