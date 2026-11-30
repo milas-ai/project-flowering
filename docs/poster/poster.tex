@@ -127,8 +127,7 @@
 
 %  Context box
 \posterbox[adjusted title = Contexto, smallmargins]
-					{name=context, below=titlebox, column=1, span=12}{
-	\small
+					{name=context, below=titlebox, column=1, span=7, rowspan=2.41}{
 	Desde a criação do primeiro computador capaz de exibir imagens gráficas em um monitor de tubo de raios catódicos,
 	a Computação Gráfica se tornou uma área de estudo explorada em diversos campos do conhecimento, sendo utilizada, por exemplo, para
 	simulações físicas ou para o cálculo de interações da luz com diferentes materiais e geometrias. Nesse contexto, a computação gráfica e os jogos
@@ -141,25 +140,8 @@
 }
 
 
-% \posterbox[adjusted title = Jogo, smallmargins]
-%           {name=game, below=context, column=1, span=12}{
-% 	\small
-% 	O jogo é dividido em seis fases: Prólogo, Montanha, Caverna, Floresta, Chefe e Epílogo. No Prólogo, apresenta-se a premissa narrativa na
-% 	qual o protagonista se despede de seus companheiros e parte de sua vila para recuperar a primavera, que foi roubada por uma aranha gigante. Visualmente, esse estágio inicial
-% 	é caracterizado por uma ambientação com árvores secas e vegetação sem vida. Na segunda fase, a Montanha, o jogador enfrenta besouros que
-% 	atacam à distância e adquire uma tampa, item que habilita as mecânicas de defesa e deslizamento em superfícies íngremes. Na Caverna, os
-% 	inimigos introduzidos são as formigas, que atacam corpo a corpo. Nesse estágio, a obtenção da espada permite ao jogador contra-atacar e
-% 	empurrar objetos no cenário para desbloquear passagens. Ao avançar para a Floresta, introduzem-se os tatus-bolinha --- inimigos que rolam
-% 	em direção ao personagem e explodem --- e o vaga-lume, item utilizado para atordoar adversários e explorar as explosões dos tatus de forma
-% 	estratégica. Ao final da Floresta, uma árvore gigante serve de transição para a quinta fase, a batalha contra o chefe final. Nesse confronto
-% 	contra a Aranha Gigante, exige-se que o jogador combine todas as mecânicas adquiridas ao longo da jornada para derrotá-la. Por fim, no
-% 	Epílogo, o protagonista retorna à vila --- cuja ambientação passa a exibir vegetação florida e árvores vivas ---, onde seus companheiros o
-% 	aguardam para celebrar a vitória, concluindo a narrativa do jogo.
-%}
-
-
 \posterbox[adjusted title = Isometria, smallmargins]
-			{name=isometric, below=context, column=1, span=4}{
+			{name=isometric, below=titlebox, column=8, span=5}{
 	{\centering
 	\roundimg{\includegraphics[width=0.95\linewidth]{outline-compairson}}\par}
 	\vspace{0.2\baselineskip}
@@ -172,13 +154,19 @@
 }
 
 
-\posterbox[adjusted title = Referências, smallmargins]
-          {name=bibbox, below=context, column=5, span=8}{
-
-    \nocite{*}
-    \printbibliography
+\posterbox[adjusted title = Resultados, smallmargins]
+          {name=results, below=context, column=1, span=12}{
 }
 
+\posterbox[adjusted title = Conclusão, smallmargins]
+					{name=conclusion, between=results and footerbox, column=1, span=9}{
+}
+
+\posterbox[adjusted title = Site do projeto, smallmargins]
+					{name=qrcode, between=results and footerbox, column=10, span=3}{
+	% \centering
+	% \includegraphics[width=0.8\linewidth]{site-qrcode}
+}
 
 \end{tcbposter}
 
