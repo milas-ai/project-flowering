@@ -53,6 +53,17 @@
   },
 }
 
+\newtcbox{\roundimg}[1][]{
+  enhanced,
+  clip upper,
+  arc = 3mm,
+  rounded corners = all,
+  boxsep = 0pt,
+  left = 0pt, right = 0pt, top = 0pt, bottom = 0pt,
+  frame hidden,
+  #1
+}
+
 \addbibresource{poster.bib}
 
 \begin{document}
@@ -93,14 +104,14 @@
     \begin{minipage}[c]{0.11\textwidth}
       \centering
       \includegraphics[width=\linewidth]{project-flowering-logo}
-    \end{minipage}%
+    \end{minipage}
     \hfill
     \begin{minipage}[c]{0.86\textwidth}
       \evenRaggedRight
 				Aplicações de Computação Gráfica na\\
 				construção de visuais estilizados, level\\
 				design e jogabilidade para um jogo 3D
-		\end{minipage}%
+		\end{minipage}
 }
 
 \posterbox[footerbox, enlarge top by = 12mm]{name=footerbox, above=bottom, column=1, span=12}{
@@ -149,7 +160,12 @@
 
 \posterbox[adjusted title = Isometria, smallmargins]
 			{name=isometric, below=context, column=1, span=4}{
-	A adoção de uma projeção ortogonal em estilo isométrico (com inclinação de $45\circ$) gera diversos desafios de \textit{level design}
+	{\centering
+	\roundimg{\includegraphics[width=0.95\linewidth]{outline-compairson}}\par}
+	\vspace{0.2\baselineskip}
+	
+	\evenRaggedRight
+	A adoção de uma projeção ortogonal em estilo isométrico (com inclinação de 45$^\circ$) gera diversos desafios de \textit{level design}
 	que devem ser considerados durante a construção das fases. Um exemplo de desafio
 	é a noção de níveis verticais do ambiente. A imagem acima ilustra como o uso de uma técnica de contorno de geometrias ajuda
 	a identificar o início e o fim de uma plataforma.
