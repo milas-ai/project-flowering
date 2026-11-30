@@ -8,7 +8,6 @@
 
 \usepackage{imegoodies}
 \usepackage[poster,hidelinks]{imelooks}
-% \tcbposterset{fontsize = 32pt} % default, mude se necessário
 \graphicspath{{figures/},{logos/}}
 \babeltags{br = brazilian, en = english}
 
@@ -16,23 +15,21 @@
 \usepackage{pdfrender}
 
 % Paleta extraída do site
-\definecolor{SiteBgDark}{HTML}{4b5537}     % Verde-musgo escuro (cabeçalhos e texto)
-\definecolor{SiteCardGreen}{HTML}{535B44}  % Verde-oliva médio (bordas e destaques)
-\definecolor{SiteSage}{HTML}{8FA36B}       % Verde-sálvia (linha do título e detalhes)
-\definecolor{SiteCream}{HTML}{F0EEE4}      % Creme claro (texto sobre fundo verde)
+\definecolor{SiteBgDark}{HTML}{4b5537}
+\definecolor{SiteCardGreen}{HTML}{535B44}
+\definecolor{SiteSage}{HTML}{8FA36B}
+\definecolor{SiteCream}{HTML}{F0EEE4}
 \definecolor{SiteSoftCream}{HTML}{F5F4EE}
 
-% Sobrescreve as cores internas do imelooks.sty
 \colorlet{IMEbg}{white}
 \colorlet{IMEframe}{SiteCardGreen}
 \colorlet{IMElabel}{SiteCardGreen}
 \colorlet{IMEtitleBorder}{SiteSage}
 \colorlet{IMEtitlebg}{SiteBgDark}
 \colorlet{IMEfooterbg}{SiteBgDark}
-\colorlet{imeblue}{SiteCardGreen}          % Setas da bibliografia
-\colorlet{imered}{SiteCardGreen}           % Destaques no texto
+\colorlet{imeblue}{SiteCardGreen}
+\colorlet{imered}{SiteCardGreen}
 
-% Atualiza os estilos das caixas, título e rodapé sobre fundo branco
 \tcbset{
   colback = white,
   coltext = SiteBgDark,
@@ -137,13 +134,11 @@
   },
   boxes = {
     frame hidden,
-		valign = top,
     colback = SiteSoftCream,
     coltitle = SiteCream,
     coltext = SiteBgDark,
     arc = 5mm,
     rounded corners = all,
-    top = .9\baselineskip, % dá um respiro extra no topo para a pílula não encostar no texto
     attach boxed title to top left = {
       xshift = 6mm,
       yshift* = -\tcboxedtitleheight/2
@@ -163,20 +158,20 @@
 
 
 \posterbox[titlebox]{name=titlebox, below=top, column=1, span=12}{
-    Aplicações de Computação Gráfica na construção de visuais estilizados, level design e jogabilidade para um jogo 3D
+    Aplicações de Computação Gráfica na\\
+		construção de visuais estilizados, level\\
+		design e jogabilidade para um jogo 3D
 }
 
 \posterbox[footerbox, enlarge top by = 10mm]{name=footerbox, above=bottom, column=1, span=12}{
-    \large
-    ccsl.ime.usp.br\par
+    Adriano Elias Andrade, Guilherme Henrique Vasconcelos da Cunha\par
     \vspace{4pt}
-    \small\ttfamily
-    ccsl@ime.usp.br\par
+    Diogo Ribeiro de Faria, Wilson Kazuo Mizutani (orientador)\par
     \vspace{4pt}
     \footnotesize\rmfamily
     \textcolor{SiteSage}
-      {Department of Computer Science --- University of São Paulo}\relax
-    \footimage{\includegraphics[width=10.5cm]{ime-logo}}
+      {Departamento de Ciência da Computação --- Universidade de São Paulo}\relax
+    \footimage{\includegraphics[width=10cm]{ime-logo}}
 }
 
 
