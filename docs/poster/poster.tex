@@ -12,6 +12,49 @@
 \graphicspath{{figures/},{logos/}}
 \babeltags{br = brazilian, en = english}
 
+\usepackage{comfortaa}
+\usepackage{pdfrender}
+
+% Paleta extraída do site
+\definecolor{SiteBgDark}{HTML}{4b5537}     % Verde-musgo escuro (cabeçalhos e texto)
+\definecolor{SiteCardGreen}{HTML}{535B44}  % Verde-oliva médio (bordas e destaques)
+\definecolor{SiteSage}{HTML}{8FA36B}       % Verde-sálvia (linha do título e detalhes)
+\definecolor{SiteCream}{HTML}{F0EEE4}      % Creme claro (texto sobre fundo verde)
+\definecolor{SiteSoftCream}{HTML}{F5F4EE}
+
+% Sobrescreve as cores internas do imelooks.sty
+\colorlet{IMEbg}{white}
+\colorlet{IMEframe}{SiteCardGreen}
+\colorlet{IMElabel}{SiteCardGreen}
+\colorlet{IMEtitleBorder}{SiteSage}
+\colorlet{IMEtitlebg}{SiteBgDark}
+\colorlet{IMEfooterbg}{SiteBgDark}
+\colorlet{imeblue}{SiteCardGreen}          % Setas da bibliografia
+\colorlet{imered}{SiteCardGreen}           % Destaques no texto
+
+% Atualiza os estilos das caixas, título e rodapé sobre fundo branco
+\tcbset{
+  colback = white,
+  coltext = SiteBgDark,
+  coltitle = SiteCream,
+  fonttitle = \large\bfseries\comfortaa,
+  titlebox/.append style = {
+    colback = white,
+    coltext = SiteBgDark,
+    borderline south = {15pt}{-5pt}{SiteSage},
+    before upper = \huge\bfseries\comfortaa\pdfrender{
+      TextRenderingMode=FillStroke,
+      LineWidth=2.1pt,
+      FillColor=.,
+      StrokeColor=.
+    },
+  },
+  footerbox/.append style = {
+    colback = white,
+    coltext = SiteBgDark,
+    borderline north = {15pt}{-5pt}{SiteSage},
+  },
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% METADADOS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -87,21 +130,43 @@
 
 \begin{tcbposter}[
   poster = {
-    %showframe, % muito útil durante a preparação do poster
     rows = 6,
     columns = 12,
     colspacing = 1.2cm,
     rowspacing = .8cm,
   },
+  boxes = {
+    frame hidden,
+		valign = top,
+    colback = SiteSoftCream,
+    coltitle = SiteCream,
+    coltext = SiteBgDark,
+    arc = 5mm,
+    rounded corners = all,
+    top = .9\baselineskip, % dá um respiro extra no topo para a pílula não encostar no texto
+    attach boxed title to top left = {
+      xshift = 6mm,
+      yshift* = -\tcboxedtitleheight/2
+    },
+    boxed title style = {
+      frame hidden,
+      colback = SiteBgDark,
+      rounded corners = all,
+      arc = 4mm,
+      top = 2mm,
+      bottom = 2mm,
+      left = 5mm,
+      right = 5mm,
+    },
+  }
 ]
 
 
 \posterbox[titlebox]{name=titlebox, below=top, column=1, span=12}{
-    An example poster using \LaTeX{}\\
-    by CCSL-IME/USP
+    Aplicações de Computação Gráfica na construção de visuais estilizados, level design e jogabilidade para um jogo 3D
 }
 
-\posterbox[footerbox]{name=footerbox, above=bottom, column=1, span=12}{
+\posterbox[footerbox, enlarge top by = 10mm]{name=footerbox, above=bottom, column=1, span=12}{
     \large
     ccsl.ime.usp.br\par
     \vspace{4pt}
@@ -109,13 +174,13 @@
     ccsl@ime.usp.br\par
     \vspace{4pt}
     \footnotesize\rmfamily
-    \textcolor{imesoftblue!30!white}
+    \textcolor{SiteSage}
       {Department of Computer Science --- University of São Paulo}\relax
-    \footimage{\includegraphics[width=13cm]{ccsl-logo}}
+    \footimage{\includegraphics[width=10.5cm]{ime-logo}}
 }
 
 
-\posterbox[adjusted title = The CCSL logo (full width)]
+\posterbox
           {name=widelogo, below=titlebox, column=1, span=12}{
 
     \centering
@@ -186,7 +251,7 @@
 }
 
 \posterbox[adjusted title = Examples of pangrams (half width)]
-          {below=pangramdef, column=1, span=6, rowspan=1.2}{
+          {below=pangramdef, column=1, span=6, rowspan=1.115}{
 
     \begin{itemize}
       \item In English
@@ -194,8 +259,6 @@
       \begin{itemize}
         \item A quick brown fox jumps over the lazy dog
         \item Sphinx of black quartz, judge my vow
-        \item How vexingly quick daft zebras jump
-        \item Pack my box with five dozen liquor jugs
       \end{itemize}
 
       \item In Portuguese
@@ -223,7 +286,7 @@
 
 %%% Esquerda. Como usamos "between", a altura desta caixa
 %             é definida pela posição das outras duas.
-\posterbox[adjusted title = Bibliography (assimetrical
+\posterbox[adjusted title = Bibli (assimetrical
            columns -- two thirds width), smallmargins]
           {name=bibbox, between=halflogo and footerbox, column=1, span=8}{
 
