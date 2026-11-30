@@ -34,6 +34,7 @@
   colback = white,
   coltext = SiteBgDark,
   coltitle = SiteCream,
+	before upper = \justifying,
   fonttitle = \large\bfseries\comfortaa,
   titlebox/.append style = {
     colback = white,
@@ -62,6 +63,10 @@
   left = 0pt, right = 0pt, top = 0pt, bottom = 0pt,
   frame hidden,
   #1
+}
+
+\setlist{
+  first = {\justifying},
 }
 
 \addbibresource{poster.bib}
@@ -125,43 +130,56 @@
     \footimage{\includegraphics[width=10cm]{ime-logo}}
 }
 
+
 %  Context box
 \posterbox[adjusted title = Contexto, smallmargins]
-					{name=context, below=titlebox, column=1, span=7, rowspan=2.41}{
-	Desde a criação do primeiro computador capaz de exibir imagens gráficas em um monitor de tubo de raios catódicos,
-	a Computação Gráfica se tornou uma área de estudo explorada em diversos campos do conhecimento, sendo utilizada, por exemplo, para
-	simulações físicas ou para o cálculo de interações da luz com diferentes materiais e geometrias. Nesse contexto, a computação gráfica e os jogos
-	evoluíram conjuntamente ao decorrer da história em busca de replicar o comportamento observado na vida real. Durante essa trajetória,
-	diferentes técnicas envolvendo conceitos como perspectiva, modelagem e pós-processamento foram implementadas pelos desenvolvedores a fim de contornar
-	limitações técnicas da época. Com o avanço da tecnologia, muitas dessas soluções se tornaram desnecessárias, sendo atualmente
-	aplicadas como escolhas artísticas para obter visuais estilizados que distorcem ou reimaginam a realidade.
-	Este trabalho tem como objeto projetar, desenvolver e documentar um jogo eletrônico, experimentando com métodos como a perspectiva isométrica 3D,
-	o processo de modelagem com poucos polígonos, e um visual pixelizado.
+					{name=context, below=titlebox, column=1, span=4, rowspan=2.067}{
+	\small
+	A computação gráfica e os jogos evoluíram conjuntamente ao decorrer da história em busca de
+	replicar a realidade. Durante essa trajetória,	diferentes técnicas	envolvendo conceitos como
+	perspectiva, modelagem e pós-processamento foram implementadas pelos desenvolvedores a fim de
+	contornar limitações técnicas da época. Com o avanço da tecnologia, muitas dessas soluções se
+	tornaram desnecessárias, sendo atualmente aplicadas apenas como escolhas artísticas. Este
+	trabalho tem como objeto projetar, desenvolver	e documentar um jogo eletrônico, experimentando
+	com métodos como a perspectiva isométrica 3D, o processo de modelagem com poucos polígonos, e
+	um visual pixelizado.
 }
 
 
+% Isometric box
 \posterbox[adjusted title = Isometria, smallmargins]
-			{name=isometric, below=titlebox, column=8, span=5}{
+			{name=isometric, below=titlebox, column=5, span=4, rowspan=2.067}{
 	{\centering
 	\roundimg{\includegraphics[width=0.95\linewidth]{outline-compairson}}\par}
 	\vspace{0.2\baselineskip}
 	
-	\evenRaggedRight
-	A adoção de uma projeção ortogonal em estilo isométrico (com inclinação de 45$^\circ$) gera diversos desafios de \textit{level design}
+	\small
+	A adoção de uma projeção ortogonal em estilo isométrico gera diversos desafios de \textit{level design}
 	que devem ser considerados durante a construção das fases. Um exemplo de desafio
 	é a noção de níveis verticais do ambiente. A imagem acima ilustra como o uso de uma técnica de contorno de geometrias ajuda
-	a identificar o início e o fim de uma plataforma.
+	a eliminar a ambiguidade de profundidade no cenário.
 }
 
 
+% Placeholder box
+\posterbox[adjusted title = Placeholder, smallmargins]
+					{name=placeholder, below=titlebox, column=9, span=4, rowspan=2.067}{
+	
+}
+
+% Results box
 \posterbox[adjusted title = Resultados, smallmargins]
-          {name=results, below=context, column=1, span=12}{
+          {name=results, below=context, column=1, span=12, rowspan=1.3}{
 }
 
+
+% Conclusion box
 \posterbox[adjusted title = Conclusão, smallmargins]
 					{name=conclusion, between=results and footerbox, column=1, span=9}{
 }
 
+
+% QR code box
 \posterbox[adjusted title = Site do projeto, smallmargins]
 					{name=qrcode, between=results and footerbox, column=10, span=3}{
 	% \centering
