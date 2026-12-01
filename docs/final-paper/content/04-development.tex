@@ -204,3 +204,143 @@ navegação pelo cenário para contornar obstáculos definidos durante a etapa d
 	a passar direto pela trajetória inicial. Enquanto no estado `rolando' o tatu explode ao entrar em contato com algo, causando
 	dano em área e empurrando objetos próximos com a propriedade \textit{empurrável} e destruindo objetos próximos com a propriedade \textit{destrutível}.
 \end{description}
+
+\section{Mecânicas}
+\label{sec:mecanicas}
+
+Ao longo da aventura, o jogador obtém itens que expandem suas possibilidades de combate,
+mobilidade e interação com o ambiente, conectando diretamente o deslocamento e a máquina de
+estados às respostas do cenário e dos inimigos. Com relação às colisões e interações, essas
+mecânicas apoiam-se na separação entre áreas que aplicam dano/efeito --- associadas a
+ataques e ações ativas --- e áreas que recebem dano ou respondem a interações
+específicas, evitando que colisões físicas comuns ou contatos acidentais sejam tratados como
+golpes válidos.
+
+A \textbf{Tampa} é usada para bloquear projéteis disparados por inimigos à distância, como os
+besouros, além de permitir a mecânica de deslize em superfícies inclinadas. Na prática, o ato de
+bloqueio ativa uma área de colisão na direção que o jogador está olhando:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Área de colisão está inativa.}\label{fig:lid_block:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Área de colisão está ativa.}\label{fig:lid_block:active}
+	\end{subfigure}
+	\caption{O cilindro na frente do personagem corresponde à área de colisão do bloqueio.}\label{fig:lid_block}
+\end{figure}
+
+Já o deslize combina controle direcional com o ganho de velocidade nas rampas (vide seção \ref{sec:movimentacao_do_jogador}).
+Uma superfície inclinada é definida quando a normal entre o personagem e o solo é menor que um \textit{threshold} com valor $0.98$.:
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{placeholder}
+	\caption{Personagem deslizando sobre uma superfície inclinada.}\label{fig:lid_slide}
+\end{figure}
+
+A \textbf{Tesoura} serve como uma espada, permitindo ataques a curta distância contra inimigos,
+e também atua sobre elementos do cenário ao permitir empurrar objetos como pilares e cristais. O
+ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área de dano (\textit{hurtbox}) do inimigo:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Área de efeito está inativa.}\label{fig:scissors_attack:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Área de efeito está ativa.}\label{fig:scissors_attack:active}
+	\end{subfigure}
+	\caption{O paralelepípedo na frente do personagem corresponde à área de efeito do ataque.}\label{fig:scissors_attack}
+\end{figure}
+
+\FloatBarrier
+Enquanto o empurrão utiliza a mecânica de traçado de raios (\textit{raycast}) para detectar
+objetos empurráveis à frente do jogador. Ao empurrar, o sistema lança um raio a partir da posição do
+personagem no sentido do seu olhar até um alcance definido e verifica se há interseção com
+algum alvo empurrável. Quando o raio atinge um objeto válido, aplica-se uma força de
+impulso na direção do olhar do personagem, transmitida ao objeto para deslocá-lo no cenário:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Antes de empurrar.}\label{fig:scissors_push:before}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Após empurrar.}\label{fig:scissors_push:after}
+	\end{subfigure}
+	\caption{O raio azul representa o \textit{Raycast}.}\label{fig:scissors_push}
+\end{figure}
+
+O \textbf{Vaga-lume} oferece utilidade tanto no combate quanto na exploração de áreas mais
+fechadas ou com baixa visibilidade. Ao ser ativado, o sistema verifica os alvos na área de
+efeito que suportam atordoamento e aplica a transição para o estado atordoado nesses
+alvos. Cada tipo de inimigo lida com essa condição à sua própria maneira, interrompendo
+suas ações e exibindo indicação visual e partículas correspondentes:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Área de efeito está inativa.}\label{fig:firefly_effect:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Formiga afetada pelo atordoamento.}\label{fig:firefly_effect:active}
+	\end{subfigure}
+	\caption{A esfera envolvendo o personagem corresponde à área de efeito do Vaga-lume.}\label{fig:firefly_effect}
+\end{figure}
+
+\FloatBarrier
+Em particular, o tatu apresenta um tratamento próprio durante o atordoamento em relação
+aos demais inimigos. Ao ser atordoado, o tatu se enrola e começa a piscar com frequência crescente (diminuindo progressivamente
+o intervalo entre cada brilho), indicando que está prestes a explodir. Ao fim dessa sequência, ocorre a explosão, cujos
+efeitos são os mesmos descritos na seção \ref{sec:entidades}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Apagado.}\label{fig:firefly_effect:tatu:off}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Brilhando.}\label{fig:firefly_effect:tatu:on}
+	\end{subfigure}
+	\caption{Sequência de brilhos do tatu antes da explosão.}\label{fig:firefly_effect:tatu}
+\end{figure}
+
+\FloatBarrier
+No cenário, pode ser usado para acender tochas, dissipando névoa do ambiente ou iluminando trechos escuros:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Antes de utilizar o vagalume.}\label{fig:firefly_usage:before}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{placeholder}
+		\caption{Após utilizar o vagalume.}\label{fig:firefly_usage:after}
+	\end{subfigure}
+	\caption{Ao acender a tocha, a névoa é dissipada.}\label{fig:firefly_usage}
+\end{figure}
