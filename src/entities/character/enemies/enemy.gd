@@ -39,7 +39,8 @@ func take_damage(amount: int) -> void:
 
 
 func apply_stun() -> void:
-	_state_machine.transition_to("StateEnemyStunned")
+	if _state_machine.current_state_name != "StateEnemyDead":
+		_state_machine.transition_to("StateEnemyStunned")
 
 
 func _on_far_sight_body_entered(_body: Node3D) -> void:
