@@ -160,3 +160,47 @@ Para preservar a dinamicidade do deslocamento, as componentes de velocidade do p
 mantidas durante as transições entre ações, evitando paradas bruscas ou inconsistência de
 movimentação. A organização dos comportamentos e das transições por meio de uma máquina de estados será
 detalhada na seção a seguir.
+
+\section{Entidades}
+\label{sec:entidades}
+
+Para organizar os diferentes comportamentos do jogador e dos inimigos sem concentrar toda a
+lógica em estruturas condicionais extensas, o projeto adota uma arquitetura baseada em
+\textbf{máquina de estados}. Cada estado encapsula uma ação ou condição específica --- como
+repouso, andando, correndo, pulando, deslizando ou atordoado, além das rotinas dos
+inimigos ---, definindo o que ocorre ao entrar, durante a atualização e ao sair daquele
+comportamento, o que inclui acionar a animação correspondente a cada ação. As transições, portanto,
+ocorrem conforme as entidades interagem entre si ou de acordo com o comando do jogador, e preservam
+as componentes de velocidade do personagem principal, mantendo a continuidade do deslocamento e
+evitando paradas bruscas entre ações.
+
+No controle de colisões e interações, as camadas da \textit{engine} operam como máscaras de
+bits (\textbf{\textit{bitmask}}), permitindo associar cada entidade ou área a um conjunto
+específico de camadas e determinar exatamente com quais outras ela colide ou interage. Essa
+abordagem reduz o acoplamento entre os sistemas e evita interações indesejadas entre grupos
+distintos, como jogador, inimigos, cenários e objetos empurráveis. Dentro dessa mesma lógica,
+o sistema separa os corpos físicos dos modelos; as áreas responsáveis por aplicar dano ou
+efeito e as áreas destinadas a receber dano, tornando o tratamento de ataques, defesas e
+colisões mais claro e modular.
+
+Para o deslocamento e a tomada de decisão dos inimigos, a máquina de estados trabalha em
+conjunto com o sistema de navegação da \textit{engine} e com duas áreas de detecção
+associadas a cada inimigo: uma área externa de perseguição e uma área interna de ataque. Quando
+o jogador entra na área externa, o inimigo passa a se deslocar em sua direção utilizando a
+navegação pelo cenário para contornar obstáculos definidos durante a etapa do \textit{level design}; ao alcançar a
+área interna, muda para o estado de ataque próprio de sua classe:
+
+\begin{description}
+	\item[Besouro:]  Ao detectar o jogador na área de ataque, carrega partículas de ácido em formato de esfera em sua boca
+	e a dispara como um projétil na direção do alvo, exigindo que ele desvie ou utilize a mecânica de bloqueio para evitar
+	o dano.
+
+
+	\item[Formiga:]  Possui alcance menor e realiza ataques de mordida a curta distância quando o
+	jogador se aproxima o suficiente da área interna, forçando-o a ser mais cuidadoso ao se aproximar.
+
+	\item[Tatu:]  Começa a rolar em direção ao ponto onde o jogador se encontrava
+	no momento em que entrou na área de ataque, de modo que, se o jogador se mover durante o avanço, o tatu tende
+	a passar direto pela trajetória inicial. Enquanto no estado `rolando' o tatu explode ao entrar em contato com algo, causando
+	dano em área e empurrando objetos próximos com a propriedade \textit{empurrável} e destruindo objetos próximos com a propriedade \textit{destrutível}.
+\end{description}
