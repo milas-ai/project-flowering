@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://c17fj3qf02um4" path="res://src/terrain/mountain/platform/medium/mountain_platform_medium_2.tscn" id="6_1k0rt"]
 [ext_resource type="PackedScene" uid="uid://c3u3oq1x4ft7c" path="res://src/terrain/mountain/rock/medium/mountain_rock_medium_1.tscn" id="8_bim32"]
 [ext_resource type="Script" uid="uid://cqwomb66m6lke" path="res://src/stages/util/enemy_spawn_point/roly_poly_spawn_point.gd" id="8_x43os"]
-[ext_resource type="PackedScene" uid="uid://dk8hqr18ji1m0" path="res://src/terrain/mountain/ramp/medium/mountain_ramp_medium_1.tscn" id="9_kxt8t"]
 [ext_resource type="PackedScene" uid="uid://cjsml43ho3215" path="res://src/terrain/forest/props/lamp.tscn" id="10_mfo1r"]
 [ext_resource type="Script" uid="uid://btc4woof04hab" path="res://src/terrain/forest/props/ghosted_object.gd" id="10_wp64i"]
 [ext_resource type="Material" uid="uid://m5bgbwlnfin3" path="res://assets/materials/terrain/mountain_wall_mat.tres" id="12_ku7og"]
@@ -64,6 +63,9 @@ density = 0.5107
 albedo = Color(0, 0, 0, 1)
 edge_fade = 1.4420017
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2d1ua"]
+size = Vector3(30.019531, 33.85327, 21.12207)
+
 [sub_resource type="BoxMesh" id="BoxMesh_e2qcf"]
 size = Vector3(50, 13.085, 30)
 
@@ -111,6 +113,9 @@ size = Vector3(25.10022, 9.505798, 13.676758)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ead15"]
 size = Vector3(14.475098, 9.505798, 13.676758)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq4jy"]
+size = Vector3(26.436523, 33.85327, 11.74707)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yqh5f"]
 size = Vector3(50, 13.085, 50)
@@ -183,7 +188,7 @@ directional_shadow_max_distance = 8192.0
 visible = false
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -58.696068, 9.196365, -10.722916)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -6.5623846, 9.196365, -13.459248)
 visible = false
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
@@ -197,29 +202,8 @@ transform = Transform3D(0.9994594, 0.015512777, 0.028987465, -0.014873221, 0.999
 [node name="RockBig3" parent="StageTerrain/SectionBeginning" unique_id=1550169160 instance=ExtResource("3_wp64i")]
 transform = Transform3D(-1.0247309, -0.019839024, -1.6433501, 0.06506818, 0.9963616, -0.16816527, 1.0275127, -0.08288081, -1.6282521, 53.188305, 5.7624493, 34.622536)
 
-[node name="RockBig5" parent="StageTerrain/SectionBeginning" unique_id=656983202 instance=ExtResource("3_wp64i")]
-transform = Transform3D(0.13257731, 0.96282285, 0.5897252, -1.4332741, 0.12194602, -0.24960336, -0.1955432, -0.24104005, 2.2293508, 18.099302, 1.9027901, -4.426239)
-
-[node name="RockBig6" parent="StageTerrain/SectionBeginning" unique_id=1035418450 instance=ExtResource("3_wp64i")]
-transform = Transform3D(0.22259632, 0.9187392, -0.8441051, -1.4332741, 0.12194602, -0.24960335, -0.079150245, 0.37556142, 2.1459887, 43.29768, 1.9027901, -122.60277)
-
-[node name="RockBig7" parent="StageTerrain/SectionBeginning" unique_id=1691263753 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.07291185, 0.40103647, 2.1216145, -1.4332743, 0.12194604, -0.24960336, -0.22471707, -0.9079086, 0.90362275, 65.07437, 1.9027901, -130.25995)
-
 [node name="RockBig4" parent="StageTerrain/SectionBeginning" unique_id=1531940298 instance=ExtResource("3_wp64i")]
 transform = Transform3D(-1.2682643, 0.0037756208, -1.130857, 0.06506816, 0.99636155, -0.16816524, 0.70523846, -0.08513846, -2.0181592, 71.52866, 5.7624493, -6.350609)
-
-[node name="RockBig11" parent="StageTerrain/SectionBeginning" unique_id=1973526760 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.8908105, 0.0736075, 1.8241818, 0.0057523847, 0.995922, -0.20904431, -1.1473937, -0.052154213, -1.4173013, 99.289085, 7.157154, -19.06353)
-
-[node name="RockBig12" parent="StageTerrain/SectionBeginning" unique_id=201759270 instance=ExtResource("3_wp64i")]
-transform = Transform3D(1.389472, -0.030053291, -0.67282903, 0.005752381, 0.99592215, -0.20904434, 0.42358345, 0.08505836, 2.2099056, 125.86406, 7.1571503, -41.046543)
-
-[node name="RockBig14" parent="StageTerrain/SectionBeginning" unique_id=1415960121 instance=ExtResource("3_wp64i")]
-transform = Transform3D(1.389472, -0.030053291, -0.67282903, 0.005752381, 0.99592215, -0.20904434, 0.42358345, 0.08505836, 2.2099056, 127.05914, 7.1571503, -92.91864)
-
-[node name="RockBig13" parent="StageTerrain/SectionBeginning" unique_id=1770902961 instance=ExtResource("3_wp64i")]
-transform = Transform3D(0.92417556, -0.76702607, 0.19268346, 0.0043830145, -0.10519837, -2.3066196, 1.1207006, 0.63293254, -0.14987348, 122.92056, -3.679389, -66.471054)
 
 [node name="FogVolume" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=527741688]
 transform = Transform3D(0.96558446, 0, -0.26008996, 0, 1, 0, 0.26008996, 0, 0.96558446, 78.77161, 5.689934, 32.96135)
@@ -242,17 +226,29 @@ transform = Transform3D(0.9295124, 0, 0.36879092, 0, 1, 0, -0.36879092, 0, 0.929
 [node name="PlatformBig3" parent="StageTerrain/SectionBeginning" unique_id=1585670114 instance=ExtResource("14_fdf5u")]
 transform = Transform3D(0.9601845, 0.095282584, -0.26261514, -0.12644954, 0.9864617, -0.1044198, 0.24911046, 0.13346988, 0.95923406, 35.75184, -10.984808, -13.180583)
 
-[node name="PlatformBig4" parent="StageTerrain/SectionBeginning" unique_id=678131735 instance=ExtResource("14_fdf5u")]
-transform = Transform3D(0.99646705, -0.039634574, 0.07404554, 0.042444937, 0.99842185, -0.03677454, -0.072470956, 0.03978751, 0.99657685, 11.766163, -0.78005505, -33.895218)
-
-[node name="PlatformBig6" parent="StageTerrain/SectionBeginning" unique_id=727442234 instance=ExtResource("14_fdf5u")]
-transform = Transform3D(-0.956259, 0.05126019, 0.2879951, 0.04244494, 0.99842185, -0.03677454, -0.28942573, -0.022942085, -0.9569258, 11.766163, -0.78005505, -58.020927)
-
-[node name="PlatformBig15" parent="StageTerrain/SectionBeginning" unique_id=706842220 instance=ExtResource("14_fdf5u")]
-transform = Transform3D(-0.9827457, -0.06546395, 0.17298955, -0.067100994, 0.9977396, -0.0036256174, -0.17236134, -0.015170879, -0.9849174, 24.179234, 2.7349176, -111.15761)
-
 [node name="PlatformBig5" parent="StageTerrain/SectionBeginning" unique_id=232090460 instance=ExtResource("14_fdf5u")]
 transform = Transform3D(-0.99899626, 0.041884203, -0.015887827, 0.042444937, 0.99842185, -0.03677454, 0.014322326, -0.037412018, -0.99919754, 36.000137, -12.079424, -60.43589)
+
+[node name="PlatformBig6" parent="StageTerrain/SectionBeginning" unique_id=1455624200 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.99899626, 0.041884203, -0.015887827, 0.042444937, 0.99842185, -0.03677454, 0.014322326, -0.037412018, -0.99919754, 10.465073, -12.079424, -49.284744)
+
+[node name="PlatformBig15" parent="StageTerrain/SectionBeginning" unique_id=137574184 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(0.37396544, -0.05000857, -0.92609364, 0.042444937, 0.99842197, -0.036774542, 0.9264711, -0.025555592, 0.37549806, 8.081451, -12.69718, -64.937164)
+
+[node name="PlatformBig30" parent="StageTerrain/SectionBeginning" unique_id=824874714 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.30444768, 0.047982387, 0.95132005, 0.04244494, 0.99842197, -0.036774546, -0.95158315, 0.02918282, -0.30600405, 1.7037964, -12.079424, -88.285934)
+
+[node name="PlatformBig31" parent="StageTerrain/SectionBeginning" unique_id=1339766447 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.30444768, 0.047982387, 0.95132005, 0.04244494, 0.99842197, -0.036774546, -0.95158315, 0.02918282, -0.30600405, 19.755844, -12.079424, -103.5275)
+
+[node name="PlatformBig32" parent="StageTerrain/SectionBeginning" unique_id=430596098 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.7231131, 0.05609844, 0.6884481, 0.04244494, 0.99842197, -0.036774542, -0.6894247, 0.002628995, -0.7243532, 30.781647, -12.079424, -113.36425)
+
+[node name="PlatformBig33" parent="StageTerrain/SectionBeginning" unique_id=1478961367 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.7231131, 0.05609844, 0.6884481, 0.04244494, 0.99842197, -0.036774542, -0.6894247, 0.002628995, -0.7243532, 43.90474, -12.079424, -135.43066)
+
+[node name="PlatformBig34" parent="StageTerrain/SectionBeginning" unique_id=626869598 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(-0.42025724, -0.015551273, -0.90727216, 0.04244494, 0.99842197, -0.036774542, 0.90641207, -0.053963915, -0.41893366, 71.65725, -12.079424, -135.55392)
 
 [node name="PlatformBig11" parent="StageTerrain/SectionBeginning" unique_id=1243098422 instance=ExtResource("14_fdf5u")]
 transform = Transform3D(-0.99899626, 0.041884203, -0.015887827, 0.042444937, 0.99842185, -0.03677454, 0.014322326, -0.037412018, -0.99919754, 50.364185, -12.079424, -95.284775)
@@ -263,6 +259,12 @@ transform = Transform3D(-0.89430845, 0.03067531, 0.44639865, 0.028958205, 0.9995
 [node name="PlatformMedium2" parent="StageTerrain/SectionBeginning" unique_id=834217809 instance=ExtResource("6_1k0rt")]
 transform = Transform3D(0.9719515, 0, 0.3076633, 0, 0.99999994, 0, -0.23518123, 0, 1.2715037, 55.808704, 4.0188293, -26.341593)
 
+[node name="PlatformMedium5" parent="StageTerrain/SectionBeginning" unique_id=324235697 instance=ExtResource("6_1k0rt")]
+transform = Transform3D(-0.9289309, 0, 0.48436463, 0, 0.99999994, 0, -0.37025356, 0, -1.215224, 20.319763, 4.0188274, -28.851242)
+
+[node name="PlatformMedium6" parent="StageTerrain/SectionBeginning" unique_id=1540420699 instance=ExtResource("6_1k0rt")]
+transform = Transform3D(0.21356878, -0.075813554, -1.2741599, -0.0036446992, 0.9969154, -0.10255981, 0.97692126, 0.020293174, 0.27816635, 20.5997, 4.0188274, -9.135132)
+
 [node name="PlatformMedium3" parent="StageTerrain/SectionBeginning" unique_id=827534192 instance=ExtResource("6_1k0rt")]
 transform = Transform3D(1.2318441, 0, -0.13640071, 0, 0.891073, 0, 0.15268067, 0, 1.1004956, 35.009304, -1.5486498, -40.79879)
 
@@ -272,8 +274,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 9.12
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp2" parent="StageTerrain/SectionBeginning" unique_id=1508612095 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.5989169, 0.22660556, 0.768081, -0.23059309, 0.96730584, -0.10557583, -0.76689327, -0.11388305, 0.63158953, 30.968052, 4.4869175, -12.723937)
@@ -281,8 +282,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 13.24
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp3" parent="StageTerrain/SectionBeginning" unique_id=537546698 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.60781014, -0.30369422, 0.7337142, 0.3535053, 0.93085283, 0.09244806, -0.71105593, 0.20318104, 0.67313933, 36.10918, 3.0573387, -63.64354)
@@ -290,8 +290,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 13.24
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp4" parent="StageTerrain/SectionBeginning" unique_id=1618529068 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.3868781, -0.015724204, 0.9219967, 0.29198587, 0.9504957, -0.1063097, -0.8746824, 0.31033897, 0.37231714, 59.643154, 2.0190182, -67.62003)
@@ -299,8 +298,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp6" parent="StageTerrain/SectionBeginning" unique_id=1635841378 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.9858281, -0.11107708, -0.12571861, 0.11182213, 0.99372756, -0.0011367439, 0.12505639, -0.012937559, 0.99206513, 50.699665, 2.0190182, -69.67875)
@@ -308,8 +306,7 @@ collision_mask = 32
 energy = 1.94
 lightened = true
 radius = 3.16
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp5" parent="StageTerrain/SectionBeginning" unique_id=209817998 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.72946566, 0.31459782, 0.60737777, 0.01561863, 0.895386, -0.44501662, -0.6838391, -0.31513786, -0.6580671, 74.77606, 2.3770237, -58.303062)
@@ -317,8 +314,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp8" parent="StageTerrain/SectionBeginning" unique_id=1177846387 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.32324642, -0.37807184, -0.86750984, -0.084395245, 0.92458856, -0.37150088, 0.9425441, -0.046872627, -0.33077726, 89.44088, 1.6044388, -73.58933)
@@ -326,8 +322,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 7.845
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp9" parent="StageTerrain/SectionBeginning" unique_id=1043894150 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.50544745, -0.15884751, 0.84810996, 0.004261479, 0.9824369, 0.18654601, -0.8628474, 0.097903386, -0.49589333, 77.01434, 0.68078995, -96.8546)
@@ -335,8 +330,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp10" parent="StageTerrain/SectionBeginning" unique_id=1910057973 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.8098151, 0.11283343, -0.57573324, 0.004261479, 0.9824369, 0.18654601, 0.58667034, 0.14861432, -0.7960727, 88.26758, 1.2590656, -108.88845)
@@ -344,8 +338,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 5.865
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp11" parent="StageTerrain/SectionBeginning" unique_id=2008427505 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.8806378, -0.09206882, 0.46475944, 0.0042614853, 0.982437, 0.18654603, -0.47377184, -0.1622989, 0.86556304, 117.596115, 3.324768, -165.33176)
@@ -353,16 +346,14 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp12" parent="StageTerrain/SectionBeginning" unique_id=678574692 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.7300106, 0.12443583, -0.67201215, 0.0042614853, 0.982437, 0.18654603, 0.6834231, -0.13904431, 0.7166591, 127.41113, 3.32477, -168.33464)
 collision_mask = 32
 energy = 5.365
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="PlatformBig7" parent="StageTerrain/SectionBeginning" unique_id=287150998 instance=ExtResource("5_dskoi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.0795, -13.067012, -58.361034)
@@ -377,7 +368,10 @@ transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.99977
 transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.9997724, -0.017175393, -0.83042115, 0.020066766, 0.5567745, 106.32222, -12.30393, -129.539)
 
 [node name="PlatformBig20" parent="StageTerrain/SectionBeginning" unique_id=1377803078 instance=ExtResource("5_dskoi")]
-transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.9997724, -0.017175393, -0.83042115, 0.020066766, 0.5567745, 122.559616, -12.30393, -156.0485)
+transform = Transform3D(0.74855137, 0.007223274, 1.0302769, 0.016991718, 0.99977314, -0.021307297, -1.1160164, 0.020066781, 0.69071835, 122.559616, -12.30393, -156.0485)
+
+[node name="PlatformBig36" parent="StageTerrain/SectionBeginning" unique_id=117367970 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.74855137, 0.007223274, 1.0302769, 0.016991718, 0.99977314, -0.021307297, -1.1160164, 0.020066781, 0.69071835, 98.274796, -14.482759, -158.37434)
 
 [node name="PlatformBig12" parent="StageTerrain/SectionBeginning" unique_id=1099095505 instance=ExtResource("5_dskoi")]
 transform = Transform3D(0.47942942, -0.028259192, -0.87712544, 0.046924822, 0.99887705, -0.0065330397, 0.8763251, -0.038026806, 0.4802171, 84.73641, -13.067012, -64.75252)
@@ -391,6 +385,27 @@ transform = Transform3D(0.7707146, -0.07901989, -0.63226193, 0.08976914, 0.99584
 [node name="PlatformBig18" parent="StageTerrain/SectionBeginning" unique_id=1999091479 instance=ExtResource("5_dskoi")]
 transform = Transform3D(0.61717504, -0.06746899, -0.7839279, 0.08976913, 0.99584913, -0.015034095, 0.7816883, -0.061093863, 0.6206697, 86.41544, -12.420264, -35.154163)
 
+[node name="PlatformBig24" parent="StageTerrain/SectionBeginning" unique_id=589139358 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.84116477, -0.06772564, 0.53652114, 0.08976913, 0.99584913, -0.015034098, -0.533276, 0.060809225, 0.84375286, 98.539696, -12.420264, -13.164322)
+
+[node name="PlatformBig25" parent="StageTerrain/SectionBeginning" unique_id=806330697 instance=ExtResource("5_dskoi")]
+transform = Transform3D(-0.82873666, 0.08306025, 0.55344063, 0.08976913, 0.99584913, -0.0150341, -0.5523921, 0.037222564, -0.83275294, 119.20608, -12.420264, -30.699432)
+
+[node name="PlatformBig26" parent="StageTerrain/SectionBeginning" unique_id=502484714 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.020362437, -0.01692703, -0.9996494, 0.08976912, 0.99584913, -0.015034103, 0.9957545, -0.08943152, 0.021797568, 134.75449, -12.420264, -51.04802)
+
+[node name="PlatformBig27" parent="StageTerrain/SectionBeginning" unique_id=30133194 instance=ExtResource("5_dskoi")]
+transform = Transform3D(-0.5442267, 0.03640505, -0.83814806, 0.08976911, 0.99584913, -0.015034103, 0.8341216, -0.083421774, -0.54523563, 130.53821, -12.420264, -70.49988)
+
+[node name="PlatformBig28" parent="StageTerrain/SectionBeginning" unique_id=1461781270 instance=ExtResource("5_dskoi")]
+transform = Transform3D(-0.5442267, 0.03640505, -0.83814806, 0.08976911, 0.99584913, -0.015034103, 0.8341216, -0.083421774, -0.54523563, 141.75378, -12.420264, -96.0544)
+
+[node name="PlatformBig29" parent="StageTerrain/SectionBeginning" unique_id=117659594 instance=ExtResource("5_dskoi")]
+transform = Transform3D(-0.5442267, 0.03640505, -0.83814806, 0.08976911, 0.99584913, -0.015034103, 0.8341216, -0.083421774, -0.54523563, 157.0865, -12.420264, -121.04105)
+
+[node name="PlatformBig35" parent="StageTerrain/SectionBeginning" unique_id=744084505 instance=ExtResource("5_dskoi")]
+transform = Transform3D(-0.2667899, -0.0926776, -0.9592886, -0.08605713, 0.99368024, -0.072066694, 0.95990497, 0.063326895, -0.2730791, 153.14908, -11.319262, -154.78867)
+
 [node name="PlatformBig10" parent="StageTerrain/SectionBeginning" unique_id=92674287 instance=ExtResource("5_dskoi")]
 transform = Transform3D(-0.9070915, 0, -0.42093349, 0, 1, 0, 0.42093349, 0, -0.9070915, 31.727749, -13.067023, -83.299355)
 
@@ -399,12 +414,6 @@ transform = Transform3D(0.9964485, 0.055634838, 0.063206606, -0.047017213, 0.990
 
 [node name="RockMedium1" parent="StageTerrain/SectionBeginning" unique_id=1328229276 instance=ExtResource("8_bim32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.54191, 0.8354435, -75.685135)
-
-[node name="RampMedium1" parent="StageTerrain/SectionBeginning" unique_id=177515595 instance=ExtResource("9_kxt8t")]
-transform = Transform3D(0.9738943, 0, -0.22700204, 0.039363835, 0.98485017, 0.16888048, 0.223563, -0.1734074, 0.95913994, 12.707497, 13.226004, -86.17782)
-
-[node name="RockSmall1" parent="StageTerrain/SectionBeginning" unique_id=602692597 instance=ExtResource("15_o7xg2")]
-transform = Transform3D(1.2922513, 0, 0, 0, 2.4025738, 0, 0, 0, 1.2922513, 24.551285, 6.206545, -17.790827)
 
 [node name="RockMedium2" parent="StageTerrain/SectionBeginning" unique_id=1175277117 instance=ExtResource("18_2e24h")]
 transform = Transform3D(0.99527997, 0.042849787, 0.0870731, -0.041289564, 0.9989541, -0.019641988, -0.087823704, 0.01595405, 0.99600834, 56.586098, 2.5450916, -73.017235)
@@ -424,12 +433,6 @@ transform = Transform3D(0.5669533, 0, 1.0315344, 0, 1.8559247, 0, -1.207948, 0, 
 [node name="Tree1" parent="StageTerrain/SectionBeginning" unique_id=1837959442 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.5588477, -0.11800208, -0.20683335, 0.1517512, 0.5830983, 0.077352196, 0.18351048, -0.12283037, 0.5659081, 50.223534, 10.082576, -21.35234)
 
-[node name="Tree2" parent="StageTerrain/SectionBeginning" unique_id=1033818229 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75122, 2.5798225, -75.53795)
-
-[node name="Tree3" parent="StageTerrain/SectionBeginning" unique_id=1858944579 instance=ExtResource("24_j0ag8")]
-transform = Transform3D(0.8119564, 0.017780585, 0.014682465, -0.018177617, 0.8117776, 0.022173679, -0.01418796, -0.022493301, 0.8118483, 14.429092, 15.911637, -55.873306)
-
 [node name="Tree4" parent="StageTerrain/SectionBeginning" unique_id=195908333 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.9962203, 0.054302454, 0.067796804, -0.05404917, 0.99852276, -0.0055660037, -0.06799889, 0.001880591, 0.99768364, 41.562073, 2.397749, -93.28049)
 
@@ -445,8 +448,77 @@ transform = Transform3D(0.99897945, 0.0005143506, 0.045163758, 0.001892867, 0.99
 [node name="Tree8" parent="StageTerrain/SectionBeginning" unique_id=1001225861 instance=ExtResource("24_j0ag8")]
 transform = Transform3D(0.7581577, 0, 0.6520713, 0, 1, 0, -0.6520713, 0, 0.7581577, 85.47716, 4.1652603, -36.077713)
 
+[node name="Tree20" parent="StageTerrain/SectionBeginning" unique_id=1858944579 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.7890532, 0, 0.6143249, 0, 1, 0, -0.6143249, 0, -0.7890532, 92.11037, 4.1652603, -15.854828)
+
 [node name="Tree9" parent="StageTerrain/SectionBeginning" unique_id=882617913 instance=ExtResource("24_j0ag8")]
 transform = Transform3D(0.28289345, 0, -1.2253362, 0, 1.2575681, 0, 1.2253362, 0, 0.28289345, 107.10701, 1.5702648, -47.757126)
+
+[node name="Tree21" parent="StageTerrain/SectionBeginning" unique_id=1533032822 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.9556762, 0, -0.8174107, 0, 1.257568, 0, 0.8174107, 0, 0.9556762, 108.49835, 1.5702648, -30.015442)
+
+[node name="Tree22" parent="StageTerrain/SectionBeginning" unique_id=1306868529 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.9623474, 0, 0.2718227, 0, 1, 0, -0.2718227, 0, 0.9623474, 126.85381, 4.1652603, -61.414963)
+
+[node name="Tree23" parent="StageTerrain/SectionBeginning" unique_id=475138002 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-1.2246691, 0, -0.28576794, 0, 1.2575681, 0, 0.28576794, 0, -1.2246691, 128.55518, 1.5702648, -39.82344)
+
+[node name="Tree26" parent="StageTerrain/SectionBeginning" unique_id=1936237070 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.76678795, 0, 0.64190066, 0, 1, 0, -0.64190066, 0, 0.76678795, -7.5390167, 4.165264, -85.71916)
+
+[node name="Tree34" parent="StageTerrain/SectionBeginning" unique_id=174581101 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.76678795, 0, 0.64190066, 0, 1, 0, -0.64190066, 0, 0.76678795, 16.79509, 4.165264, -59.367737)
+
+[node name="Tree27" parent="StageTerrain/SectionBeginning" unique_id=601255693 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-1.000422, 0, -0.76199275, 0, 1.2575679, 0, 0.76199275, 0, -1.000422, 2.8507385, 1.5702686, -66.71539)
+
+[node name="Tree29" parent="StageTerrain/SectionBeginning" unique_id=1715960586 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.82545656, 0, -0.5644659, 0, 1, 0, 0.5644659, 0, 0.82545656, 21.914124, 4.165264, -112.907684)
+
+[node name="Tree37" parent="StageTerrain/SectionBeginning" unique_id=242598863 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.82545656, 0, -0.5644659, 0, 1, 0, 0.5644659, 0, 0.82545656, 23.629486, 4.165264, -99.52794)
+
+[node name="Tree38" parent="StageTerrain/SectionBeginning" unique_id=182353618 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.82545656, 0, -0.5644659, 0, 1, 0, 0.5644659, 0, 0.82545656, 49.188217, 4.165264, -129.37506)
+
+[node name="Tree33" parent="StageTerrain/SectionBeginning" unique_id=1553904296 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.82545656, 0, -0.5644659, 0, 1, 0, 0.5644659, 0, 0.82545656, 65.56711, 4.165264, -143.93858)
+
+[node name="Tree30" parent="StageTerrain/SectionBeginning" unique_id=914240784 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-1.0042936, 0, 0.75688314, 0, 1.2575679, 0, -0.75688314, 0, -1.0042936, 6.431122, 1.5702686, -97.76282)
+
+[node name="Tree31" parent="StageTerrain/SectionBeginning" unique_id=182857385 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.48075902, 0, -0.8768529, 0, 1, 0, 0.8768529, 0, -0.48075902, 33.11873, 4.165264, -125.652275)
+
+[node name="Tree32" parent="StageTerrain/SectionBeginning" unique_id=996050598 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.98105544, 0, -0.78677064, 0, 1.2575679, 0, 0.78677064, 0, 0.98105544, 45.395744, 1.5702686, -139.90329)
+
+[node name="Tree39" parent="StageTerrain/SectionBeginning" unique_id=712084697 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.98105544, 0, -0.78677064, 0, 1.2575679, 0, 0.78677064, 0, 0.98105544, 73.134094, 1.5702686, -135.2382)
+
+[node name="Tree28" parent="StageTerrain/SectionBeginning" unique_id=1565212520 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.021313831, 0, 1.2573874, 0, 1.2575681, 0, -1.2573874, 0, -0.021313831, 8.21257, 1.5702686, -45.042297)
+
+[node name="Tree35" parent="StageTerrain/SectionBeginning" unique_id=1040637527 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.8442479, 0, 0.93205285, 0, 1.2575681, 0, -0.93205285, 0, -0.8442479, 10.859695, 1.5702686, -83.27887)
+
+[node name="Tree36" parent="StageTerrain/SectionBeginning" unique_id=63962722 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.8442479, 0, 0.93205285, 0, 1.2575681, 0, -0.93205285, 0, -0.8442479, 36.418427, 1.5702686, -112.09678)
+
+[node name="Tree24" parent="StageTerrain/SectionBeginning" unique_id=662616888 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.00921613, 0, 0.9999576, 0, 1, 0, -0.9999576, 0, -0.00921613, 127.208916, 4.1652603, -76.47284)
+
+[node name="Tree25" parent="StageTerrain/SectionBeginning" unique_id=18475767 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(1.2349064, 0, -0.23766351, 0, 1.2575681, 0, 0.23766351, 0, 1.2349064, 134.44675, 1.5702648, -96.88614)
+
+[node name="Tree40" parent="StageTerrain/SectionBeginning" unique_id=8120001 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(1.2349064, 0, -0.23766351, 0, 1.2575681, 0, 0.23766351, 0, 1.2349064, 143.68275, 1.5702648, -157.64935)
+
+[node name="Tree41" parent="StageTerrain/SectionBeginning" unique_id=1235700543 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.70366055, 0, 1.0422761, 0, 1.2575681, 0, -1.0422761, 0, -0.70366055, 153.16052, 1.570261, -152.82039)
+
+[node name="Tree42" parent="StageTerrain/SectionBeginning" unique_id=684556845 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.70366055, 0, 1.0422761, 0, 1.2575681, 0, -1.0422761, 0, -0.70366055, 89.921265, -2.161173, -169.61171)
 
 [node name="Tree10" parent="StageTerrain/SectionBeginning" unique_id=1923895840 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.7644575, 0, 0, 0, 0.7644575, 0, 0, 0, 0.7644575, 67.83854, 2.5510063, -80.63342)
@@ -477,6 +549,162 @@ transform = Transform3D(-0.31707805, -0.16496132, -0.68594414, -0.09527446, 0.75
 
 [node name="Tree18" parent="StageTerrain/SectionBeginning" unique_id=340809924 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.19372372, 0.14760561, 0.6405336, 0.029826142, 0.7300095, -0.14727215, -0.68194604, 0.07385935, 0.17551836, 99.52366, 13.33663, -153.13585)
+
+[node name="FogVolume2" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=916950711]
+transform = Transform3D(0.8944309, 0, 0.44720644, 0, 1, 0, -0.44720644, 0, 0.8944309, 93.64531, 0, -10.884445)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume2" unique_id=151396583]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume2/StaticBody3D" unique_id=2120600363]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume3" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=583071215]
+transform = Transform3D(0.74820876, 0, 0.99317527, 0, 1, 0, -0.88039416, 0, 0.8440565, 122.252174, 0, -29.628342)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume3" unique_id=307692445]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume3/StaticBody3D" unique_id=599031975]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume4" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=1566613267]
+transform = Transform3D(-0.07010955, 0, 0.99753934, 0, 1, 0, -0.99753934, 0, -0.07010955, 133.85316, 0, -54.69084)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume4" unique_id=569827162]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume4/StaticBody3D" unique_id=2006553119]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume5" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=1200189682]
+transform = Transform3D(0.2053225, 0, 0.97869456, 0, 1, 0, -0.97869456, 0, 0.2053225, 133.42877, 0, -82.27324)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume5" unique_id=1362329575]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume5/StaticBody3D" unique_id=607611090]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume6" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=354708786]
+transform = Transform3D(0.4069187, 0, 0.9134647, 0, 1, 0, -0.9134647, 0, 0.4069187, 140.57751, 0, -109.94461)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume6" unique_id=97091967]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume6/StaticBody3D" unique_id=1332055769]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume7" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=754292869]
+transform = Transform3D(-0.09065678, 0, 0.99588233, 0, 1, 0, -0.99588233, 0, -0.09065678, 3.42482, -8.792168, -47.279953)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume7" unique_id=1421018749]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume7/StaticBody3D" unique_id=1050951709]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume8" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=469434799]
+transform = Transform3D(0.024119757, 0, 0.99970925, 0, 1, 0, -0.99970925, 0, 0.024119757, 3.42482, -8.792168, -72.74881)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume8" unique_id=393113486]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume8/StaticBody3D" unique_id=212264881]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume9" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=1102207389]
+transform = Transform3D(0.39484686, 0, 0.91874707, 0, 1, 0, -0.91874707, 0, 0.39484686, 8.503113, -8.792168, -92.94949)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume9" unique_id=1555821784]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume9/StaticBody3D" unique_id=243465539]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume10" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=286472019]
+transform = Transform3D(0.74581236, 0, 0.6661561, 0, 1, 0, -0.6661561, 0, 0.74581236, 24.746109, -8.792168, -115.500916)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume10" unique_id=1605434304]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume10/StaticBody3D" unique_id=615104031]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume11" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=1138700419]
+transform = Transform3D(0.8413867, 0, 0.54043365, 0, 1, 0, -0.54043365, 0, 0.8413867, 43.882706, -8.792168, -129.34174)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume11" unique_id=1539271494]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume11/StaticBody3D" unique_id=1131542844]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume12" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=181829555]
+transform = Transform3D(0.99200606, 0, 0.12619025, 0, 1, 0, -0.12619025, 0, 0.99200606, 65.99416, -8.792175, -139.03552)
+size = Vector3(33.029053, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume12" unique_id=129780361]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume12/StaticBody3D" unique_id=2093714081]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume13" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=184243955]
+transform = Transform3D(0.4652018, 0, 0.8852047, 0, 1, 0, -0.8852047, 0, 0.4652018, 85.07941, -8.792175, -165.97559)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume13" unique_id=2066259128]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume13/StaticBody3D" unique_id=991940977]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume14" type="FogVolume" parent="StageTerrain/SectionBeginning" unique_id=2114594809]
+transform = Transform3D(0.29412907, 0, 0.9557657, 0, 1, 0, -0.9557657, 0, 0.29412907, 150.37727, -8.792175, -150.72292)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume14" unique_id=242873275]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume14/StaticBody3D" unique_id=1978433787]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
 
 [node name="SectionMaze" type="Node3D" parent="StageTerrain" unique_id=125639718]
 
@@ -671,8 +899,7 @@ transform = Transform3D(0.99710065, 0.009999469, -0.07543895, 0.0042614643, 0.98
 collision_mask = 32
 energy = 5.365
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp13" parent="StageTerrain/SectionMaze/Section1" unique_id=1598473864 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97097087, 0.049517103, -0.23401803, 0.013035965, 0.9659302, 0.25847363, 0.23884451, -0.254021, 0.9372443, -12.925949, 4.560337, 31.320831)
@@ -680,8 +907,7 @@ collision_mask = 32
 energy = 5.365
 lightened = true
 radius = 6.745
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Section2" type="StaticBody3D" parent="StageTerrain/SectionMaze" unique_id=498781656]
 script = ExtResource("10_wp64i")
@@ -796,8 +1022,7 @@ transform = Transform3D(0.39260313, 0, 0.919708, 0, 1.7558181, 0, -0.919708, 0, 
 transform = Transform3D(-0.15222399, -0.3584801, -0.9210429, -0.1392144, 0.9303892, -0.33910933, 0.97849244, 0.07660184, -0.19153316, -58.75912, 5.0130944, -1.0412287)
 lightened = true
 radius = 7.485
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section2" unique_id=1153710746]
 transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.9201722, -54.847603, 7.882675, 10.690287)
@@ -920,14 +1145,97 @@ transform = Transform3D(0.33768767, 0, 0.9412583, 0, 1.7558184, 0, -0.9412583, 0
 transform = Transform3D(0.39260313, 0, 0.919708, 0, 1.7558181, 0, -0.919708, 0, 0.39260313, -57.65812, 8.299149, 34.6453)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section3" unique_id=1763611441]
-transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.9201722, -81.392365, 1.0320592, 24.07821)
+transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.9201722, -78.23006, 1.0320592, 28.692589)
 shape = SubResource("BoxShape3D_e2qcf")
 
 [node name="FogVolume" type="FogVolume" parent="StageTerrain/SectionMaze/Section3" unique_id=1138824356]
 transform = Transform3D(0.93092686, 0, -0.3652057, 0, 1, 0, 0.3652057, 0, 0.93092686, -65.65621, 5.6503983, 38.466812)
 size = Vector3(33.002136, 19.580078, 29.468811)
 
+[node name="PlatformBig1" parent="StageTerrain/SectionMaze/Section3" unique_id=902162979 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(0.3750553, 0.03965726, 0.92615366, 0.02899414, 0.99809384, -0.054479163, -0.9265489, 0.047285736, 0.37319058, -95.263885, -11.477519, 34.680767)
+
+[node name="Borders" type="Node3D" parent="StageTerrain/SectionMaze" unique_id=273879945]
+
+[node name="FogVolume15" type="FogVolume" parent="StageTerrain/SectionMaze/Borders" unique_id=1492075250]
+transform = Transform3D(-0.951951, 0, 0.30625033, 0, 1, 0, -0.30625033, 0, -0.951951, -4.3491864, -8.7921715, 67.64906)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Borders/FogVolume15" unique_id=833971765]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Borders/FogVolume15/StaticBody3D" unique_id=37307421]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="PlatformBig2" parent="StageTerrain/SectionMaze/Borders" unique_id=1721602112 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.94864947, 0, -0.3163293, 0, 1, 0, 0.3163293, 0, 0.94864947, -14.762711, -13.312254, 52.54519)
+
+[node name="PlatformBig3" parent="StageTerrain/SectionMaze/Borders" unique_id=583784427 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.94864947, 0, -0.3163293, 0, 1, 0, 0.3163293, 0, 0.94864947, -2.1875, -12.166841, 57.899033)
+
+[node name="PlatformBig4" parent="StageTerrain/SectionMaze/Borders" unique_id=1523759386 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.94864947, 0, -0.3163293, 0, 1, 0, 0.3163293, 0, 0.94864947, -33.729588, -13.312254, -10.465595)
+
+[node name="PlatformBig5" parent="StageTerrain/SectionMaze/Borders" unique_id=1022790106 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.94864947, 0, -0.3163293, 0, 1, 0, 0.3163293, 0, 0.94864947, -8.905973, -13.312254, -1.1951623)
+
+[node name="Tree1" parent="StageTerrain/SectionMaze/Borders" unique_id=24638633 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8050258, 3.302947, 60.838078)
+
+[node name="Tree2" parent="StageTerrain/SectionMaze/Borders" unique_id=510251224 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.062298, 2.287456, 57.02265)
+
 [node name="SectionItem" type="Node3D" parent="StageTerrain" unique_id=1184706310]
+
+[node name="Tree10" parent="StageTerrain/SectionItem" unique_id=652833911 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.8098415, 0, -0.5866487, 0, 1, 0, 0.5866487, 0, 0.8098415, 27.036554, 3.7274933, 65.20786)
+
+[node name="Tree11" parent="StageTerrain/SectionItem" unique_id=1898296504 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.99946046, 0, -0.032844067, 0, 1, 0, 0.032844067, 0, 0.99946046, 52.83256, 3.7274895, 56.855724)
+
+[node name="Tree12" parent="StageTerrain/SectionItem" unique_id=1473223704 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.99946046, 0, -0.032844067, 0, 1, 0, 0.032844067, 0, 0.99946046, 85.00048, 3.7274895, 44.384193)
+
+[node name="Tree13" parent="StageTerrain/SectionItem" unique_id=822033511 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.70836806, 0, -0.7058434, 0, 1, 0, 0.7058434, 0, -0.70836806, 78.92851, 3.7274857, 33.92312)
+
+[node name="Tree14" parent="StageTerrain/SectionItem" unique_id=1928069895 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.92452526, 0, -0.38112062, 0, 1, 0, 0.38112062, 0, -0.92452526, 84.75076, 3.7274857, -17.212181)
+
+[node name="Tree16" parent="StageTerrain/SectionItem" unique_id=1097603856 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.8448138, 0, -0.53506017, 0, 1, 0, 0.53506017, 0, -0.8448138, -24.041252, 3.7274857, -65.65777)
+
+[node name="Tree17" parent="StageTerrain/SectionItem" unique_id=1142210741 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.8897482, 0, 0.45645148, 0, 1, 0, -0.45645148, 0, 0.8897482, -20.348854, 3.7274857, -11.340008)
+
+[node name="Tree15" parent="StageTerrain/SectionItem" unique_id=1481531899 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.8427109, 0, 0.53836626, 0, 1, 0, -0.53836626, 0, 0.8427109, 80.7032, 3.7274895, -34.736736)
+
+[node name="Tree19" parent="StageTerrain/SectionItem" unique_id=666467902 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.28409088, 0, -0.95879734, 0, 1, 0, 0.95879734, 0, 0.28409088, 53.552197, 3.7274895, -70.54057)
+
+[node name="Tree20" parent="StageTerrain/SectionItem" unique_id=817260665 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.8427109, 0, 0.53836626, 0, 1, 0, -0.53836626, 0, 0.8427109, 57.609585, 3.7274895, -61.67454)
+
+[node name="Tree21" parent="StageTerrain/SectionItem" unique_id=597448787 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.9530315, 0, -0.30287123, 0, 1, 0, 0.30287123, 0, -0.9530315, 15.062198, 3.7274895, -83.945045)
+
+[node name="Tree22" parent="StageTerrain/SectionItem" unique_id=1071499894 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.027261391, 0, 0.9996285, 0, 1, 0, -0.9996285, 0, -0.027261391, 40.269283, 3.7274895, -78.95696)
+
+[node name="Tree23" parent="StageTerrain/SectionItem" unique_id=810810430 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.9530315, 0, -0.30287123, 0, 1, 0, 0.30287123, 0, -0.9530315, 30.428682, 3.7274895, -84.69169)
+
+[node name="Tree24" parent="StageTerrain/SectionItem" unique_id=1716914383 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.61352515, 0, 0.7896752, 0, 1, 0, -0.7896752, 0, 0.61352515, 1.5043268, 3.7274895, -89.82112)
+
+[node name="Tree25" parent="StageTerrain/SectionItem" unique_id=1926190658 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.5890157, 0, -0.80812174, 0, 1, 0, 0.80812174, 0, 0.5890157, -22.090328, 3.7274895, -79.64417)
+
+[node name="Tree26" parent="StageTerrain/SectionItem" unique_id=1323441678 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.61352515, 0, 0.7896752, 0, 1, 0, -0.7896752, 0, 0.61352515, -10.732619, 3.7274895, -80.49677)
 
 [node name="PlatformMedium2" parent="StageTerrain/SectionItem" unique_id=1877349632 instance=ExtResource("6_1k0rt")]
 transform = Transform3D(0.885625, 0, -0.22000542, -0.020227037, 0.9977965, -0.042405438, 0.3041858, 0.06634914, 0.6377173, -3.5506754, -1.2259121, 38.241558)
@@ -935,59 +1243,49 @@ transform = Transform3D(0.885625, 0, -0.22000542, -0.020227037, 0.9977965, -0.04
 [node name="WallMedium1" parent="StageTerrain/SectionItem" unique_id=932086650 instance=ExtResource("27_h03wj")]
 transform = Transform3D(0.7847711, 0.15772824, -0.15085018, -0.08525267, 1.4519258, 0.016387435, 0.12118317, 0, 0.9884206, 11.621344, -2.895216, 24.123512)
 
-[node name="WallMedium2" parent="StageTerrain/SectionItem" unique_id=242606462 instance=ExtResource("27_h03wj")]
-transform = Transform3D(0.5993336, 0.11445217, -0.8532617, -0.10936006, 1.4946527, 0.017317424, 0.8236381, 0.11517231, 0.62318903, 18.118385, -4.3635216, 57.166466)
-
 [node name="PlatformMedium3" parent="StageTerrain/SectionItem" unique_id=316400307 instance=ExtResource("28_ead15")]
 transform = Transform3D(0.98706543, 0, -0.16031796, 0, 1, 0, 0.16031796, 0, 0.98706543, 3.5381851, 1.962019, 18.001348)
 
 [node name="Lamp" parent="StageTerrain/SectionItem" unique_id=476862091 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.44524997, -0.8351241, -0.32298675, 0.5073953, 0.53253186, -0.6774658, 0.73776865, 0.1377596, 0.66084766, 3.8604078, 6.8406916, 28.377539)
 collision_mask = 32
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp2" parent="StageTerrain/SectionItem" unique_id=52053555 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.97396964, 0.19720541, -0.11177373, 0.22165823, 0.9317689, -0.287532, 0.0474447, -0.30482292, -0.95122665, 19.086788, 4.538642, 46.40689)
 collision_mask = 32
 lightened = true
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp4" parent="StageTerrain/SectionItem" unique_id=1469764807 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.93013906, -0.08261662, 0.3577929, 0.07485032, 0.99656165, 0.0355269, -0.35949805, -0.0062640607, 0.93312484, 55.43553, 4.2767406, 4.6836624)
 collision_mask = 32
 lightened = true
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp7" parent="StageTerrain/SectionItem" unique_id=547105958 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.93013906, -0.08261662, 0.3577929, 0.07485032, 0.99656165, 0.0355269, -0.35949805, -0.0062640607, 0.93312484, 55.43553, 4.2767406, 4.6836624)
 collision_mask = 32
 lightened = true
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp6" parent="StageTerrain/SectionItem" unique_id=35929439 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.038825423, -0.9681542, -0.24732605, 0.40791214, 0.2413063, -0.88055617, 0.9121953, -0.0666994, 0.4042905, 35.91213, 5.133695, -26.751572)
+transform = Transform3D(0.088083915, 0.99551535, -0.03450372, -0.40017614, 0.06708571, 0.91397965, 0.9121953, -0.0666994, 0.4042905, 27.326035, 5.133695, -27.473982)
 collision_mask = 32
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp5" parent="StageTerrain/SectionItem" unique_id=1986747598 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.4327621, 0.06456001, -0.8991934, 0.074850336, 0.99656177, 0.03552691, 0.89839554, -0.051930267, -0.43610653, 64.11251, 2.2592897, 25.453697)
 collision_mask = 32
 lightened = true
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp3" parent="StageTerrain/SectionItem" unique_id=779195708 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.8180134, -0.01717715, 0.5749424, 0.22165821, 0.93176883, -0.28753197, -0.53077465, 0.36264572, 0.76600695, 35.155067, 4.055804, 31.364304)
 collision_mask = 32
 lightened = true
 radius = 10.875
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="PlatformMedium4" parent="StageTerrain/SectionItem" unique_id=1109759329 instance=ExtResource("6_1k0rt")]
 transform = Transform3D(0.99371284, 0, -0.11195899, 0, 1, 0, 0.11195899, 0, 0.99371284, 13.224653, -1.9777422, 40.01149)
@@ -998,18 +1296,6 @@ transform = Transform3D(0.61179185, 0, -0.79101884, 0, 1, 0, 0.79101884, 0, 0.61
 [node name="PlatformMedium6" parent="StageTerrain/SectionItem" unique_id=178722096 instance=ExtResource("6_1k0rt")]
 transform = Transform3D(0.02592295, 0, -0.8399651, 0, 0.840365, 0, 0.8399651, 0, 0.02592295, 34.481155, -2.3067417, -17.484972)
 
-[node name="RockBig15" parent="StageTerrain/SectionItem" unique_id=45748832 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.039848577, 0.5117783, -1.9917066, -1.450775, -0.050268844, 0.0045141047, -0.061255053, 0.857645, 1.1887654, 49.84425, 5.8390675, 53.004913)
-
-[node name="RockBig16" parent="StageTerrain/SectionItem" unique_id=76935678 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.072216354, 0.98033077, -0.44301146, -1.450775, -0.050268844, 0.0045141065, -0.0111753065, 0.19084907, 2.2767956, 75.536095, 5.204941, 27.642475)
-
-[node name="RockBig17" parent="StageTerrain/SectionItem" unique_id=1705108508 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.07306789, 0.99730283, -0.123946466, 1.4497461, 0.048178125, -0.093473926, -0.054641508, -0.05535809, -2.3142986, 82.63772, 5.99891, -7.467556)
-
-[node name="RockBig18" parent="StageTerrain/SectionItem" unique_id=11090424 instance=ExtResource("3_wp64i")]
-transform = Transform3D(-0.06132118, 0.03941954, -2.3156276, 1.4497461, 0.04817812, -0.09347392, 0.06755978, -0.9980599, -0.09597015, 60.523983, 5.998914, -30.458126)
-
 [node name="RockBig19" parent="StageTerrain/SectionItem" unique_id=1054508418 instance=ExtResource("3_wp64i")]
 transform = Transform3D(0.08801817, -0.99399894, 0.21122837, -1.442372, -0.05071272, 0.24852312, -0.14799814, -0.09691621, -2.2964525, 18.159927, 2.665677, -8.416123)
 
@@ -1019,17 +1305,62 @@ transform = Transform3D(-1.8235226, -0.1064397, 0.2420794, -0.11127713, 2.086282
 [node name="RockBig20" parent="StageTerrain/SectionItem" unique_id=625472094 instance=ExtResource("3_wp64i")]
 transform = Transform3D(0.08801817, -0.99399894, 0.21122837, 1.4305146, 0.07441755, 0.36422613, -0.23657663, 0.08016581, 2.280964, 17.337612, 2.665677, -35.891705)
 
-[node name="RockBig21" parent="StageTerrain/SectionItem" unique_id=658881069 instance=ExtResource("3_wp64i")]
-transform = Transform3D(0.08801818, -0.9939989, 0.21122833, -1.4497856, -0.058981214, 0.047061205, -0.021493465, -0.09211807, -2.309381, 45.237457, 2.665677, -46.327507)
+[node name="RockBig21" parent="StageTerrain/SectionItem" unique_id=580965138 instance=ExtResource("3_wp64i")]
+transform = Transform3D(-1.011169, -0.7165089, -0.10513516, 0.21477474, -0.081289254, -2.2862434, 1.020537, -0.692824, 0.37697577, 54.72252, 2.665677, -40.364925)
 
 [node name="PlatformBig2" parent="StageTerrain/SectionItem" unique_id=11660727 instance=ExtResource("5_dskoi")]
 transform = Transform3D(0.8953333, 0, 0.44539684, 0, 1, 0, -0.44539684, 0, 0.8953333, 35.598343, -10.958073, 38.42138)
+
+[node name="PlatformBig8" parent="StageTerrain/SectionItem" unique_id=767316316 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.8953333, 0, 0.44539684, 0, 1, 0, -0.44539684, 0, 0.8953333, 19.917488, -12.454262, 58.662575)
+
+[node name="PlatformBig9" parent="StageTerrain/SectionItem" unique_id=469167387 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.8953333, 0, 0.44539684, 0, 1, 0, -0.44539684, 0, 0.8953333, 47.335003, -12.454262, 58.10111)
+
+[node name="PlatformBig10" parent="StageTerrain/SectionItem" unique_id=199703322 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.88927305, 0, 0.4573767, 0, 1, 0, -0.4573767, 0, 0.88927305, 81.577965, -12.454262, 46.01563)
+
+[node name="PlatformBig11" parent="StageTerrain/SectionItem" unique_id=2101154814 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 90.66883, -12.454262, 26.7582)
+
+[node name="PlatformBig12" parent="StageTerrain/SectionItem" unique_id=840170155 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 92.350334, -12.454262, 46.0239)
+
+[node name="PlatformBig13" parent="StageTerrain/SectionItem" unique_id=1573491380 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 88.1751, -12.454262, -9.055105)
+
+[node name="PlatformBig14" parent="StageTerrain/SectionItem" unique_id=1790680614 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 85.02435, -12.454262, -44.25127)
+
+[node name="PlatformBig15" parent="StageTerrain/SectionItem" unique_id=416615808 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 65.07976, -12.454262, -41.815056)
+
+[node name="PlatformBig16" parent="StageTerrain/SectionItem" unique_id=1947884370 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 55.775352, -12.234055, -76.3111)
+
+[node name="PlatformBig22" parent="StageTerrain/SectionItem" unique_id=1188737714 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 84.51521, -12.234055, -78.2812)
+
+[node name="PlatformBig17" parent="StageTerrain/SectionItem" unique_id=1187965508 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 32.778297, -12.234055, -89.21066)
+
+[node name="PlatformBig18" parent="StageTerrain/SectionItem" unique_id=2109740322 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, 6.917568, -12.234055, -88.50918)
+
+[node name="PlatformBig19" parent="StageTerrain/SectionItem" unique_id=2128732385 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, -20.640345, -12.234055, -86.564476)
+
+[node name="PlatformBig20" parent="StageTerrain/SectionItem" unique_id=252385320 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, -30.930656, -12.234055, -56.314545)
+
+[node name="PlatformBig21" parent="StageTerrain/SectionItem" unique_id=99837118 instance=ExtResource("5_dskoi")]
+transform = Transform3D(0.9996323, 0, 0.027115554, 0, 1, 0, -0.027115554, 0, 0.9996323, -30.221138, -12.234055, -30.157713)
 
 [node name="PlatformBig3" parent="StageTerrain/SectionItem" unique_id=1548227477 instance=ExtResource("5_dskoi")]
 transform = Transform3D(0.99942815, 0, -0.03381449, 0, 1, 0, 0.03381449, 0, 0.99942815, 60.83487, -11.306656, -6.902103)
 
 [node name="PlatformBig4" parent="StageTerrain/SectionItem" unique_id=592988002 instance=ExtResource("5_dskoi")]
-transform = Transform3D(0.99942815, 0, -0.03381449, 0, 1, 0, 0.03381449, 0, 0.99942815, 29.210049, -11.306656, -61.599953)
+transform = Transform3D(0.99942815, 0, -0.03381449, 0, 1, 0, 0.03381449, 0, 0.99942815, 29.210049, -8.807815, -61.599953)
 
 [node name="PlatformBig5" parent="StageTerrain/SectionItem" unique_id=622517028 instance=ExtResource("5_dskoi")]
 transform = Transform3D(-0.0067519397, 0, 0.99997723, 0, 1, 0, -0.99997723, 0, -0.0067519397, 0.011198044, -12.71888, -60.41236)
@@ -1067,46 +1398,43 @@ shape = SubResource("BoxShape3D_yqh5f")
 transform = Transform3D(-0.9965702, 0.08246867, 0.0068567693, 0.08222768, 0.97751486, 0.19417322, 0.009310812, 0.19407108, -0.98094326, -4.9877763, 3.6761546, -51.212914)
 collision_mask = 32
 radius = 4.44
-light_up_delay = null
-lightable_by_player = null
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="Lamp10" parent="StageTerrain/SectionItem/GhostedObject2" unique_id=1544862244 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.9965702, 0.082468666, 0.0068567633, 0.029849017, 0.43550426, -0.8996916, -0.07718235, -0.8964011, -0.43647212, -4.991217, 5.6290255, -46.085236)
 collision_mask = 32
 radius = 5.055
-light_up_delay = null
-lightable_by_player = null
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="Lamp11" parent="StageTerrain/SectionItem/GhostedObject2" unique_id=1512193254 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.9965702, 0.08246867, 0.0068567656, 0.082689635, 0.99562645, 0.043477923, -0.0032410044, 0.04389569, -0.9990308, -4.9606414, 8.100549, -44.42532)
 collision_mask = 32
 radius = 4.44
-light_up_delay = null
-lightable_by_player = null
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="Lamp12" parent="StageTerrain/SectionItem/GhostedObject2" unique_id=1419256380 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.16798663, -0.029077753, 0.9853604, 0.08268964, 0.99562657, 0.04347793, -0.98231536, 0.08878288, -0.16484727, -6.2579947, 8.100549, -40.00652)
 collision_mask = 32
 radius = 4.44
-light_up_delay = null
-lightable_by_player = null
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="Lamp13" parent="StageTerrain/SectionItem/GhostedObject2" unique_id=1561112107 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(-0.8443764, 0.09316708, -0.5275874, 0.08268964, 0.9956265, 0.043477926, 0.5293309, -0.006914418, -0.8483873, -4.6776333, 8.100549, -37.016865)
 collision_mask = 32
 radius = 4.44
-light_up_delay = null
-lightable_by_player = null
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="Lamp14" parent="StageTerrain/SectionItem" unique_id=1475420339 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.015043796, -0.1960283, 0.98048276, 0.08222767, 0.97751486, 0.19417322, -0.99650013, 0.07770181, 0.030824695, -9.932026, 2.51256, -57.66734)
 collision_mask = 32
 radius = 10.825
-light_up_delay = null
-lightable_by_player = null
-
-[node name="PlatformMedium7" parent="StageTerrain/SectionItem" unique_id=538234974 instance=ExtResource("28_ead15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.697144, 1.2411232, -52.961437)
+light_up_delay = 1.5
+lightable_by_player = true
 
 [node name="GhostedObject3" type="StaticBody3D" parent="StageTerrain/SectionItem" unique_id=375715746]
 script = ExtResource("10_wp64i")
@@ -1123,6 +1451,228 @@ transform = Transform3D(3.411657, 0, 0, 0, 6.5704846, 0, 0, 0, 3.3829, 19.87998,
 
 [node name="PlatformSmall1" parent="StageTerrain/SectionItem" unique_id=1180044837 instance=ExtResource("28_yqh5f")]
 transform = Transform3D(1.1905118, -0.15994027, -0.31892982, 0.2758123, 0.96468085, 0.1501661, 0.36147648, -0.20930833, 0.9358066, 4.524532, 4.817989, 9.160652)
+
+[node name="PlatformSmall3" parent="StageTerrain/SectionItem" unique_id=1300357962 instance=ExtResource("28_yqh5f")]
+transform = Transform3D(0.71722335, -0.15749143, 0.1916302, 0.14398599, 0.7417567, 0.0707103, -0.20197457, -0.030468969, 0.73089874, 12.294265, 2.159299, -69.39572)
+
+[node name="Tree1" parent="StageTerrain/SectionItem" unique_id=2046393568 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.002458, 4.171024, 61.44519)
+
+[node name="Tree2" parent="StageTerrain/SectionItem" unique_id=600272071 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.8286725, 0, 0.5597337, 0, 1, 0, -0.5597337, 0, 0.8286725, 39.925472, 4.17102, 61.03332)
+
+[node name="Tree3" parent="StageTerrain/SectionItem" unique_id=1365015668 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.8286725, 0, 0.5597337, 0, 1, 0, -0.5597337, 0, 0.8286725, 71.105995, 4.17102, 45.641243)
+
+[node name="Tree4" parent="StageTerrain/SectionItem" unique_id=1662403689 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.15958378, 0, -0.9871844, 0, 1, 0, 0.9871844, 0, -0.15958378, 84.72299, 4.171016, 21.656523)
+
+[node name="Tree5" parent="StageTerrain/SectionItem" unique_id=1701932064 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.5304563, 0, 0.8477124, 0, 1, 0, -0.8477124, 0, 0.5304563, 82.352875, 4.17102, -0.78323126)
+
+[node name="Tree7" parent="StageTerrain/SectionItem" unique_id=643337872 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(0.3760853, 0, 0.92658514, 0, 1, 0, -0.92658514, 0, 0.3760853, -23.565819, 4.17102, -49.061554)
+
+[node name="Tree8" parent="StageTerrain/SectionItem" unique_id=127999856 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.45835534, 0, -0.88876903, 0, 1, 0, 0.88876903, 0, -0.45835534, -19.321175, 4.17102, -27.911194)
+
+[node name="Tree9" parent="StageTerrain/SectionItem" unique_id=1083260152 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.45835534, 0, -0.88876903, 0, 1, 0, 0.88876903, 0, -0.45835534, -13.671423, 3.0067468, 2.0198917)
+
+[node name="Tree6" parent="StageTerrain/SectionItem" unique_id=332711061 instance=ExtResource("24_j0ag8")]
+transform = Transform3D(-0.37245178, 0, -0.9280516, 0, 1, 0, 0.9280516, 0, -0.37245178, 70.38173, 4.171024, -37.284966)
+
+[node name="FogVolume16" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=285582557]
+transform = Transform3D(-0.9990988, 0, -0.042445675, 0, 1, 0, 0.042445675, 0, -0.9990988, 24.737993, -8.7921715, 68.32762)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume16" unique_id=547488535]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume16/StaticBody3D" unique_id=847837796]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume17" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=572004655]
+transform = Transform3D(-0.91773087, 0, -0.3972029, 0, 1, 0, 0.3972029, 0, -0.91773087, 53.68915, -8.7921715, 62.091797)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume17" unique_id=53425351]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume17/StaticBody3D" unique_id=1759180167]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume18" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1816532087]
+transform = Transform3D(-0.75090647, 0, -0.6604086, 0, 1, 0, 0.6604086, 0, -0.75090647, 76.50665, -8.7921715, 46.97144)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume18" unique_id=1057600069]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume18/StaticBody3D" unique_id=102806721]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume19" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1398059112]
+transform = Transform3D(-0.04228276, 0, -0.99910563, 0, 1, 0, 0.99910563, 0, -0.04228276, 87.34131, -8.7921715, 25.717968)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume19" unique_id=2006623444]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume19/StaticBody3D" unique_id=1743269376]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume20" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1953032732]
+transform = Transform3D(0.045044187, 0, -0.99898493, 0, 1, 0, 0.99898493, 0, 0.045044187, 87.34131, -8.7921715, -5.5314636)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume20" unique_id=1213051965]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume20/StaticBody3D" unique_id=1445072819]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume21" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1354430392]
+transform = Transform3D(0.045044187, 0, -0.99898493, 0, 1, 0, 0.99898493, 0, 0.045044187, 87.34131, -8.7921715, -33.447468)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume21" unique_id=1161448663]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume21/StaticBody3D" unique_id=18622714]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume22" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1237279306]
+transform = Transform3D(0.99909776, 0, -0.042468727, 0, 1, 0, 0.042468727, 0, 0.99909776, 72.25965, -8.7921715, -39.517418)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume22" unique_id=20667045]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume22/StaticBody3D" unique_id=1195621564]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume23" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1065766862]
+transform = Transform3D(-0.14627564, 0.010137653, 0.98919207, 0.08779897, 0.99613446, 0.0027743585, -0.98534, 0.08725586, -0.14660028, 53.49031, -11.462368, -66.76164)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume23" unique_id=1161645570]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume23/StaticBody3D" unique_id=21607326]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume24" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1805974070]
+transform = Transform3D(0.97755635, 0, -0.21067397, 0, 1, 0, 0.21067397, 0, 0.97755635, 43.329124, -8.792168, -91.62476)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume24" unique_id=217145694]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume24/StaticBody3D" unique_id=1971680617]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume25" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=532930890]
+transform = Transform3D(0.99871486, 0, 0.050683886, 0, 1, 0, -0.050683886, 0, 0.99871486, 15.276215, -8.792168, -91.62476)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume25" unique_id=74295511]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume25/StaticBody3D" unique_id=213001652]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume26" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=334919132]
+transform = Transform3D(0.99871486, 0, 0.050683886, 0, 1, 0, -0.050683886, 0, 0.99871486, -15.674631, -8.792168, -91.87053)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume26" unique_id=920435385]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume26/StaticBody3D" unique_id=1649526683]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume27" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=14311337]
+transform = Transform3D(-0.20854752, 0, -0.9780124, 0, 1, 0, 0.9780124, 0, -0.20854752, -22.6982, -8.792168, -75.56135)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume27" unique_id=336900828]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume27/StaticBody3D" unique_id=62408513]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume28" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1460184313]
+transform = Transform3D(0.10066781, 0, -0.9949202, 0.11890249, 0.9928331, 0.012030768, 0.9877897, -0.11950956, 0.099946335, -24.683434, -8.792168, -51.68549)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume28" unique_id=820459392]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume28/StaticBody3D" unique_id=337162381]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume29" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=893876992]
+transform = Transform3D(0.20406114, 0, -0.97895825, 0, 1, 0, 0.97895825, 0, 0.20406114, -22.967665, -3.7984438, -26.903316)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume29" unique_id=1362883306]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume29/StaticBody3D" unique_id=1446108781]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume31" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=370966411]
+transform = Transform3D(0.097377375, 0, -0.9952476, 0, 1, 0, 0.9952476, 0, 0.097377375, -20.106384, -3.7984438, -12.678066)
+size = Vector3(34.83008, 35.168945, 23.073975)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume31" unique_id=466452325]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume31/StaticBody3D" unique_id=65889260]
+transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="FogVolume30" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1997301293]
+transform = Transform3D(0.9441826, 0, -0.32942253, 0, 1, 0, 0.32942253, 0, 0.9441826, -11.722834, -3.7984438, 6.477551)
+size = Vector3(26.210938, 35.168945, 12.298828)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume30" unique_id=1948481032]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume30/StaticBody3D" unique_id=1262997958]
+transform = Transform3D(1.0000007, 0, -2.682209e-07, 0, 1, 0, 2.682209e-07, 0, 1.0000007, -1.7915068, 0, 0.71484184)
+shape = SubResource("BoxShape3D_jq4jy")
 
 [node name="SectionDark" type="Node3D" parent="StageTerrain" unique_id=1401378317]
 
@@ -1238,204 +1788,187 @@ transform = Transform3D(0.5972722, 0, 0.8020386, 0, 1, 0, -0.8020386, 0, 0.59727
 transform = Transform3D(0.7453787, 0, -0.6666413, 0, 1, 0, 0.6666413, 0, 0.7453787, -72.695816, 2.9705048, -61.391045)
 energy = 32.075
 radius = 9.565
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp3" parent="StageTerrain/SectionDark" unique_id=148588594 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.7453787, 0, -0.6666413, 0, 1, 0, 0.6666413, 0, 0.7453787, -67.526794, 2.9705048, -53.950554)
 energy = 32.075
 radius = 9.565
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp2" parent="StageTerrain/SectionDark" unique_id=1291013576 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -79.02812, 2.9705048, -67.77374)
 energy = 32.075
 radius = 9.565
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp4" parent="StageTerrain/SectionDark" unique_id=1692833669 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.5606, 7.220936, -90.65829)
 energy = 18.455
 lightened = true
 radius = 9.565
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp5" parent="StageTerrain/SectionDark" unique_id=489265670 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -92.23214, 7.2209344, -95.36081)
 energy = 18.455
 radius = 9.565
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp6" parent="StageTerrain/SectionDark" unique_id=1920978546 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -98.66279, 7.2209344, -97.5253)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp7" parent="StageTerrain/SectionDark" unique_id=954490476 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -103.54052, 7.2209344, -100.57388)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp8" parent="StageTerrain/SectionDark" unique_id=2099484610 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -108.80625, 7.2209344, -106.17219)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp15" parent="StageTerrain/SectionDark" unique_id=1181373496 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -109.74305, 7.2209344, -109.83738)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp16" parent="StageTerrain/SectionDark" unique_id=1557732303 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -109.74305, 7.2209344, -109.83738)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp9" parent="StageTerrain/SectionDark" unique_id=227749633 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -107.97482, 7.2209344, -100.24131)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp10" parent="StageTerrain/SectionDark" unique_id=421213378 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -113.406845, 7.2209344, -100.29674)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp11" parent="StageTerrain/SectionDark" unique_id=1093297143 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -119.670296, 7.2209344, -101.07274)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp12" parent="StageTerrain/SectionDark" unique_id=165862089 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -102.21023, 7.2209344, -94.75386)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp13" parent="StageTerrain/SectionDark" unique_id=13852291 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -105.70224, 7.2209344, -90.929276)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp14" parent="StageTerrain/SectionDark" unique_id=1646319534 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -108.86168, 7.2209344, -86.32869)
 energy = 15.665
 radius = 9.275
-light_up_delay = null
-lightable_by_player = null
+lightable_by_player = true
 
 [node name="Lamp17" parent="StageTerrain/SectionDark" unique_id=1526590075 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -92.889465, -0.3598318, -9.27301)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
+
+[node name="Lamp32" parent="StageTerrain/SectionDark" unique_id=1004622264 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -95.40948, -0.3598318, -10.785683)
+radius = 5.68
+light_up_delay = 2.0
+
+[node name="Lamp33" parent="StageTerrain/SectionDark" unique_id=1038545409 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.99503917, 0.078443356, -0.061188035, -0.09619407, 0.9155161, -0.39061093, 0.02537778, 0.39455906, 0.91852015, -97.06947, 3.501021, -11.206577)
+radius = 5.68
+light_up_delay = 2.0
+
+[node name="Lamp34" parent="StageTerrain/SectionDark" unique_id=1955997253 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.9821908, -0.008655962, -0.18768704, -0.02114377, 0.9875005, -0.15619087, 0.186693, 0.15737769, 0.9697309, -98.50549, 4.204804, -13.281234)
+radius = 5.68
+light_up_delay = 2.0
 
 [node name="Lamp18" parent="StageTerrain/SectionDark" unique_id=641170585 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -88.40679, -0.3598318, -10.598757)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp19" parent="StageTerrain/SectionDark" unique_id=1215215093 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -83.99928, -0.3598318, -10.431635)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp20" parent="StageTerrain/SectionDark" unique_id=2090920161 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -80.381584, -0.3598318, -9.493546)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp21" parent="StageTerrain/SectionDark" unique_id=1740306481 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -77.454254, -0.3598318, -7.18997)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp31" parent="StageTerrain/SectionDark" unique_id=310423865 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -76.50503, -0.3598318, -3.709484)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp22" parent="StageTerrain/SectionDark" unique_id=1814713160 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -78.315056, -0.3598318, -0.35163617)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp23" parent="StageTerrain/SectionDark" unique_id=78307759 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -79.736374, -0.3598318, 3.1797755)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp24" parent="StageTerrain/SectionDark" unique_id=1270312029 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -81.83568, -0.3598318, 7.172819)
 radius = 5.68
-light_up_delay = null
-lightable_by_player = null
 
 [node name="Lamp25" parent="StageTerrain/SectionDark" unique_id=571249038 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -83.54794, -0.3598318, 11.447858)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp26" parent="StageTerrain/SectionDark" unique_id=867520704 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.44944, -0.3598318, 16.357418)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp28" parent="StageTerrain/SectionDark" unique_id=1862203151 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.44944, -0.3598318, 16.357418)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp27" parent="StageTerrain/SectionDark" unique_id=1838551191 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.17213, -0.3598318, 19.947351)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp29" parent="StageTerrain/SectionDark" unique_id=123894614 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -82.49576, 0.5673318, 23.000189)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="Lamp30" parent="StageTerrain/SectionDark" unique_id=1036527814 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -79.12685, -0.3598318, 23.818127)
 radius = 5.68
 light_up_delay = 2.0
-lightable_by_player = null
 
 [node name="PillarShort" parent="StageTerrain/SectionDark" unique_id=946608214 instance=ExtResource("23_4nlgn")]
 transform = Transform3D(0.99999416, -0.003403973, -8.930057e-06, 0.003403973, 0.99998045, 0.0052416567, -8.930057e-06, -0.0052416567, 0.9999862, -81.09231, 4.7537494, -72.216995)
@@ -1479,6 +2012,11 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig4/StaticBody3D" unique_id=1677644462]
 shape = SubResource("ConcavePolygonShape3D_yqh5f")
 
+[node name="SectionFinal" type="Node3D" parent="StageTerrain" unique_id=1270367642]
+
+[node name="PlatformBig1" parent="StageTerrain/SectionFinal" unique_id=1752440332 instance=ExtResource("14_fdf5u")]
+transform = Transform3D(0.42814514, 0, -0.90371, 0, 1, 0, 0.90371, 0, 0.42814514, -110.40156, -10.6107435, 38.631496)
+
 [node name="EnemySpawnPoints" type="Node3D" parent="." unique_id=1507018028]
 
 [node name="RolyPoly" type="Marker3D" parent="EnemySpawnPoints" unique_id=354015645]
@@ -1502,7 +2040,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.618694, 6.649065, -7.03727
 script = ExtResource("8_x43os")
 
 [node name="Ant" type="Marker3D" parent="EnemySpawnPoints" unique_id=517211731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.450287, 6.649065, -68.55286)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.446615, 8.308702, -73.22632)
 script = ExtResource("20_yqh5f")
 
 [node name="RolyPoly6" type="Marker3D" parent="EnemySpawnPoints" unique_id=900015513]
