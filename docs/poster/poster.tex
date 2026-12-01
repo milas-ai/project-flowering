@@ -20,6 +20,7 @@
 \definecolor{SiteSage}{HTML}{8FA36B}
 \definecolor{SiteCream}{HTML}{F0EEE4}
 \definecolor{SiteSoftCream}{HTML}{F5F4EE}
+\definecolor{SiteAccent}{HTML}{db9bb2}
 
 \colorlet{IMEbg}{white}
 \colorlet{IMEframe}{SiteCardGreen}
@@ -167,6 +168,7 @@
 	
 }
 
+
 % Results box
 \posterbox[adjusted title = Resultados, smallmargins]
           {name=results, below=context, column=1, span=12, rowspan=1.3}{
@@ -180,10 +182,10 @@
 
 
 % QR code box
-\posterbox[adjusted title = Site do projeto, smallmargins]
+\posterbox[adjusted title = Site do projeto, smallmargins, coltitle=white, boxed title style = {colback = SiteAccent}]
 					{name=qrcode, between=results and footerbox, column=10, span=3}{
-	% \centering
-	% \includegraphics[width=0.8\linewidth]{site-qrcode}
+	\centering
+	\includegraphics[width=\linewidth]{site-qrcode}
 }
 
 \end{tcbposter}
