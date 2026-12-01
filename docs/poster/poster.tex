@@ -161,13 +161,17 @@
 }
 
 
-% Placeholder box
-\posterbox[adjusted title = Placeholder, smallmargins]
-					{name=placeholder, below=titlebox, column=9, span=4, rowspan=2.12}{
-
+% Visual box
+\posterbox[adjusted title = Visuais, smallmargins]
+					{name=visuals, below=titlebox, column=9, span=4, rowspan=2.12}{
 	{\centering
 	\roundimg{\includegraphics[width=0.95\linewidth]{forest-rain}}\par}
 	\vspace{0.2\baselineskip}
+	\small
+	A visão artística foi limitada pela ausência de certos recursos nativos na \textit{engine} de desenvolvimento.
+	Um exemplo de programa criado para contornar esses limites é ilustrado acima, onde as particulas 2D de chuva passam
+	por transformaçoes vetoriais para atingir uma perspectiva 3D, orientando-se em uma direção fixa no mundo, independentemente da visão do
+	jogador.
 }
 
 
