@@ -135,6 +135,7 @@
 %  Context box
 \posterbox[adjusted title = Contexto, smallmargins]
 					{name=context, below=titlebox, column=1, span=4, rowspan=2.067}{
+	
 	\small
 	A computação gráfica e os jogos evoluíram conjuntamente ao decorrer da história em busca de
 	replicar a realidade. Durante essa trajetória,	diferentes técnicas	envolvendo conceitos como
@@ -150,15 +151,17 @@
 % Isometric box
 \posterbox[adjusted title = Isometria, smallmargins]
 			{name=isometric, below=titlebox, column=5, span=4, rowspan=2.067}{
-	{\centering
-	\roundimg{\includegraphics[width=0.95\linewidth]{outline-compairson}}\par}
-	\vspace{0.2\baselineskip}
 	
 	\small
 	A adoção de uma projeção ortogonal em estilo isométrico gera diversos desafios de \textit{level design}
 	que devem ser considerados durante a construção das fases. Um exemplo de desafio
 	é a noção de níveis verticais do ambiente. A imagem acima ilustra como o uso de uma técnica de contorno de geometrias ajuda
 	a eliminar a ambiguidade de profundidade no cenário.
+	
+	{\centering
+	\roundimg{\includegraphics[width=0.95\linewidth]{outline-comparison}}\par}
+	\vspace{0.2\baselineskip}
+
 }
 
 
@@ -166,18 +169,44 @@
 \posterbox[adjusted title = Placeholder, smallmargins]
 					{name=placeholder, below=titlebox, column=9, span=4, rowspan=2.067}{
 	
+	
+	{\centering
+	\roundimg{\includegraphics[width=0.95\linewidth]{outline-comparison}}\par}
+	\vspace{0.2\baselineskip}
 }
 
 
 % Results box
-\posterbox[adjusted title = Resultados, smallmargins]
-          {name=results, below=context, column=1, span=12, rowspan=1.3}{
+\posterbox[adjusted title = Resultados, smallmargins, bottom = .95\baselineskip]
+          {name=results, below=context, column=1, span=12, rowspan=1.2}{
+	\begin{minipage}[c]{0.60\linewidth}
+		\justifying
+		\vspace{0.5\baselineskip}
+
+	\end{minipage}
+	\hfill
+	\begin{minipage}[c]{0.35\linewidth}
+		\centering
+		\roundimg{\includegraphics[width=\linewidth]{outline-comparison}}
+	\end{minipage}
 }
 
 
 % Conclusion box
 \posterbox[adjusted title = Conclusão, smallmargins]
 					{name=conclusion, between=results and footerbox, column=1, span=9}{
+	\begin{minipage}[c]{0.40\linewidth}
+		\centering
+		\roundimg{\includegraphics[width=\linewidth]{outline-comparison}}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[c]{0.55\linewidth}
+		\justifying\small
+		O desenvolvimento do jogo permitiu aprofundar o domínio do grupo sobre o \textit{pipeline} gráfico de renderização por meio da
+		experimentação em diferentes etapas do processamento. O uso de programas de sombreamento foi eficaz tanto para estabelecer uma identidade artística
+		quanto para auxiliar na construção do \textit{level design} para guiar o jogador. Além disso, a redução da resolução de renderização do jogo complementou os modelos
+		de poucos polígonos, preservando a silhueta dos objetos e promovendo a estética visual única.
+	\end{minipage}
 }
 
 
