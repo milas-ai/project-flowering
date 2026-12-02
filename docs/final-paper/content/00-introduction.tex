@@ -84,37 +84,61 @@ Para atingir este objetivo, foram estabelecidas as seguintes metas:
 \section**{Estrutura do Texto}
 \label{sec:estrutura_do_texto}
 
-Além desta introdução, este documento está organizado em outros 20 capítulos, estruturados da seguinte forma:
+Além desta introdução, este documento está organizado em outros 6 capítulos, estruturados da seguinte forma:
 
 \begin{description}
-	\item[Inspirações:] Relata as mecânicas e referências estudadas de outros jogos e como afetam o
-	desenvolvimento do projeto.
-	\item[Organização:] Descreve os \textit{softwares} e sistemas de gestão utilizados para o desenvolvimento
-	do trabalho, incluindo estilo de documentação de código e \textit{commits}.
-	\item[Movimentação:] Explica a etapa de projeção vetorial realizada para o movimento da câmera e do
-	jogador para seguir precisamente o comando do usuário, e o sistema de navegação dos inimigos.
-	\item[Tampa, Tesoura e Vagalume:] Explica os diferentes itens implementados no jogo e a forma como
-	o usuário pode utilizá-los para interagir com o mapa, inimigos, ou integrá-los durante sua exploração.
-	\item[Modelos:] Descreve a etapa para construção e animações dos modelos do cenário, entidades e
-	itens, além dos \textit{softwares} utilizados.
-	\item[Entidades:] Explica a implementação dos objetos instanciáveis do jogo, incluindo inimigos,
-	projéteis, figurantes e o jogador, detalhando a forma como são controlados e como interagem com
-	o cenário.
-	\item[Montanha, Floresta, Caverna, Covil e Vilarejo:] Relata o processo criativo para o design de
-	cada fase, suas características visuais, conteúdo, desafios de desenvolvimento e coesão de continuidade.
-	\item[Efeitos Visuais:] Descreve como foi implementado o \textit{feedback} visual que guia e mostra
-	ao jogador as implicações de cada ação e reação.
-	\item[Pós-processamento:] Explica o desenvolvimento do sistema de pixelização e contorno e sua
-	influência no \textit{pipeline} gráfico.
-	\item[Interação do Usuário:] Descreve a implementação dos elementos de interface gráfica e o sistema
-	de mapeamento de entradas para suporte a múltiplos dispositivos, compondo a camada final de comunicação
-	exibida sobre o viewport do jogo.
-	\item[Som:] Descreve os \textit{softwares} utilizados e a implementação áudio espacial dos efeitos
-	sonoros e música do jogo.
-	\item[Configurações:] Discorre sobre os aspectos técnicos que fazem parte da experiência do usuário e
-	sobre as possíveis customizações do programa.
-	\item[Planos Futuros:] Apresenta ideias de melhorias e implementações que podem ser realizadas em
-	versões futuras do jogo.
-	\item[Conclusão:] Resume os resultados obtidos, descreve as dificuldades encontradas e apresenta
+	\item [Conceitos:] Apresenta os conceitos de computação gráfica, \textit{game design} e \textit{level design} que
+	são utilizados como base para o desenvolvimento do projeto, incluindo referências de outros jogos
+	que influenciam o estilo visual e a jogabilidade do trabalho.
+		\begin{itemize}
+			\item \textbf{Isometria:} Explica a projeção ortográfica isométrica utilizada para exibir o mundo
+			tridimensional do jogo em um plano bidimensional, incluindo a forma como a perspectiva afeta a percepção do jogador.
+			\item \textbf{Low Poly:} Descreve a estética de modelos tridimensionais com baixa contagem de polígonos, incluindo a
+			forma como a simplicidade geométrica influencia a legibilidade do cenário e a performance do jogo.
+			\item \textbf{Fast-Paced:} Explica a mecânica de movimentação rápida e responsiva, incluindo a forma como o jogador
+			interage com o cenário e os inimigos.
+		\end{itemize}
+	\item [Metodologia:] Descreve a forma como o trabalho foi desenvolvido, incluindo a organização do projeto, o
+		planejamento das etapas de desenvolvimento, a forma como o código foi documentado e as
+		estratégias de controle de versão utilizadas.
+		\begin{itemize}
+			\item \textbf{Projeto:} Explica a escolha do \textit{software} de desenvolvimento, a forma como o código foi
+			documentado, e o \textit{software} de controle de versão utilizado para organizar o desenvolvimento do projeto em um grupo.
+			\item \textbf{Gestão:} Apresenta a forma como o projeto foi gerido, incluindo a alocação de tarefas, a comunicação entre os
+			membros da equipe e o acompanhamento do progresso.
+			\item \textbf{Organização:} Explica a forma como o projeto foi estruturado, incluindo a organização dos arquivos e pastas.
+			\item \textbf{Modelagem:} Descreve a forma como os modelos tridimensionais foram criados, incluindo a escolha do \textit{software}
+			de modelagem e a forma como os modelos foram exportados para a \textit{engine} de desenvolvimento.
+		\end{itemize}
+	\item [Proposta:] Apresenta a proposta do jogo desenvolvido, incluindo a história, os personagens, os cenários e as mecânicas de jogo.
+		\begin{itemize}
+			\item \textbf{Câmera:} Explica a visualização de mundo adotada e os desafios de manter a legibilidade do cenário
+			e a percepção de profundidade.
+			\item \textbf{Movimentação:} Apresenta a proposta de movimentação do personagem principal mantendo sensação de fluidez, controle e
+			velocidade.
+			\item \textbf{Progressão e Mecânicas do Jogo:} Descreve a forma como o jogador progride, incluindo a forma como as mecânicas
+			de jogo são introduzidas e combinadas para criar desafios.
+			\item \textbf{Estética e Efeitos Visuais:} Apresenta a estética visual do jogo, incluindo a forma como os modelos \textit{low-poly}, a renderização pixelizada e a iluminação
+			são combinados para criar uma experiência visual coesa para o jogador.
+			\item \textbf{Interface do Usuário e Configurações:} Introduz a forma como a interface do usuário foi projetada, incluindo caixas de diálogo, menus e HUD
+			(\textit{Heads-Up Display}), e a forma como as configurações do jogo podem ser ajustadas pelo jogador.
+		\end{itemize}
+	\item [Desenvolvimento:] Descreve o desenvolvimento do jogo em detalhes, explicando os desafios enfrentados
+	e as técnicas utilizadas para superá-los, incluindo a implementação de mecânicas de movimentação, colisão,
+	iluminação e interação com o cenário.
+		\begin{itemize}
+			\item \textbf{Pixelização:} Explica a forma como a renderização pixelizada foi implementada, e como os elementos de interface
+			são exibidos de forma legível para o jogador.
+			\item \textbf{Sistema de Câmera:} Descreve a forma como a câmera foi implementada, incluindo a forma como a perspectiva isométrica é mantida e como o jogador
+			pode controlar a visualização do cenário.
+			\item \textbf{Movimentação do Jogador:} Explica a forma como a movimentação do personagem principal foi implementada, incluindo a forma como
+			o movimento é interpolado e a física é aplicada.
+			\item \textbf{Entidades:} Apresenta a forma como as entidades do jogo foram implementadas, incluindo a lógica de comportamento e a interação com o ambiente.
+			\item \textbf{Mecânicas:} Detalha a divisão das mecânicas de jogo em diferentes items e como elas foram implementadas, incluindo a forma como o jogador interage
+			com o cenário e os inimigos.
+		\end{itemize}
+	\item[Resultados:] Mostra os resultados obtidos com o desenvolvimento do jogo, incluindo imagens, testes com pessoas reais
+	e como decisões de design e implementação afetaram a experiência do jogador.
+	\item[Conclusão:] Avalia os conceitos aprendidos pelo grupo, as dificuldades durante o desenvolvimento e apresenta
 	considerações finais sobre o trabalho.
 \end{description}
