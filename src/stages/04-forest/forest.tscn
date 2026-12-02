@@ -138,6 +138,14 @@ buffer = PackedFloat32Array(0, 0, -1.001, 9.810839, 0, 1.001, 0, 0, 1.001, 0, 0,
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yqh5f"]
 data = PackedVector3Array(-25, 6.5425, 25, 25, 6.5425, 25, -25, -6.5425, 25, 25, 6.5425, 25, 25, -6.5425, 25, -25, -6.5425, 25, 25, 6.5425, -25, -25, 6.5425, -25, 25, -6.5425, -25, -25, 6.5425, -25, -25, -6.5425, -25, 25, -6.5425, -25, 25, 6.5425, 25, 25, 6.5425, -25, 25, -6.5425, 25, 25, 6.5425, -25, 25, -6.5425, -25, 25, -6.5425, 25, -25, 6.5425, -25, -25, 6.5425, 25, -25, -6.5425, -25, -25, 6.5425, 25, -25, -6.5425, 25, -25, -6.5425, -25, 25, 6.5425, 25, -25, 6.5425, 25, 25, 6.5425, -25, -25, 6.5425, 25, -25, 6.5425, -25, 25, 6.5425, -25, -25, -6.5425, 25, 25, -6.5425, 25, -25, -6.5425, -25, 25, -6.5425, 25, 25, -6.5425, -25, -25, -6.5425, -25)
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_e2qcf"]
+vertices = PackedVector3Array(25, 0, 25, -25, 0, 25, 25, 0, -25, -25, 0, -25)
+polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(1, 3, 2)]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_jq4jy"]
+vertices = PackedVector3Array(-25, 6.5425, 25, 25, 6.5425, -25, 25, 6.5425, 25, -25, 6.5425, -25, -25, -6.5425, 25, 25, -6.5425, -25, 25, -6.5425, 25, -25, -6.5425, -25, 25, 6.5425, 25, -25, 6.5425, -25, 25, 6.5425, -25, -25, 6.5425, 25, 25, -6.5425, 25, -25, -6.5425, -25, 25, -6.5425, -25, -25, -6.5425, 25, 25, 6.5425, 25, -25, -6.5425, 25, -25, 6.5425, 25, 25, -6.5425, 25, 25, 6.5425, -25, -25, -6.5425, -25, -25, 6.5425, -25, 25, -6.5425, -25)
+polygons = [PackedInt32Array(0, 2, 4), PackedInt32Array(2, 6, 4), PackedInt32Array(1, 3, 5), PackedInt32Array(3, 7, 5), PackedInt32Array(8, 10, 12), PackedInt32Array(10, 14, 12), PackedInt32Array(9, 11, 13), PackedInt32Array(11, 15, 13), PackedInt32Array(16, 18, 20), PackedInt32Array(18, 22, 20), PackedInt32Array(17, 19, 21), PackedInt32Array(19, 23, 21)]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_nhhn2"]
 radius = 1.6627167
 
@@ -189,7 +197,7 @@ directional_shadow_max_distance = 8192.0
 visible = false
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -110.2296, 21.348703, -21.46627)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -67.58099, 21.348703, -49.452316)
 visible = false
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
@@ -1742,6 +1750,9 @@ multimesh = SubResource("MultiMesh_4nlgn")
 visible = false
 mesh = SubResource("QuadMesh_abukt")
 
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="StageTerrain/SectionDark/GroundBig2/GrassGround" unique_id=1925999916]
+navigation_mesh = SubResource("NavigationMesh_e2qcf")
+
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig2" unique_id=678013050]
 collision_layer = 2
 collision_mask = 0
@@ -1779,6 +1790,9 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig3/StaticBody3D" unique_id=882441534]
 shape = SubResource("ConcavePolygonShape3D_yqh5f")
 
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="StageTerrain/SectionDark/GroundBig3" unique_id=1035485751]
+navigation_mesh = SubResource("NavigationMesh_jq4jy")
+
 [node name="Tree1" parent="StageTerrain/SectionDark" unique_id=1652169313 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.76358, 5.297607, -72.88512)
 
@@ -1791,15 +1805,30 @@ transform = Transform3D(-0.014875384, 0, -0.9998894, 0, 1, 0, 0.9998894, 0, -0.0
 [node name="Tree4" parent="StageTerrain/SectionDark" unique_id=51183470 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.5972722, 0, 0.8020386, 0, 1, 0, -0.8020386, 0, 0.5972722, -91.94101, 5.297607, -68.76529)
 
+[node name="Tree37" parent="StageTerrain/SectionDark" unique_id=867430561 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.5265797, 0, 0.85012573, 0, 1, 0, -0.85012573, 0, -0.5265797, -77.03828, 5.297607, -43.558647)
+
 [node name="Lamp" parent="StageTerrain/SectionDark" unique_id=1990782829 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.7453787, 0, -0.6666413, 0, 1, 0, 0.6666413, 0, 0.7453787, -72.695816, 2.9705048, -61.391045)
-energy = 32.075
+energy = 25.945
 radius = 9.565
 lightable_by_player = true
 
 [node name="Lamp3" parent="StageTerrain/SectionDark" unique_id=148588594 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.7453787, 0, -0.6666413, 0, 1, 0, 0.6666413, 0, 0.7453787, -67.526794, 2.9705048, -53.950554)
-energy = 32.075
+energy = 9.045
+radius = 9.565
+lightable_by_player = true
+
+[node name="Lamp35" parent="StageTerrain/SectionDark" unique_id=1526040193 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.7453787, 0, -0.6666413, 0, 1, 0, 0.6666413, 0, 0.7453787, -61.280926, 2.9705048, -37.914223)
+lightened = true
+radius = 9.565
+lightable_by_player = true
+
+[node name="Lamp36" parent="StageTerrain/SectionDark" unique_id=1362277544 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.029922396, 0, -0.99955225, 0, 1, 0, 0.99955225, 0, 0.029922396, -55.756382, 3.0865974, -24.94382)
+lightened = true
 radius = 9.565
 lightable_by_player = true
 
@@ -2213,7 +2242,7 @@ transform = Transform3D(-0.6013043, 0, 0.7990202, 0, 1, 0, -0.7990202, 0, -0.601
 transform = Transform3D(-0.9173999, 0, 0.39796674, 0, 1, 0, -0.39796674, 0, -0.9173999, -119.60702, 8.145356, -118.17001)
 
 [node name="Tree31" parent="StageTerrain/SectionDark" unique_id=2069293087 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(-0.5348235, 0, -0.84496385, 0, 1, 0, 0.84496385, 0, -0.5348235, -128.10641, 8.145356, -106.74889)
+transform = Transform3D(-0.5348235, 0, -0.84496385, 0, 1, 0, 0.84496385, 0, -0.5348235, -128.34792, 8.145356, -112.35593)
 
 [node name="Tree19" parent="StageTerrain/SectionDark" unique_id=1361384364 instance=ExtResource("24_j0ag8")]
 transform = Transform3D(-0.6013043, 0, 0.7990202, 0, 1, 0, -0.7990202, 0, -0.6013043, -141.70955, 14.303517, -105.074104)
@@ -2337,17 +2366,18 @@ script = ExtResource("20_yqh5f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.088089, 6.9527206, 0.22459412)
 script = ExtResource("8_x43os")
 
-[node name="RolyPoly10" type="Marker3D" parent="EnemySpawnPoints" unique_id=37145042]
+[node name="Ant2" type="Marker3D" parent="EnemySpawnPoints" unique_id=37145042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -107.601395, 10.058017, -110.89754)
-script = ExtResource("8_x43os")
+script = ExtResource("20_yqh5f")
+attack_cooldown = 50.0
 
-[node name="RolyPoly8" type="Marker3D" parent="EnemySpawnPoints" unique_id=330988522]
+[node name="Ant3" type="Marker3D" parent="EnemySpawnPoints" unique_id=330988522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125.977165, 10.058017, -100.97783)
-script = ExtResource("8_x43os")
+script = ExtResource("20_yqh5f")
 
-[node name="RolyPoly9" type="Marker3D" parent="EnemySpawnPoints" unique_id=1618781295]
+[node name="Ant4" type="Marker3D" parent="EnemySpawnPoints" unique_id=1618781295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.78623, 10.058017, -77.6359)
-script = ExtResource("8_x43os")
+script = ExtResource("20_yqh5f")
 
 [node name="InteractableAreas" type="Node3D" parent="." unique_id=881535712]
 visible = false
