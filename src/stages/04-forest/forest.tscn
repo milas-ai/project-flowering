@@ -64,7 +64,7 @@ albedo = Color(0, 0, 0, 1)
 edge_fade = 1.4420017
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2d1ua"]
-size = Vector3(30.019531, 33.85327, 21.12207)
+size = Vector3(30.019531, 53.199646, 21.12207)
 
 [sub_resource type="BoxMesh" id="BoxMesh_e2qcf"]
 size = Vector3(50, 13.085, 30)
@@ -188,7 +188,7 @@ directional_shadow_max_distance = 8192.0
 visible = false
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -6.5623846, 9.196365, -13.459248)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -78.77316, 9.196365, -41.770668)
 visible = false
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
@@ -1567,7 +1567,7 @@ transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0,
 shape = SubResource("BoxShape3D_2d1ua")
 
 [node name="FogVolume23" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1065766862]
-transform = Transform3D(-0.14627564, 0.010137653, 0.98919207, 0.08779897, 0.99613446, 0.0027743585, -0.98534, 0.08725586, -0.14660028, 53.49031, -11.462368, -66.76164)
+transform = Transform3D(-0.14627564, 0.010137653, 0.98919207, 0.08779897, 0.99613446, 0.0027743585, -0.98534, 0.08725586, -0.14660028, 52.23044, -11.462368, -66.76164)
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume23" unique_id=1161645570]
@@ -1575,7 +1575,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume23/StaticBody3D" unique_id=21607326]
-transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+transform = Transform3D(1.0000006, -5.2154064e-08, -4.4703484e-08, -1.3411045e-07, 0.99999845, 0, -3.2782555e-07, 1.6763806e-08, 1.0000006, 0, 6.8496685, -3.8146973e-06)
 shape = SubResource("BoxShape3D_2d1ua")
 
 [node name="FogVolume24" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=1805974070]
@@ -1587,7 +1587,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume24/StaticBody3D" unique_id=1971680617]
-transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
+transform = Transform3D(1.0000012, 0, 0, 0, 1, 0, 0, 0, 1.0000012, 0, 2.8235168, 0)
 shape = SubResource("BoxShape3D_2d1ua")
 
 [node name="FogVolume25" type="FogVolume" parent="StageTerrain/SectionItem" unique_id=532930890]
