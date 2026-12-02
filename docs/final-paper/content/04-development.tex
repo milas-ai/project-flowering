@@ -60,7 +60,7 @@ a largura conforme a proporção da janela ---, posicionada em \textbf{(0, 50, 5
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\textwidth]{camera_rotation}
+	\includegraphics[width=0.7\textwidth]{camera-rotation}
 	\caption{Diagrama do ponto de vista da câmera e seu movimento.}\label{fig:camera_rotation}
 \end{figure}
 
@@ -132,7 +132,7 @@ diferentes taxas de quadros.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=\textwidth]{lerp_vs_lerpfd_pt}
+	\includegraphics[width=\textwidth]{lerp-vs-lerpfd-pt}
 	\caption{Comparação entre a função nativa da Godot e a implementada no projeto.}\label{fig:lerp}
 \end{figure}
 
@@ -222,14 +222,14 @@ bloqueio ativa uma área de colisão na direção que o jogador está olhando:
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{block-example-before}
 		\caption{Área de colisão está inativa.}\label{fig:lid_block:inactive}
 	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{block-example-after}
 		\caption{Área de colisão está ativa.}\label{fig:lid_block:active}
 	\end{subfigure}
 	\caption{O cilindro na frente do personagem corresponde à área de colisão do bloqueio.}\label{fig:lid_block}
@@ -240,7 +240,7 @@ Uma superfície inclinada é definida quando a normal entre o personagem e o sol
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.4\textwidth]{placeholder}
+	\includegraphics[width=0.67\textwidth]{slide-example}
 	\caption{Personagem deslizando sobre uma superfície inclinada.}\label{fig:lid_slide}
 \end{figure}
 
@@ -250,14 +250,14 @@ ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área d
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{attack-example-before}
 		\caption{Área de efeito está inativa.}\label{fig:scissors_attack:inactive}
 	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{attack-example-after}
 		\caption{Área de efeito está ativa.}\label{fig:scissors_attack:active}
 	\end{subfigure}
 	\caption{O paralelepípedo na frente do personagem corresponde à área de efeito do ataque.}\label{fig:scissors_attack}
@@ -272,14 +272,14 @@ impulso na direção do olhar do personagem, transmitida ao objeto para deslocá
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{push-example-before}
 		\caption{Antes de empurrar.}\label{fig:scissors_push:before}
 	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{push-example-after}
 		\caption{Após empurrar.}\label{fig:scissors_push:after}
 	\end{subfigure}
 	\caption{O raio azul representa o \textit{Raycast}.}\label{fig:scissors_push}
@@ -293,14 +293,14 @@ suas ações e exibindo indicação visual e partículas correspondentes:
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{stun-example-inactive}
 		\caption{Área de efeito está inativa.}\label{fig:firefly_effect:inactive}
 	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{stun-example-active}
 		\caption{Formiga afetada pelo atordoamento.}\label{fig:firefly_effect:active}
 	\end{subfigure}
 	\caption{A esfera envolvendo o personagem corresponde à área de efeito do Vaga-lume.}\label{fig:firefly_effect}
@@ -314,14 +314,14 @@ efeitos são os mesmos descritos na seção \ref{sec:entidades}.
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{roly-poly-explosion-off}
 		\caption{Apagado.}\label{fig:firefly_effect:tatu:off}
 	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{roly-poly-explosion-on}
 		\caption{Brilhando.}\label{fig:firefly_effect:tatu:on}
 	\end{subfigure}
 	\caption{Sequência de brilhos do tatu antes da explosão.}\label{fig:firefly_effect:tatu}
@@ -332,15 +332,6 @@ No cenário, pode ser usado para acender tochas, dissipando névoa do ambiente o
 
 \begin{figure}[htbp]
 	\centering
-	\begin{subfigure}{0.4\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{Antes de utilizar o vagalume.}\label{fig:firefly_usage:before}
-	\end{subfigure}
-	\begin{subfigure}{0.4\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{Após utilizar o vagalume.}\label{fig:firefly_usage:after}
-	\end{subfigure}
+	\includegraphics[width=\textwidth]{firefly-usage}
 	\caption{Ao acender a tocha, a névoa é dissipada.}\label{fig:firefly_usage}
 \end{figure}
