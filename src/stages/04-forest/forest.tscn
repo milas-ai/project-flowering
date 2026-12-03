@@ -194,11 +194,9 @@ directional_shadow_blend_splits = true
 directional_shadow_max_distance = 8192.0
 
 [node name="Markers" type="Node3D" parent="." unique_id=520459582]
-visible = false
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -67.58099, 21.348703, -49.452316)
-visible = false
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -3.3721542, 9.687451, 33.849342)
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
@@ -312,9 +310,8 @@ lightable_by_player = true
 [node name="Lamp6" parent="StageTerrain/SectionBeginning" unique_id=1635841378 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.9858281, -0.11107708, -0.12571861, 0.11182213, 0.99372756, -0.0011367439, 0.12505639, -0.012937559, 0.99206513, 50.699665, 2.0190182, -69.67875)
 collision_mask = 32
-energy = 1.94
 lightened = true
-radius = 3.16
+radius = 10.395
 lightable_by_player = true
 
 [node name="Lamp5" parent="StageTerrain/SectionBeginning" unique_id=209817998 instance=ExtResource("10_mfo1r")]
@@ -374,7 +371,7 @@ transform = Transform3D(0.559297, 0, 0.82896733, 0, 1, 0, -0.82896733, 0, 0.5592
 transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.9997724, -0.017175393, -0.83042115, 0.020066766, 0.5567745, 82.35111, -14.326989, -103.59087)
 
 [node name="PlatformBig19" parent="StageTerrain/SectionBeginning" unique_id=1270381829 instance=ExtResource("5_dskoi")]
-transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.9997724, -0.017175393, -0.83042115, 0.020066766, 0.5567745, 106.32222, -12.30393, -129.539)
+transform = Transform3D(0.5569926, 0.007223269, 0.83048594, 0.012643436, 0.9997724, -0.017175393, -0.83042115, 0.020066766, 0.5567745, 105.97917, -12.30393, -128.92645)
 
 [node name="PlatformBig20" parent="StageTerrain/SectionBeginning" unique_id=1377803078 instance=ExtResource("5_dskoi")]
 transform = Transform3D(0.74855137, 0.007223274, 1.0302769, 0.016991718, 0.99977314, -0.021307297, -1.1160164, 0.020066781, 0.69071835, 122.559616, -12.30393, -156.0485)
@@ -919,6 +916,8 @@ radius = 6.745
 lightable_by_player = true
 
 [node name="Section2" type="StaticBody3D" parent="StageTerrain/SectionMaze" unique_id=498781656]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("10_wp64i")
 
 [node name="Ground" type="Node3D" parent="StageTerrain/SectionMaze/Section2" unique_id=1452413260]
@@ -1038,6 +1037,8 @@ transform = Transform3D(0.9201722, 0, -0.39151376, 0, 1, 0, 0.39151376, 0, 0.920
 shape = SubResource("BoxShape3D_abukt")
 
 [node name="Section3" type="StaticBody3D" parent="StageTerrain/SectionMaze" unique_id=1828307561 node_paths=PackedStringArray("fog_volume")]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("10_wp64i")
 fog_volume = NodePath("FogVolume")
 
@@ -1121,7 +1122,7 @@ transform = Transform3D(0.9494018, 0, -0.31406412, 0, 1.7558179, 0, 0.31406412, 
 transform = Transform3D(0.9113004, 0, -0.41174212, 0, 1.7558181, 0, 0.41174212, 0, 0.9113004, -70.003555, 8.299149, 21.20562)
 
 [node name="Wall13" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=200768423 instance=ExtResource("17_vchs0")]
-transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -55.184883, 8.299149, 26.85262)
+transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -54.32216, 8.299149, 27.308916)
 
 [node name="Wall14" parent="StageTerrain/SectionMaze/Section3/Walls" unique_id=231701713 instance=ExtResource("17_vchs0")]
 transform = Transform3D(-0.9118619, 0, 0.4104978, 0, 1.7558181, 0, -0.4104978, 0, -0.9118619, -74.8029, 8.299149, 46.26413)
@@ -1381,6 +1382,8 @@ transform = Transform3D(-0.9836633, 0, -0.18001801, 0, 1, 0, 0.18001801, 0, -0.9
 transform = Transform3D(-0.17156659, 0, 0.9411287, 0, 0.95663905, 0, -0.9411287, 0, -0.17156659, 4.807624, -9.110071, -5.6446495)
 
 [node name="GhostedObject" type="StaticBody3D" parent="StageTerrain/SectionItem" unique_id=1144621477]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("10_wp64i")
 
 [node name="PlatformMedium6" parent="StageTerrain/SectionItem/GhostedObject" unique_id=686037465 instance=ExtResource("6_1k0rt")]
@@ -1391,6 +1394,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.893017, 5.0514765, -39.736
 shape = SubResource("BoxShape3D_kgtat")
 
 [node name="GhostedObject2" type="StaticBody3D" parent="StageTerrain/SectionItem" unique_id=1167359736]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("10_wp64i")
 
 [node name="PlatformSmall1" parent="StageTerrain/SectionItem/GhostedObject2" unique_id=350732550 instance=ExtResource("28_yqh5f")]
@@ -1446,6 +1451,8 @@ light_up_delay = 1.5
 lightable_by_player = true
 
 [node name="GhostedObject3" type="StaticBody3D" parent="StageTerrain/SectionItem" unique_id=375715746]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("10_wp64i")
 
 [node name="PlatformSmall1" parent="StageTerrain/SectionItem/GhostedObject3" unique_id=665365569 instance=ExtResource("28_yqh5f")]
@@ -1917,6 +1924,13 @@ energy = 15.665
 radius = 9.275
 lightable_by_player = true
 
+[node name="Lamp37" parent="StageTerrain/SectionDark" unique_id=100321133 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.95490646, 0.29678357, -0.008555211, -0.28798562, 0.93283993, 0.21650371, 0.07223541, -0.20427701, 0.97624433, -124.15332, 13.715431, -89.10373)
+energy = 15.665
+lightened = true
+radius = 9.275
+lightable_by_player = true
+
 [node name="Lamp17" parent="StageTerrain/SectionDark" unique_id=1526590075 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -92.889465, -0.3598318, -9.27301)
 radius = 5.68
@@ -1983,27 +1997,27 @@ radius = 5.68
 light_up_delay = 2.0
 
 [node name="Lamp26" parent="StageTerrain/SectionDark" unique_id=867520704 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.44944, -0.3598318, 16.357418)
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -83.65994, -0.3598318, 15.695391)
 radius = 5.68
 light_up_delay = 2.0
 
 [node name="Lamp28" parent="StageTerrain/SectionDark" unique_id=1862203151 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.44944, -0.3598318, 16.357418)
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -80.45846, -0.3598318, 17.944246)
 radius = 5.68
 light_up_delay = 2.0
 
 [node name="Lamp27" parent="StageTerrain/SectionDark" unique_id=1838551191 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -85.17213, -0.3598318, 19.947351)
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -77.24514, -0.3598318, 20.716745)
 radius = 5.68
 light_up_delay = 2.0
 
 [node name="Lamp29" parent="StageTerrain/SectionDark" unique_id=123894614 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -82.49576, 0.5673318, 23.000189)
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -69.19315, 0.5673318, 21.357931)
 radius = 5.68
 light_up_delay = 2.0
 
 [node name="Lamp30" parent="StageTerrain/SectionDark" unique_id=1036527814 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -79.12685, -0.3598318, 23.818127)
+transform = Transform3D(0.97217846, 0, -0.23424137, 0, 1, 0, 0.23424137, 0, 0.97217846, -73.239586, -0.3598323, 20.348919)
 radius = 5.68
 light_up_delay = 2.0
 
@@ -2409,7 +2423,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 6.9299927, -1
 shape = SubResource("BoxShape3D_gn4dx")
 
 [node name="RespawnArea" type="Area3D" parent="." unique_id=1764096592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057119526, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2984245, 0)
 collision_layer = 0
 collision_mask = 5
 
@@ -2436,7 +2450,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_a20jj")
 transform = Transform3D(-0.8561301, -0.502053, 0.12240959, -0.055644207, -0.14593822, -0.9877274, 0.5137559, -0.85243434, 0.09700577, -127.23228, 8.188305, -2.717052)
 
 [node name="RockMedium1" parent="." unique_id=1156930425 instance=ExtResource("8_bim32")]
-transform = Transform3D(0.9625523, 0.01140776, 0.2709996, -0.014607435, 1.5767843, 0.025209412, -0.2707022, -0.044522036, 0.9622493, -84.066025, 0.085448265, -20.226835)
+transform = Transform3D(0.9102754, 0.24204749, 0.38451827, -0.17864083, 1.551336, 0.030456286, -0.37347847, -0.15208906, 0.9226148, -84.066025, 0.085448265, -20.226835)
 
 [connection signal="interacted" from="InteractableAreas/GetItemArea" to="." method="_on_get_item_area_interacted"]
 [connection signal="body_entered" from="RespawnArea" to="." method="_on_respawn_area_body_entered"]
