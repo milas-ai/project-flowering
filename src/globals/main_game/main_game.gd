@@ -143,6 +143,8 @@ func _setup_stage(stage_scene_uid: String) -> void:
 
 	if _current_stage.has_life_hud:
 		hud_root.load_main_stage_hud()
+	else:
+		hud_root.free_main_stage_hud()
 
 
 func _setup_player() -> void:
