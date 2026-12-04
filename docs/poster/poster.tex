@@ -1,0 +1,227 @@
+% Author: Nelson Lago
+% This file is distributed under the MIT Licence
+
+\documentclass[a1paper,english,brazilian]{article}
+
+\usepackage{imegoodies}
+\usepackage[poster,hidelinks]{imelooks}
+\graphicspath{{figures/},{logos/}}
+\babeltags{br = brazilian, en = english}
+
+\usepackage{comfortaa}
+\usepackage{pdfrender}
+
+\usepackage[defaultsans]{lato}
+\renewcommand*\familydefault{\sfdefault}
+
+% Paleta extraída do site
+\definecolor{SiteBgDark}{HTML}{4b5537}
+\definecolor{SiteCardGreen}{HTML}{535B44}
+\definecolor{SiteSage}{HTML}{8FA36B}
+\definecolor{SiteCream}{HTML}{F0EEE4}
+\definecolor{SiteSoftCream}{HTML}{F5F4EE}
+\definecolor{SiteAccent}{HTML}{db9bb2}
+
+\colorlet{IMEbg}{white}
+\colorlet{IMEframe}{SiteCardGreen}
+\colorlet{IMElabel}{SiteCardGreen}
+\colorlet{IMEtitleBorder}{SiteSage}
+\colorlet{IMEtitlebg}{SiteBgDark}
+\colorlet{IMEfooterbg}{SiteBgDark}
+\colorlet{imeblue}{SiteCardGreen}
+\colorlet{imered}{SiteCardGreen}
+
+\tcbset{
+  colback = white,
+  coltext = SiteBgDark,
+  coltitle = SiteCream,
+	before upper = \justifying,
+  fonttitle = \large\bfseries\comfortaa,
+  titlebox/.append style = {
+    colback = white,
+    coltext = SiteBgDark,
+    borderline south = {15pt}{-5pt}{SiteSage},
+    before upper = \huge\bfseries\comfortaa\pdfrender{
+      TextRenderingMode=FillStroke,
+      LineWidth=2.1pt,
+      FillColor=.,
+      StrokeColor=.
+    },
+  },
+  footerbox/.append style = {
+    colback = white,
+    coltext = SiteBgDark,
+    borderline north = {15pt}{-5pt}{SiteSage},
+  },
+}
+
+\newtcbox{\roundimg}[1][]{
+  enhanced,
+  clip upper,
+  arc = 3mm,
+  rounded corners = all,
+  boxsep = 0pt,
+  left = 0pt, right = 0pt, top = 0pt, bottom = 0pt,
+  frame hidden,
+  #1
+}
+
+\setlist{
+  first = {\justifying},
+}
+
+\addbibresource{poster.bib}
+
+\begin{document}
+
+\begin{tcbposter}[
+  poster = {
+    rows = 6,
+    columns = 12,
+    colspacing = 1.2cm,
+    rowspacing = .8cm,
+  },
+  boxes = {
+    frame hidden,
+    colback = SiteSoftCream,
+    coltitle = SiteCream,
+    coltext = SiteBgDark,
+    arc = 5mm,
+    rounded corners = all,
+    attach boxed title to top left = {
+      xshift = 6mm,
+      yshift* = -\tcboxedtitleheight/2
+    },
+    boxed title style = {
+      frame hidden,
+      colback = SiteBgDark,
+      rounded corners = all,
+      arc = 4mm,
+      top = 2mm,
+      bottom = 2mm,
+      left = 5mm,
+      right = 5mm,
+    },
+  }
+]
+
+
+\posterbox[titlebox]{name=titlebox, below=top, column=1, span=12}{
+    \begin{minipage}[c]{0.11\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{project-flowering-logo}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.86\textwidth}
+      \evenRaggedRight
+				Aplicações de Computação Gráfica na\\
+				construção de visuais estilizados, level\\
+				design e jogabilidade para um jogo 3D
+		\end{minipage}
+}
+
+\posterbox[footerbox, enlarge top by = 12mm]{name=footerbox, above=bottom, column=1, span=12}{
+    Adriano Elias Andrade, Guilherme Henrique Vasconcelos da Cunha\par
+    \vspace{4pt}
+    Diogo Ribeiro de Faria, Wilson Kazuo Mizutani (orientador)\par
+    \vspace{4pt}
+    \footnotesize\rmfamily
+    \textcolor{SiteSage}
+      {Departamento de Ciência da Computação --- Universidade de São Paulo}\relax
+    \footimage{\includegraphics[width=10cm]{ime-logo}}
+}
+
+
+%  Context box
+\posterbox[adjusted title = Contexto, smallmargins]
+					{name=context, below=titlebox, column=1, span=4, rowspan=2.13}{
+	\small
+	Ao decorrer da história, diferentes técnicas de computação gráfica envolvendo conceitos como
+	perspectiva, modelagem e pós-processamento foram implementadas por desenvolvedores de jogos a fim de
+	contornar limitações técnicas da época. Com o tempo, muitas dessas soluções se
+	tornaram desnecessárias, sendo atualmente aplicadas apenas como escolhas artísticas, que interferem
+	em como o \textit{level design} de um jogo é construído. Para investigar como a estética retrô
+	conversa com o \textit{level design}, este	trabalho tem como objeto projetar, desenvolver e
+	documentar um jogo eletrônico, experimentando com métodos como a perspectiva isométrica 3D,
+	o processo de modelagem com poucos polígonos, e um visual pixelizado.
+}
+
+
+% Isometric box
+\posterbox[adjusted title = Isometria, smallmargins]
+			{name=isometric, below=titlebox, column=5, span=4, rowspan=2.12}{
+	\small
+	A adoção de uma projeção ortogonal em estilo isométrico gera diversos desafios de \textit{level design}
+	que devem ser considerados durante a construção das fases. Um exemplo de desafio
+	é a noção de níveis verticais do ambiente. A imagem abaixo ilustra como o uso de uma técnica de contorno de geometrias ajuda
+	a eliminar a ambiguidade de profundidade no cenário.
+	
+	{\centering
+	\roundimg{\includegraphics[width=0.95\linewidth]{outline-comparison}}\par}
+}
+
+
+% Visual box
+\posterbox[adjusted title = Visuais, smallmargins]
+					{name=visuals, below=titlebox, column=9, span=4, rowspan=2.12}{
+	{\centering
+	\roundimg{\includegraphics[width=0.95\linewidth]{forest-rain}}\par}
+	\vspace{0.2\baselineskip}
+	\small
+	A visão artística foi limitada pela ausência de certos recursos nativos na \textit{engine} de desenvolvimento.
+	Por exemplo, as opções padrão não permitiam criar o efeito ilustrado acima, onde as particulas 2D de chuva passam
+	por transformaçoes vetoriais para atingir uma perspectiva 3D, orientando-se em uma direção fixa no mundo, independentemente da visão do
+	jogador.
+}
+
+
+% Results box
+\posterbox[adjusted title = Resultados, smallmargins, bottom = .95\baselineskip]
+          {name=results, below=context, column=1, span=12, rowspan=1.15}{
+	\begin{minipage}[c]{0.635\linewidth}
+		\justifying
+		\vspace{0.5\baselineskip}
+		O resultado do projeto foi um jogo 3D desenvolvido na \textit{engine} Godot e estruturado em seis fases com ambientações distintas, nas quais cada
+		estágio principal introduz um item coletável e um inimigo novo. Cada item concede duas mecânicas diferentes --- uma voltada ao combate e outra
+		à movimentação ou resolução de quebra-cabeças ---, enquanto os inimigos apresentam comportamentos que exigem estratégias
+		diferentes para enfrentá-los, evitá-los ou até mesmo usá-los a favor do jogador. Ao enfrentar o chefe final, ele deve utilizar todas as
+		mecânicas aprendidas durante o jogo para concluir a jornada.
+
+	\end{minipage}
+	\hspace{0.0125\linewidth}
+	\begin{minipage}[c]{0.33\linewidth}
+		\centering
+		\roundimg{\includegraphics[width=\linewidth]{village-farewell}}
+	\end{minipage}
+}
+
+
+% Conclusion box
+\posterbox[adjusted title = Conclusão, smallmargins]
+					{name=conclusion, between=results and footerbox, column=1, span=9}{
+	\begin{minipage}[c]{0.40\linewidth}
+		\centering
+		\roundimg{\includegraphics[width=\linewidth]{cave-slide-forward}}
+	\end{minipage}
+	\hspace{0.01\linewidth}
+	\begin{minipage}[c]{0.55\linewidth}
+		\vspace*{-6.7mm}
+		\justifying\small
+		O desenvolvimento do jogo permitiu aprofundar o domínio do grupo sobre o \textit{pipeline} gráfico por meio da
+		experimentação em suas diferentes etapas. A criação de programas para a GPU (\textit{shaders}) foi eficaz tanto para estabelecer uma identidade artística
+		quanto para auxiliar na construção do \textit{level design} para guiar o jogador. A renderização em baixa resolução também foi responsável
+		por promover uma estética visual única, complementando os modelos de poucos polígonos e preservando suas silhuetas.
+	\end{minipage}
+}
+
+
+% QR code box
+\posterbox[adjusted title = Site do projeto, smallmargins, coltitle=white, boxed title style = {colback = SiteAccent}]
+					{name=qrcode, between=results and footerbox, column=10, span=3}{
+	\centering
+	\includegraphics[width=\linewidth]{site-qrcode}
+}
+
+\end{tcbposter}
+
+\end{document}
