@@ -13,7 +13,7 @@
 radius = 2.5864854
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nhhn2"]
-size = Vector3(3.368164, 3.30542, 1.6955566)
+size = Vector3(3.368164, 3.30542, 3.6629028)
 
 [node name="Boss" type="StaticBody3D" unique_id=344312491]
 collision_layer = 4
@@ -28,7 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3381245, 0.76317835)
 shape = SubResource("SphereShape3D_nhhn2")
 
 [node name="FangsCollisionShape" type="CollisionShape3D" parent="." unique_id=367169065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18200684, 2.302209)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18200684, 1.3548365)
 shape = SubResource("BoxShape3D_nhhn2")
 
 [node name="Markers" type="Node3D" parent="." unique_id=176214089]
