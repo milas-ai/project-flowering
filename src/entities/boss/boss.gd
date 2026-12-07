@@ -57,7 +57,7 @@ func _shoot_player() -> void:
 	var spawned_bullet: WebShot = web_shot_scene.instantiate()
 	_entity_root.add_child(spawned_bullet)
 	spawned_bullet.position = _shoot_marker.global_transform.origin
-	spawned_bullet.look_at(_player.global_transform.origin, Vector3.UP)
+	spawned_bullet.look_at(_player.global_transform.origin, Vector3.UP, true)
 	spawned_bullet.rotation.x = 0
-	spawned_bullet.velocity = -spawned_bullet.global_transform.basis.z
+	spawned_bullet.velocity = spawned_bullet.global_transform.basis.z
 	spawned_bullet.speed = BaseStat.BOSS.BULLET_SPEED
