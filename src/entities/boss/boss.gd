@@ -22,10 +22,15 @@ func attack_player() -> void:
 	animation_player.stop()
 	animation_player.clear_queue()
 	animation_player.play("fire")
-	get_tree().create_timer(0.72).timeout.connect(
+	get_tree().create_timer(0.45).timeout.connect(
 			func():
 				if state_machine.get_current_state() == "StateBossAttack":
-					_shoot_player())
+					ParticleSystem.play(
+							ParticleID.SPIDER_SHOT,
+							_shoot_marker.global_transform.origin + Vector3.UP * 0.25,
+							Vector3(rotation.x, -rotation.y, rotation.z)
+					)
+					get_tree().create_timer(0.17).timeout.connect(_shoot_player))
 
 
 func apply_stun() -> void:
@@ -53,7 +58,6 @@ func flash_material() -> void:
 
 
 func _shoot_player() -> void:
-	# ParticleSystem.play(ParticleID.SPIDER_SHOOT, _shoot_marker.global_transform.origin, global_rotation)
 	var spawned_bullet: WebShot = web_shot_scene.instantiate()
 	_entity_root.add_child(spawned_bullet)
 	spawned_bullet.position = _shoot_marker.global_transform.origin
