@@ -24,6 +24,7 @@ surface_material_override/0 = ExtResource("2_ch4x2")
 script = ExtResource("3_kkpre")
 grass_ammount = 10.0
 target_mesh = NodePath(".")
+blade_weights = PackedInt32Array(8, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Top" unique_id=2011549754]
 collision_layer = 2
@@ -40,7 +41,7 @@ mesh = ExtResource("4_ch4x2")
 surface_material_override/0 = ExtResource("2_mkhb2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=2036432764]
-collision_layer = 2
+collision_layer = 130
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=1304979260]
