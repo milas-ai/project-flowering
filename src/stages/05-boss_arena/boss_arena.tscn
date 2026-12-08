@@ -24,7 +24,7 @@ sky_material = SubResource("ProceduralSkyMaterial_5x1n0")
 [sub_resource type="Environment" id="Environment_g1u56"]
 sky = SubResource("Sky_h57rq")
 tonemap_mode = 2
-tonemap_exposure = 0.33
+tonemap_exposure = 0.21
 tonemap_white = 2.3
 ssao_radius = 1.91
 ssao_intensity = 16.0
@@ -144,25 +144,6 @@ spot_attenuation = 0.31
 spot_angle = 21.69
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=1126410358]
-
-[node name="TrunkLight" type="OmniLight3D" parent="StageTerrain" unique_id=4647701]
-transform = Transform3D(1, -7.7715606e-16, -7.4505797e-09, -7.4505797e-09, -2.8810225e-08, -1, 5.625032e-16, 1, -2.8810225e-08, 0, -17.0344, 0)
-layers = 2
-light_color = Color(0.64563435, 0.0023193245, 0.86866283, 1)
-light_energy = 0.046
-light_cull_mask = 4294966274
-omni_range = 33.295
-omni_attenuation = -1.423
-
-[node name="GroundLight" type="SpotLight3D" parent="StageTerrain" unique_id=2010932397]
-transform = Transform3D(1, -7.7715606e-16, -7.4505797e-09, 7.4505797e-09, -5.861255e-08, 1, -1.2138535e-15, -1, -5.861255e-08, 0, 17.905546, 0)
-light_color = Color(0.51, 0, 0.46750015, 1)
-light_energy = 0.147
-light_cull_mask = 4294966274
-spot_range = 4096.0
-spot_attenuation = -1.24
-spot_angle = 85.62
-spot_angle_attenuation = 0.041234557
 
 [node name="TrunkArena" type="MeshInstance3D" parent="StageTerrain" unique_id=158835203]
 layers = 2
