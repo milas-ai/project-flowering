@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qb5622p4wl2h" path="res://src/stages/04-forest/forest.gd" id="1_mfo1r"]
 [ext_resource type="Texture2D" uid="uid://dewiffjv7crhx" path="res://assets/textures/terrain/structures/trunk_texture.png" id="2_6uqvm"]
+[ext_resource type="PackedScene" path="res://src/terrain/forest/props/cracked_rock.tscn" id="2_exfab"]
 [ext_resource type="ArrayMesh" uid="uid://digra6uun5loc" path="res://assets/models/terrain/forest/props/trunk_arena_outside.obj" id="2_jq4jy"]
 [ext_resource type="PackedScene" uid="uid://b65b7b7oqkip2" path="res://src/terrain/cave/rock/big/cave_rock_big_2.tscn" id="3_wp64i"]
 [ext_resource type="PackedScene" uid="uid://bvqck1du42p1b" path="res://src/terrain/cave/rock/big/cave_rock_big_1.tscn" id="4_dskoi"]
@@ -33,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://bica5b2qxhuh5" path="res://src/terrain/mountain/platform/small/mountain_platform_small_1.tscn" id="28_yqh5f"]
 [ext_resource type="PackedScene" uid="uid://brs1606rxdfse" path="res://src/terrain/props/cap.tscn" id="29_7ble0"]
 [ext_resource type="Script" uid="uid://daqkgqctr3tqp" path="res://src/stages/util/check_point_area.gd" id="30_sqvp1"]
+[ext_resource type="Script" uid="uid://dxqe716qb2txf" path="res://src/stages/util/enemy_spawn_point/beetle_spawn_point.gd" id="31_0dobu"]
 [ext_resource type="Script" uid="uid://cs52mrxk0n47s" path="res://src/stages/util/transition_area.gd" id="31_s6rcj"]
 [ext_resource type="Shader" uid="uid://dysji2bbetajh" path="res://src/shaders/water.gdshader" id="32_6ppx4"]
 
@@ -205,7 +207,7 @@ directional_shadow_max_distance = 8192.0
 [node name="Markers" type="Node3D" parent="." unique_id=520459582]
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -107.011055, 11.042664, -14.069523)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -113.68404, 5.6926117, 48.932194)
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
@@ -720,6 +722,12 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume14/StaticBody3D" unique_id=1978433787]
 transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
 shape = SubResource("BoxShape3D_2d1ua")
+
+[node name="CrackedRock" parent="StageTerrain/SectionBeginning" unique_id=1725003889 instance=ExtResource("2_exfab")]
+transform = Transform3D(2.1086113, 0, 3.677522, 0, 4.2391524, 0, -3.677522, 0, 2.1086113, 105.91304, 5.295923, -133.48004)
+
+[node name="CrackedRock2" parent="StageTerrain/SectionBeginning" unique_id=2123038020 instance=ExtResource("2_exfab")]
+transform = Transform3D(2.1086113, 0, 3.677522, 0, 4.2391524, 0, -3.677522, 0, 2.1086113, 109.96283, 5.295924, -131.3151)
 
 [node name="SectionMaze" type="Node3D" parent="StageTerrain" unique_id=125639718]
 
@@ -2679,10 +2687,17 @@ collision_mask = 0
 transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
 shape = SubResource("BoxShape3D_2d1ua")
 
+[node name="CrackedRock" parent="StageTerrain/SectionFinal" unique_id=1771666435 instance=ExtResource("2_exfab")]
+transform = Transform3D(7.440784, 0, -0.48542586, 0, 7.4566016, 0, 0.48542586, 0, 7.440784, -152.22694, 9.197153, 54.254787)
+
 [node name="EnemySpawnPoints" type="Node3D" parent="." unique_id=1507018028]
 
 [node name="RolyPoly" type="Marker3D" parent="EnemySpawnPoints" unique_id=354015645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.63641, 2.3379538, 167.46432)
+script = ExtResource("8_x43os")
+
+[node name="RolyPoly7" type="Marker3D" parent="EnemySpawnPoints" unique_id=1769871125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.42937, 3.5603917, 92.832436)
 script = ExtResource("8_x43os")
 
 [node name="RolyPoly2" type="Marker3D" parent="EnemySpawnPoints" unique_id=393454059]
@@ -2721,6 +2736,17 @@ script = ExtResource("20_yqh5f")
 [node name="Ant4" type="Marker3D" parent="EnemySpawnPoints" unique_id=1618781295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.78623, 10.058017, -77.6359)
 script = ExtResource("20_yqh5f")
+
+[node name="Beetle" type="Marker3D" parent="EnemySpawnPoints" unique_id=1303144679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.0762, 6.883196, 61.20881)
+script = ExtResource("31_0dobu")
+attack_cooldown = 1.0
+steady = true
+attack_range_increase = 0.8
+
+[node name="RolyPoly8" type="Marker3D" parent="EnemySpawnPoints" unique_id=868009022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.99306, 9.64906, 39.02469)
+script = ExtResource("8_x43os")
 
 [node name="InteractableAreas" type="Node3D" parent="." unique_id=881535712]
 visible = false
