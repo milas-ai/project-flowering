@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://b4i3v15dye0hp" path="res://assets/particles/ant_slash.tscn" id="7_6piqd"]
 [ext_resource type="PackedScene" uid="uid://b8lkcur27lwuf" path="res://assets/particles/rain.tscn" id="8_wuy1o"]
 [ext_resource type="PackedScene" uid="uid://ct2vff13elqs" path="res://assets/particles/spider_shot.tscn" id="9_n1lgl"]
+[ext_resource type="PackedScene" uid="uid://c3rxtlwxvt5o0" path="res://assets/particles/raise_dust_big.tscn" id="10_nv0pk"]
 
 [resource]
 script = ExtResource("2_wehjd")
-particles = Array[PackedScene]([ExtResource("1_swssu"), ExtResource("2_4ejht"), ExtResource("3_4ejht"), ExtResource("4_tcwha"), ExtResource("5_htknv"), ExtResource("6_htknv"), ExtResource("7_6piqd"), ExtResource("8_wuy1o"), ExtResource("9_n1lgl")])
+particles = Array[PackedScene]([ExtResource("1_swssu"), ExtResource("2_4ejht"), ExtResource("3_4ejht"), ExtResource("4_tcwha"), ExtResource("5_htknv"), ExtResource("6_htknv"), ExtResource("7_6piqd"), ExtResource("8_wuy1o"), ExtResource("9_n1lgl"), ExtResource("10_nv0pk")])
 metadata/_custom_type_script = "uid://b738we186qgo1"

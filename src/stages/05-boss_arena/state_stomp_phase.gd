@@ -67,7 +67,7 @@ func _center_stomp() -> void:
 	body.spider_leg_center.show()
 	body.spider_leg_center.stomp()
 	await get_tree().create_timer(0.27).timeout
-	ParticleSystem.play(ParticleID.RAISE_DUST, _last_player_position + Vector3.UP * 0.25)
+	ParticleSystem.play(ParticleID.RAISE_DUST_BIG, _last_player_position + Vector3.UP * 0.25)
 	body.stomp_light_center.position.y = 0.0
 	await get_tree().create_timer(BaseStat.BOSS.STOMP_COOLDOWN).timeout
 	body.spider_leg_center.process_mode = Node3D.PROCESS_MODE_DISABLED

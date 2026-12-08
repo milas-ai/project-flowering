@@ -50,7 +50,7 @@ func drop_stone(drop_position: Vector3) -> void:
 
 	get_tree().create_timer(0.5).timeout.connect(
 			func():
-				ParticleSystem.play(ParticleID.RAISE_DUST, drop_position + Vector3.UP * 0.5)
+				ParticleSystem.play(ParticleID.RAISE_DUST_BIG, drop_position + Vector3.UP * 0.5)
 				_stone_fall_protection_box.process_mode = Node3D.PROCESS_MODE_DISABLED)
 
 
@@ -70,7 +70,7 @@ func stomp(spider_leg: SpiderLeg, spot_light: SpotLight3D, stomp_position: Vecto
 	spider_leg.show()
 	spider_leg.stomp()
 	await get_tree().create_timer(0.27).timeout
-	ParticleSystem.play(ParticleID.RAISE_DUST, stomp_position + Vector3.UP * 0.25)
+	ParticleSystem.play(ParticleID.RAISE_DUST_BIG, stomp_position + Vector3.UP * 0.25)
 	spot_light.position.y = 0.0
 	await get_tree().create_timer(BaseStat.BOSS.STOMP_COOLDOWN).timeout
 	spider_leg.process_mode = Node3D.PROCESS_MODE_DISABLED
