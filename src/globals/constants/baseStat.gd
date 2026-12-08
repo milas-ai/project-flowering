@@ -46,3 +46,14 @@ class ENEMY:
 		const DAMAGE: int = 4
 		const FRICTION: float = 25.0
 		const COOLDOWN: float = 50.0
+
+
+class BOSS:
+	const HEALTH: int = 8
+	const DAMAGE: int = 1
+	const STOMP_DAMAGE: int = 3
+	const BULLET_SPEED: float = 50.0
+	const STUN_DURATION: float = 3.0
+	const SHOT_COOLDOWN: float = 0.5
+	const STOMP_COOLDOWN: float = 2.5
+	const STOMP_WARMUP_TIME: float = 10.0
