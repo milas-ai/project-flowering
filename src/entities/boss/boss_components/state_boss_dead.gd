@@ -7,7 +7,7 @@ func enter() -> void:
 	ParticleSystem.play(ParticleID.HEMOLYMPH_SPLASH, body.head_marker.global_transform.origin)
 	body.flash_material()
 	await body.animation_player.animation_finished
-	ParticleSystem.play(ParticleID.RAISE_DUST, body.head_marker.global_transform.origin + Vector3.DOWN * 0.5)
+	ParticleSystem.play(ParticleID.RAISE_DUST_BIG, body.head_marker.global_transform.origin + Vector3.DOWN * 0.5)
 	body.boss_dead.emit()
 
 
