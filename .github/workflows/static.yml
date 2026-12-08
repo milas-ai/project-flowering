@@ -32,6 +32,7 @@ jobs:
       - name: Upload documents
         run: |
           mkdir -p ./docs/www/docs
+          cp ./docs/presentations/final-presentation/final-presentation.pdf ./docs/www/docs/final-presentation.pdf
           cp ./docs/presentations/mid-pitch/mid-pitch.pdf ./docs/www/docs/mid-pitch.pdf
           cp ./docs/poster/poster.pdf ./docs/www/docs/poster.pdf
 
