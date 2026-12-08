@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ct2vff13elqs"]
+
+[ext_resource type="Script" uid="uid://nfplxlsobkrt" path="res://src/globals/particle_system/particle_preset.gd" id="1_j1jb2"]
+[ext_resource type="Material" uid="uid://iacu4vs88y34" path="res://assets/materials/entities/projectile/web_shot_tail_mat.tres" id="2_52kg5"]
+
+[sub_resource type="Curve" id="Curve_52kg5"]
+_data = [Vector2(0, 0), 0.0, 1.6164144, 0, 0, Vector2(0.85039365, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_87it6"]
+curve = SubResource("Curve_52kg5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q2f7r"]
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 90.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -5, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.99999774
+scale_min = 0.66999996
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_87it6")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87it6"]
+material = ExtResource("2_52kg5")
+top_radius = 0.1
+bottom_radius = 0.0
+height = 1.0
+
+[node name="SpiderShot" type="Node3D" unique_id=204288352]
+script = ExtResource("1_j1jb2")
+id = &"spider_shot"
+metadata/_custom_type_script = "uid://nfplxlsobkrt"
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1638406856]
+emitting = false
+amount = 15
+one_shot = true
+explosiveness = 1.0
+randomness = 0.56
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_q2f7r")
+draw_pass_1 = SubResource("CylinderMesh_87it6")

@@ -2,8 +2,8 @@ class_name Math
 
 
 static func lerpfd(a, b, speed: float, dt: float):
-	# lerpfd is a Lerp Frame Dependant by Freya Holmér
-	# returns a interpolated towards b by a speed
+	# lerpfd is a frame independent lerp algorithm by Freya Holmér
+	# returns 'a' interpolated towards 'b' by a speed
 	# source: https://www.youtube.com/watch?v=LSNQuFEDOyQ&ab_channel=FreyaHolm%C3%A9r
 	
 	if typeof(a) != typeof(b):

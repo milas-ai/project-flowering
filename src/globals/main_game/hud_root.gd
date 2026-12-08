@@ -21,6 +21,12 @@ func load_main_stage_hud() -> void:
 	_main_game.player.update_health.connect(health_container._on_player_update_health)
 
 
+func free_main_stage_hud() -> void:
+	var health_container: HBoxContainer = get_node_or_null("HealthContainer")
+	if health_container:
+		health_container.queue_free()
+
+
 func display_dialog(dialog_text: String) -> void:
 	ControllerManager.input_lock = true
 	_dialog_box.process_mode = PROCESS_MODE_INHERIT

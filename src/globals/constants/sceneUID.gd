@@ -12,6 +12,7 @@ class STAGES:
 	const MOUNTAIN: String = "uid://cnohyrkccqdd6"
 	const CAVE: String = "uid://bylhtxg58dhou"
 	const FOREST: String = "uid://cdid25bcbh5lv"
+	const BOSS_ARENA: String = "uid://6i6gb2v3ot6r"
 	const EPILOGUE_VILLAGE: String = "uid://f4x75q1mltoq"
 
 
@@ -31,6 +32,8 @@ class NPCS:
 
 class ENTITIES:
 	const BEETLE_BULLET: String = "uid://dvfpc7xbno2al"
+	const WEB_SHOT: String = "uid://b7pfbao5rmb65"
+	const BOSS_ARENA_STONE: String = "uid://bnai4tpih85ug"
 
 
 class GUI:

@@ -66,8 +66,10 @@ func stage_id_to_uid(stage_id: int) -> String:
 			return SceneUID.STAGES.MOUNTAIN
 		3: 
 			return SceneUID.STAGES.CAVE
-		4:
+		4: 
 			return SceneUID.STAGES.FOREST
+		5: 
+			return SceneUID.STAGES.BOSS_ARENA
 		6:
 			return SceneUID.STAGES.EPILOGUE_VILLAGE
 		_:
@@ -92,6 +94,8 @@ func get_last_stage_uid() -> String:
 		SceneUID.STAGES.PROLOGUE_VILLAGE,
 		SceneUID.STAGES.MOUNTAIN,
 		SceneUID.STAGES.CAVE,
+		SceneUID.STAGES.FOREST,
+		SceneUID.STAGES.BOSS_ARENA,
 		SceneUID.STAGES.EPILOGUE_VILLAGE
 	]
 
@@ -145,6 +149,8 @@ func _setup_stage(stage_scene_uid: String) -> void:
 
 	if _current_stage.has_life_hud:
 		hud_root.load_main_stage_hud()
+	else:
+		hud_root.free_main_stage_hud()
 
 
 func _setup_player() -> void:

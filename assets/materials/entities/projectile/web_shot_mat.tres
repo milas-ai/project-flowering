@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://co0wl5woljf7k"]
+
+[ext_resource type="Texture2D" uid="uid://dlswajoc2bwgy" path="res://assets/textures/terrain/props/web_texture.png" id="1_4utck"]
+
+[resource]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_4utck")
+uv1_scale = Vector3(1.59, 1.59, 1.59)
+uv1_offset = Vector3(0, 0.975, 0)
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
