@@ -416,12 +416,20 @@ h1, h2, h3 {
 
 .pdf-slides {
     aspect-ratio: 16 / 9;
-    min-height: 550px;
+    height: auto;
+    max-height: 82vh;
+    margin: 0 auto;
 }
 
 .pdf-document {
     height: 85vh;
-    min-height: 750px;
+    min-height: 700px;
+}
+
+.pdf-poster {
+    aspect-ratio: 1 / 1.414;
+    height: auto;
+    margin: 0 auto;
 }
 
 .pdf-fallback {
@@ -507,12 +515,17 @@ h1, h2, h3 {
     }
 
     .pdf-slides {
-        min-height: 350px;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        min-height: unset;
     }
 
-    .pdf-document {
-        height: 70vh;
-        min-height: 500px;
+    .pdf-document,
+    .pdf-poster {
+        aspect-ratio: 1 / 1.414;
+        height: auto;
+        max-height: none;
+        min-height: unset;
     }
 
 }
