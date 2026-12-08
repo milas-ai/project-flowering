@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cqcluma5h60ql"]
+
+[ext_resource type="Script" uid="uid://cwnq2ce88p7i5" path="res://src/terrain/forest/props/cracked_rock.gd" id="1_3kaqs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kgtat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_abukt"]
+
+[node name="CrackedRock" type="StaticBody3D" unique_id=1725003889]
+collision_layer = 130
+collision_mask = 0
+script = ExtResource("1_3kaqs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1947316096]
+shape = SubResource("BoxShape3D_kgtat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1547112050]
+mesh = SubResource("BoxMesh_abukt")
