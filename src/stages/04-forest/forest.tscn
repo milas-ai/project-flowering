@@ -2817,7 +2817,7 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 shape = SubResource("SphereShape3D_exfab")
 
 [node name="Item" type="MeshInstance3D" parent="InteractableAreas/GetItemArea" unique_id=708852779]
-transform = Transform3D(-0.0529966, -0.104913116, 0.51167333, 0, -0.5143004, -0.10545176, 0.5223183, -0.010644923, 0.051916517, 0, -0.19097872, 0)
+transform = Transform3D(-0.07834705, -0.15320446, -0.49599913, 0, -0.5016161, 0.15493944, -0.51912117, 0.023121996, 0.07485741, 0, 0.53742474, 0)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_exfab")
 script = ExtResource("34_exfab")
@@ -2835,18 +2835,70 @@ mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_2ql6u")
 
 [node name="CheckPoints" type="Node3D" parent="." unique_id=596337516]
-visible = false
 
 [node name="CheckPointArea" type="Area3D" parent="CheckPoints" unique_id=744735331]
-transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, 93.19478, 59.2686, -41.62151)
+transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, -48.022236, 8.3339815, 51.814896)
 collision_layer = 0
 script = ExtResource("30_sqvp1")
 metadata/_custom_type_script = "uid://daqkgqctr3tqp"
 
 [node name="Marker3D" type="Marker3D" parent="CheckPoints/CheckPointArea" unique_id=2470469]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 6.9299927, -1.4127579, 22.602379)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 2.2196465, -1.4127579, 3.8043213)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoints/CheckPointArea" unique_id=1363466506]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 12.779137, 0, 22.20504)
+shape = SubResource("BoxShape3D_gn4dx")
+
+[node name="CheckPointArea2" type="Area3D" parent="CheckPoints" unique_id=325318404]
+transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, -6.383419, 8.3339815, 31.76242)
+collision_layer = 0
+script = ExtResource("30_sqvp1")
+metadata/_custom_type_script = "uid://daqkgqctr3tqp"
+
+[node name="Marker3D" type="Marker3D" parent="CheckPoints/CheckPointArea2" unique_id=426564302]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 16.201477, -1.4127579, 4.440712)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoints/CheckPointArea2" unique_id=1352531705]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 4.497574, 0, 6.80344)
+shape = SubResource("BoxShape3D_gn4dx")
+
+[node name="CheckPointArea3" type="Area3D" parent="CheckPoints" unique_id=1046152230]
+transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, 50.83926, 8.3339815, -18.090755)
+collision_layer = 0
+script = ExtResource("30_sqvp1")
+metadata/_custom_type_script = "uid://daqkgqctr3tqp"
+
+[node name="Marker3D" type="Marker3D" parent="CheckPoints/CheckPointArea3" unique_id=948883639]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 19.54689, -2.247735, 14.992542)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoints/CheckPointArea3" unique_id=1157280496]
+transform = Transform3D(0.9365266, 0, 0.35059726, 0, 1, 0, -0.35059726, 0, 0.9365266, 13.9655075, 0, 13.853369)
+shape = SubResource("BoxShape3D_gn4dx")
+
+[node name="CheckPointArea4" type="Area3D" parent="CheckPoints" unique_id=1866366119]
+transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, -61.29514, 8.3339815, -15.538154)
+collision_layer = 0
+script = ExtResource("30_sqvp1")
+metadata/_custom_type_script = "uid://daqkgqctr3tqp"
+
+[node name="Marker3D" type="Marker3D" parent="CheckPoints/CheckPointArea4" unique_id=728864518]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 7.1972427, -2.247735, 1.7197247)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoints/CheckPointArea4" unique_id=1436497769]
+transform = Transform3D(0.9365266, 0, 0.35059726, 0, 1, 0, -0.35059726, 0, 0.9365266, 9.378189, 0, 0.57821846)
+shape = SubResource("BoxShape3D_gn4dx")
+
+[node name="CheckPointArea5" type="Area3D" parent="CheckPoints" unique_id=218768528]
+transform = Transform3D(0.8988831, 0, -0.4381884, 0, 1, 0, 0.4381884, 0, 0.8988831, -98.41211, 8.3339815, 30.780449)
+collision_layer = 0
+script = ExtResource("30_sqvp1")
+metadata/_custom_type_script = "uid://daqkgqctr3tqp"
+
+[node name="Marker3D" type="Marker3D" parent="CheckPoints/CheckPointArea5" unique_id=1589061026]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 13.904137, -2.247735, -7.144245)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckPoints/CheckPointArea5" unique_id=181031637]
+transform = Transform3D(0.9961989, 0, 0.08711219, 0, 1, 0, -0.08711219, 0, 0.9961989, 6.887718, 0, -4.0393677)
 shape = SubResource("BoxShape3D_gn4dx")
 
 [node name="RespawnArea" type="Area3D" parent="." unique_id=1764096592]
