@@ -56,6 +56,7 @@ style: |
     code {
         border-radius: 0.6em;
     }
+
 ---
 <style>
   @import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css';
@@ -65,7 +66,7 @@ style: |
 
 </style>
 
-<img src="..\..\..\assets\logo\banner\banner-alt.png" alt="Project Flowering banner" style="width: 100%; height: auto;">
+<img src="..\..\..\assets\logo\banner\banner-alt.png" alt="Project Flowering banner" style="width: 100%; height: auto; margin-top: 1.5em;">
 
 &nbsp; <span style="color: var(--text-muted);">Adriano Elias Andrade</span>
 &nbsp; <span style="color: var(--text-muted);">Diogo Ribeiro de Faria</span>
@@ -74,7 +75,40 @@ style: |
 
 ---
 <!-- _class: invert -->
-<center style="margin-bottom: 2.25em;">
+<center style="margin-bottom: 2.25em; margin-top: -1.3em;">
 
 # Aplicações de Computação Gráfica na construção de visuais estilizados, level design e jogabilidade para um jogo 3D
+
+<img src="assets\village-farewell-wide.png" alt="Village farewell" style="width: 967px; height: auto; border-radius: 0.6em; margin-top: 0.67em;">
 </center>
+
+---
+<center>
+
+# <i class="fas fa-clipboard-list"></i>&nbsp;&nbsp;Tópicos abordados
+</center>  
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: -5; margin: -10; margin-top: 1em;">
+
+<div style="margin-right: 50px;">
+
+## <i class="fas fa-gamepad"></i>&nbsp;Jogabilidade
+<img src="../../poster/figures/village-farewell.png" alt="Beetle model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+
+</div>
+
+<div style="margin-right: 50px;">
+
+## <i class="fas fa-puzzle-piece"></i>&nbsp;Level Design
+<img src="../../poster/figures/village-farewell.png" alt="Ant model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+
+</div>
+
+<div>
+
+## <i class="fas fa-brush"></i>&nbsp;Visuais
+<img src="../../poster/figures/village-farewell.png" alt="Sow bug model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+</div>
+
+</div>
+
