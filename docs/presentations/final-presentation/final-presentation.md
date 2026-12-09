@@ -83,32 +83,45 @@ style: |
 </center>
 
 ---
-<center>
 
 # <i class="fas fa-clipboard-list"></i>&nbsp;&nbsp;Tópicos abordados
-</center>  
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: -5; margin: -10; margin-top: 1em;">
 
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-gamepad"></i>&nbsp;Jogabilidade
-<img src="../../poster/figures/village-farewell.png" alt="Beetle model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-puzzle-piece"></i>&nbsp;Level Design
-<img src="../../poster/figures/village-farewell.png" alt="Ant model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+<img src="../../poster/figures/village-farewell.png" alt="Ant model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div>
 
 ## <i class="fas fa-brush"></i>&nbsp;Visuais
-<img src="../../poster/figures/village-farewell.png" alt="Sow bug model" style="width: 350px; height: auto; border-radius: 0.6em; margin-top: 1em;">
+<img src="../../poster/figures/forest-rain.png" alt="Sow bug model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 </div>
 
 </div>
 
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-gamepad"></i>&nbsp;&nbsp;Isometria
+
+	A projeção ortogonal mantém as proporções dos objetos, mas não transmite a sensação de profundidade
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
+
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
