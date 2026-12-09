@@ -220,7 +220,7 @@ directional_shadow_max_distance = 8192.0
 [node name="Markers" type="Node3D" parent="." unique_id=520459582]
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, 66.8989, 8.692587, -11.781994)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -70.67004, 8.692579, -55.66212)
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
@@ -2817,7 +2817,7 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 shape = SubResource("SphereShape3D_exfab")
 
 [node name="Item" type="MeshInstance3D" parent="InteractableAreas/GetItemArea" unique_id=708852779]
-transform = Transform3D(-0.07834705, -0.15320446, -0.49599913, 0, -0.5016161, 0.15493944, -0.51912117, 0.023121996, 0.07485741, 0, 0.53742474, 0)
+transform = Transform3D(0.5145044, 0.040731948, 0.09618294, 0, 0.48343712, -0.20472793, -0.104452156, 0.20063508, 0.47377238, 0, 0.55978465, 0)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_exfab")
 script = ExtResource("34_exfab")
