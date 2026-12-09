@@ -53,13 +53,13 @@ sky = SubResource("Sky_h57rq")
 ambient_light_sky_contribution = 0.98
 ambient_light_energy = 0.0
 tonemap_mode = 2
-tonemap_exposure = 1.1
+tonemap_exposure = 1.01
 tonemap_white = 1.1
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.27615312, 0.23825872, 0.28156134, 1)
-fog_density = 0.2756
-fog_depth_curve = 2.549118
+fog_density = 0.208
+fog_depth_curve = 1e-05
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 volumetric_fog_length = 120.0
@@ -2769,6 +2769,11 @@ script = ExtResource("8_x43os")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.446615, 8.308702, -73.22632)
 script = ExtResource("20_yqh5f")
 
+[node name="Beetle" type="Marker3D" parent="EnemySpawnPoints" unique_id=953595716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5955935, 9.391925, -24.04512)
+script = ExtResource("31_0dobu")
+attack_cooldown = 1.0
+
 [node name="RolyPoly6" type="Marker3D" parent="EnemySpawnPoints" unique_id=900015513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.088089, 6.9527206, 0.22459412)
 script = ExtResource("8_x43os")
@@ -2786,7 +2791,7 @@ script = ExtResource("20_yqh5f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.78623, 10.058017, -77.6359)
 script = ExtResource("20_yqh5f")
 
-[node name="Beetle" type="Marker3D" parent="EnemySpawnPoints" unique_id=1303144679]
+[node name="Beetle2" type="Marker3D" parent="EnemySpawnPoints" unique_id=1303144679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.0762, 6.883196, 61.20881)
 script = ExtResource("31_0dobu")
 attack_cooldown = 1.0
@@ -2812,7 +2817,7 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 shape = SubResource("SphereShape3D_exfab")
 
 [node name="Item" type="MeshInstance3D" parent="InteractableAreas/GetItemArea" unique_id=708852779]
-transform = Transform3D(0.063043, 0.12426786, 0.50617, 0, -0.5098593, 0.12517361, 0.52120113, -0.015031085, -0.061224874, 0, 0.5833626, 0)
+transform = Transform3D(-0.0529966, -0.104913116, 0.51167333, 0, -0.5143004, -0.10545176, 0.5223183, -0.010644923, 0.051916517, 0, -0.19097872, 0)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_exfab")
 script = ExtResource("34_exfab")
