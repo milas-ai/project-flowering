@@ -161,6 +161,7 @@ data = PackedVector3Array(-3.5893, 17.1286, -46.259697, -3.241, 10.788099, -48.4
 radius = 3.1596003
 
 [sub_resource type="SphereMesh" id="SphereMesh_kgtat"]
+rings = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exfab"]
 emission_enabled = true
@@ -1316,6 +1317,18 @@ lightable_by_player = true
 
 [node name="Lamp4" parent="StageTerrain/SectionItem" unique_id=1469764807 instance=ExtResource("10_mfo1r")]
 transform = Transform3D(0.93013906, -0.08261662, 0.3577929, 0.07485032, 0.99656165, 0.0355269, -0.35949805, -0.0062640607, 0.93312484, 55.43553, 4.2767406, 4.6836624)
+collision_mask = 32
+lightened = true
+lightable_by_player = true
+
+[node name="Lamp9" parent="StageTerrain/SectionItem" unique_id=1249634726 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(-0.8360873, 0.173868, -0.5203156, 0.14984936, 0.9847602, 0.08827548, 0.5277346, -0.0041629327, -0.8493993, 64.13514, 4.031594, -0.448411)
+collision_mask = 32
+lightened = true
+lightable_by_player = true
+
+[node name="Lamp10" parent="StageTerrain/SectionItem" unique_id=796834408 instance=ExtResource("10_mfo1r")]
+transform = Transform3D(0.98448867, -0.15685448, 0.078606814, 0.14984934, 0.98476017, 0.088275485, -0.0912554, -0.07512708, 0.99298954, 60.04165, 4.031594, -21.580637)
 collision_mask = 32
 lightened = true
 lightable_by_player = true
@@ -2799,7 +2812,7 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 shape = SubResource("SphereShape3D_exfab")
 
 [node name="Item" type="MeshInstance3D" parent="InteractableAreas/GetItemArea" unique_id=708852779]
-transform = Transform3D(-0.0058975224, -0.011793556, -0.52483433, 0, -0.5248675, 0.0117943, -0.5249669, 0.00013248979, 0.0058960333, 0, -0.29028118, 0)
+transform = Transform3D(-0.037424553, -0.074468754, 0.5183424, 0, -0.51966435, -0.074658684, 0.5236644, -0.005322034, 0.0370442, 0, -0.2385474, 0)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_exfab")
 script = ExtResource("34_exfab")
