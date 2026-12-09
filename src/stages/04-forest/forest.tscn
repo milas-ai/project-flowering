@@ -1260,7 +1260,7 @@ transform = Transform3D(-0.70836806, 0, -0.7058434, 0, 1, 0, 0.7058434, 0, -0.70
 transform = Transform3D(-0.92452526, 0, -0.38112062, 0, 1, 0, 0.38112062, 0, -0.92452526, 84.75076, 3.7274857, -17.212181)
 
 [node name="Tree27" parent="StageTerrain/SectionItem" unique_id=476389049 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(-0.7975368, 0.009703162, -0.14269273, 0.0023462884, 0.8091714, 0.041910127, 0.143003, 0.040838856, -0.796494, 51.09335, 3.7274857, -8.738544)
+transform = Transform3D(-0.7975368, 0.009703162, -0.14269273, 0.0023462884, 0.8091714, 0.041910127, 0.143003, 0.040838856, -0.796494, 51.09335, 3.7274857, -5.6565976)
 
 [node name="Tree16" parent="StageTerrain/SectionItem" unique_id=1097603856 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(-0.8448138, 0, -0.53506017, 0, 1, 0, 0.53506017, 0, -0.8448138, -24.041252, 3.7274857, -65.65777)
@@ -1340,7 +1340,7 @@ lightened = true
 lightable_by_player = true
 
 [node name="Lamp6" parent="StageTerrain/SectionItem" unique_id=35929439 instance=ExtResource("10_mfo1r")]
-transform = Transform3D(0.088083915, 0.99551535, -0.03450372, -0.40017614, 0.06708571, 0.91397965, 0.9121953, -0.0666994, 0.4042905, 27.326035, 5.133695, -27.473982)
+transform = Transform3D(0.5266455, -0.17595834, 0.8316748, 0.10233708, 0.9843512, 0.14345677, -0.8439026, 0.009560443, 0.53641135, 30.52726, 2.8565392, -19.962162)
 collision_mask = 32
 lightable_by_player = true
 
@@ -2812,7 +2812,7 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 shape = SubResource("SphereShape3D_exfab")
 
 [node name="Item" type="MeshInstance3D" parent="InteractableAreas/GetItemArea" unique_id=708852779]
-transform = Transform3D(-0.037424553, -0.074468754, 0.5183424, 0, -0.51966435, -0.074658684, 0.5236644, -0.005322034, 0.0370442, 0, -0.2385474, 0)
+transform = Transform3D(0.063043, 0.12426786, 0.50617, 0, -0.5098593, 0.12517361, 0.52120113, -0.015031085, -0.061224874, 0, 0.5833626, 0)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_exfab")
 script = ExtResource("34_exfab")
