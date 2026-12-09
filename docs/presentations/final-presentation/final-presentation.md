@@ -125,3 +125,13 @@ style: |
 <img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
+
+---
+
+# <i class="fas fa-diagram-project"></i>&nbsp;&nbsp;Progressão
+
+<center>
+
+<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 960px; height: auto; margin-top: 1.3em;">
+
+</center>
