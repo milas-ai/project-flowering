@@ -277,3 +277,17 @@ style: |
 <img src="assets/posterization.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-cube"></i>&nbsp;&nbsp; Criação de Shaders e Materiais
+
+<center>
+<img src="assets\shaders-and-materials.png" alt="main-menu" style="width: 1210px; height: auto; border-radius: 0.6em; margin-top: 2.3em; margin-left: -1.2em; margin-bottom: 1.5em;">
+</center>
+
+- Texturas 2D e 3D (ex: voronoi)
+- Cálculo "falso" de reflexões a partir da câmera
+- Operações matriciais na pipeline de computação gráfica
+- Composição final com visualização em tempo real de variáveis
