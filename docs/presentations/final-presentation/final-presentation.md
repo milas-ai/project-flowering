@@ -143,9 +143,10 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/village-dialog.png" alt="Village Dialog" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/village-farewell.png" alt="Village Farewell" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
@@ -157,9 +158,10 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/blocking.png" alt="Blocking" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/sliding.png" alt="Sliding" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
@@ -175,9 +177,9 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+<img src="assets/slashing.png" alt="Slashing" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/pushing.png" alt="Pushing" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
@@ -187,9 +189,10 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/stunning.png" alt="Stunning" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/lightning.png" alt="Lightning" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
@@ -238,9 +241,11 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+<img src="assets/roly-rolling-before.png" alt="Roly Poly Rolling Before" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/roly-rolling-after.png" alt="Roly Poly Rolling After" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
@@ -268,7 +273,7 @@ style: |
 ---
 # <i class="fas fa-paintbrush"></i>&nbsp;&nbsp; Visão Artística
 
-	    A visão artística do jogo é inspirada em gráficos "toon" com estilo pós realista
+	  A visão artística do jogo é inspirada em gráficos cartunescos com estilo pós realista
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
@@ -294,6 +299,11 @@ style: |
 <img src="assets/outlines.png" alt="Outlines" style="width: 390px; height: auto; border-radius: 0.6em;">
 
 </div>
+
+<center>
+As diferenças de profundidade e normais servem para calcular o contorno aproximado dos objetos, que é então suavizado e colorido
+</center>
+
 
 ---
 # <i class="fas fa-cube"></i>&nbsp;&nbsp; Shaders e Materiais
