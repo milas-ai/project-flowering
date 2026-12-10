@@ -115,14 +115,14 @@ style: |
 
 # <i class="fas fa-gamepad"></i>&nbsp;&nbsp;Isometria
 
-	 A projeção ortogonal mantém as proporções dos objetos, mas não transmite a sensação de profundidade 
+	 A projeção ortogonal preserva as proporções dos objetos e permite uma visão ampla do ambiente 
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+<img src="assets/front-shot.png" alt="Front Shot" style="width: 567px; height: auto; border-radius: 0.6em; margin-right: 45px;">
 
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/side-shot.png" alt="Side Shot" style="width: 567px; height: auto; border-radius: 0.6em;">
 
 </div>
 
@@ -205,11 +205,11 @@ style: |
 </div>
 
 ---
-# <i class="fas fa-sitemap"></i>&nbsp;&nbsp;Hierarquia de Classes
+# <i class="fas fa-sitemap"></i>&nbsp;&nbsp;Hierarquia de Classes dos Personagens
 
 <center>
 
-<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 950px; height: auto; margin-top: 1.3em;">
+<img src="assets/class-diagram.png" alt="Class Diagram" style="width: 910px; height: auto; margin-top: 1.3em;">
 
 </center>
 
