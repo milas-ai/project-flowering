@@ -170,6 +170,17 @@ style: |
 
 # <i class="fas fa-dungeon"></i>&nbsp;&nbsp;Caverna
 
+	  Implementação de mecânicas de combate interativo e maior foco em resolução de puzzles
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
+
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
+
 ---
 # <i class="fas fa-tree"></i>&nbsp;&nbsp;Floresta
 
