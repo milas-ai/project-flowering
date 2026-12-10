@@ -184,6 +184,17 @@ style: |
 ---
 # <i class="fas fa-tree"></i>&nbsp;&nbsp;Floresta
 
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
+
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
+
+	   Aprofundamento das mecânicas de combate, com maior enfase na exploração do estágio
+
 ---
 <!-- _class: invert -->
 
@@ -192,3 +203,28 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; font-size: 400px;">
 ? ? ?
 </div>
+
+---
+# <i class="fas fa-sitemap"></i>&nbsp;&nbsp;Hierarquia de Classes
+
+<center>
+
+<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 950px; height: auto; margin-top: 1.3em;">
+
+</center>
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-robot"></i>&nbsp;&nbsp;Comportamento dos Inimigos
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .5em; margin-bottom: 1em;">
+
+
+<img src="assets/enemy-areas.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/enemy-areas-top-view.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.3em;">
+
+</div>
+
+	 Azul representa a área de perseguição do inimigo; vermelho representa a área de ataque
