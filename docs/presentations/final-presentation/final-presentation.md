@@ -265,3 +265,15 @@ style: |
 </div>
 
 ---
+# <i class="fas fa-paintbrush"></i>&nbsp;&nbsp; Visão Artística
+
+	    A visão artística do jogo é inspirada em gráficos "toon" com estilo pós realista
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
+
+
+<img src="assets/post-realism.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/posterization.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
