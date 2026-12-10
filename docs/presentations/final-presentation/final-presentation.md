@@ -140,7 +140,6 @@ style: |
 
 # <i class="fas fa-campground"></i>&nbsp;&nbsp;Prólogo
 
-
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
 
 
@@ -154,6 +153,17 @@ style: |
 
 ---
 # <i class="fas fa-mountain-sun"></i>&nbsp;&nbsp;Montanha
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .67em; margin-bottom: 1.3em;">
+
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
+
+	   Um estágio com foco em movimentação e introdução das noções básicas de jogabilidade
 
 ---
 <!-- _class: invert -->
