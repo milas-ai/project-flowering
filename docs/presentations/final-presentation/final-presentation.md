@@ -115,7 +115,7 @@ style: |
 
 # <i class="fas fa-gamepad"></i>&nbsp;&nbsp;Isometria
 
-	A projeção ortogonal mantém as proporções dos objetos, mas não transmite a sensação de profundidade
+	 A projeção ortogonal mantém as proporções dos objetos, mas não transmite a sensação de profundidade 
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
@@ -221,10 +221,45 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .5em; margin-bottom: 1em;">
 
 
-<img src="assets/enemy-areas.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+<img src="assets/enemy-areas.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.6em; margin-right: 45px;">
 
-<img src="assets/enemy-areas-top-view.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.3em;">
+<img src="assets/enemy-areas-top-view.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.6em;">
 
 </div>
 
 	 Azul representa a área de perseguição do inimigo; vermelho representa a área de ataque
+
+---
+# <i class="fas fa-cogs"></i>&nbsp;&nbsp;Colisões e Interações
+
+	 Cada objeto pertence a uma ou mais camadas de colisão, que definem como ele interage com outros objetos 
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
+
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-cogs"></i>&nbsp;&nbsp;Colisões e Interações
+
+<div style="text-align: center; display: flex; justify-content: center;padding: 5; margin: -10; margin-bottom: 1.3em;">
+
+<div style="text-align: left; margin-right: 50px; font-size: 34px;">
+
+- <span style="color: var(--accent-2);">Hitbox</span>:
+	- Área na qual a entidade causa dano
+
+- <span style="color: #458ad2;">Hurtbox</span>:
+	- Área na qual a entidade recebe dano
+
+</div>
+
+<img src="assets/collision-boxes.png" alt="Beetle model" style="width: 530px; height: auto; border-radius: 0.3em; margin-top: 0.8em;">
+
+</div>
