@@ -91,21 +91,21 @@ style: |
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-gamepad"></i>&nbsp;Jogabilidade
-<img src="../../poster/figures/cave-jump.png" alt="cave-jump" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="../../poster/figures/cave-jump.png" alt="Cave Jump" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-puzzle-piece"></i>&nbsp;Level Design
-<img src="assets/level-design.png" alt="level-design" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="assets/level-design.png" alt="Level Design" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div>
 
 ## <i class="fas fa-brush"></i>&nbsp;Visuais
-<img src="assets/forest-rain.png" alt="forest-rain" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="assets/forest-rain.png" alt="Forest Rain" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 </div>
 
 </div>
@@ -131,7 +131,7 @@ style: |
 
 <center>
 
-<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 950px; height: auto; margin-top: 1.3em;">
+<img src="assets/progression-diagram.png" alt="Progression Diagram" style="width: 950px; height: auto; margin-top: 1.3em;">
 
 </center>
 
@@ -218,12 +218,13 @@ style: |
 
 # <i class="fas fa-robot"></i>&nbsp;&nbsp;Comportamento dos Inimigos
 
-<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .5em; margin-bottom: 1em;">
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: .5em;">
 
 
-<img src="assets/enemy-areas.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.6em; margin-right: 45px;">
 
-<img src="assets/enemy-areas-top-view.png" alt="Beetle model" style="width: 460px; height: auto; border-radius: 0.6em;">
+<img src="assets/enemy-areas.png" alt="Enemy Areas" style="width: 450px; height: auto; border-radius: 0.6em; margin-right: 45px;">
+
+<img src="assets/enemy-areas-top-view.png" alt="Enemy Areas - Top View" style="width: 450px; height: auto; border-radius: 0.6em;">
 
 </div>
 
@@ -252,15 +253,15 @@ style: |
 
 <div style="text-align: left; margin-right: 50px; font-size: 34px;">
 
-- <span style="color: var(--accent-2);">Hitbox</span>:
+- ##  <span style="color: var(--accent-2);">Hitbox</span><span style="margin-left: 0.1em; color: var(--text); font-family: var(--font-body);">:</span>
 	- Área na qual a entidade causa dano
 
-- <span style="color: #458ad2;">Hurtbox</span>:
+- ## <span style="color: #458ad2;">Hurtbox</span><span style="margin-left: 0.1em; color: var(--text); font-family: var(--font-body);">:</span>
 	- Área na qual a entidade recebe dano
 
 </div>
 
-<img src="assets/collision-boxes.png" alt="Beetle model" style="width: 530px; height: auto; border-radius: 1em; margin-top: 0.8em;">
+<img src="assets/collision-boxes.png" alt="Collision Boxes" style="width: 530px; height: auto; border-radius: 1em; margin-top: 0.8em;">
 
 </div>
 
@@ -272,16 +273,30 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1em;">
 
 
-<img src="assets/post-realism.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+<img src="assets/post-realism.png" alt="Post Realism" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="assets/posterization.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/posterization.png" alt="Posterization" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
 ---
 <!-- _class: invert -->
 
-# <i class="fas fa-cube"></i>&nbsp;&nbsp; Criação de Shaders e Materiais
+# <i class="fas fa-cube"></i>&nbsp;&nbsp; Shaders e Materiais
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1.5em; margin-bottom: 1.5em;">
+
+
+<img src="assets/depth-buffer.png" alt="Depth Buffer" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+
+<img src="assets/normal-buffer.png" alt="Normal Buffer" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+
+<img src="assets/outlines.png" alt="Outlines" style="width: 390px; height: auto; border-radius: 0.6em;">
+
+</div>
+
+---
+# <i class="fas fa-cube"></i>&nbsp;&nbsp; Shaders e Materiais
 
 <center>
 <img src="assets\shaders-and-materials.png" alt="main-menu" style="width: 1210px; height: auto; margin-top: 2.3em; margin-left: -1.2em; margin-bottom: 1.5em;">
@@ -293,6 +308,8 @@ style: |
 - Composição final com visualização em tempo real de variáveis
 
 ---
+<!-- _class: invert -->
+
 # <i class="fas fa-map"></i>&nbsp;&nbsp; Level Design
 
 	    	 Mecânicas simples são trabalhadas para compor desafios mais complexos
@@ -300,31 +317,31 @@ style: |
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1.5em;">
 
 
-<img src="assets/pillar-gym.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+<img src="assets/pillar-gym.png" alt="Pillar Gym" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
 
-<img src="assets/pillar-cave.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+<img src="assets/pillar-cave.png" alt="Pillar Cave" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
 
 ---
-<!-- _class: invert -->
-
 # <i class="fas fa-map"></i>&nbsp;&nbsp; Unindo Visão Artística ao Level Design
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1.5em; margin-bottom: 1.5em;">
 
 
-<img src="assets/forest-lights.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+<img src="assets/forest-lights.png" alt="Forest Lights" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
 
-<img src="assets/cave-lights.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+<img src="assets/cave-lights.png" alt="Cave Lights" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
 
-<img src="assets/godrays.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em;">
+<img src="assets/godrays.png" alt="Godrays" style="width: 390px; height: auto; border-radius: 0.6em;">
 
 </div>
 
 Os elementos visuais são utilizados tanto para guiar o jogador quanto para criar uma ambientação única para cada estágio, reforçando a narrativa do jogo.
 
 ---
+<!-- _class: invert -->
+
 # <i class="fas fa-gamepad"></i>&nbsp;&nbsp; Convidamos todos a experimentar o jogo!
 
 - Data de lançamento: 16/12/2026
@@ -332,7 +349,7 @@ Os elementos visuais são utilizados tanto para guiar o jogador quanto para cria
 <center>
 
 <a href="https://milas-ai.github.io/project-flowering/">
-<img src="../../poster/figures/site-qrcode.png" alt="Beetle model" style="width: 400px; height: auto; margin-top: 0.67em; border-radius: 0.6em;">
+<img src="../../poster/figures/site-qrcode.png" alt="Site QR Code" style="width: 400px; height: auto; margin-top: 0.67em; border-radius: 0.6em;">
 </a>
 
 </center>
