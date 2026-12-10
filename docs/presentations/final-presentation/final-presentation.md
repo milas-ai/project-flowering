@@ -29,7 +29,6 @@ style: |
     h2 {
         font-size: 45px;
         font-family: var(--font-pixel);
-        color: var(--accent);
     }
     section.invert h2 {
         color: var(--primary);
@@ -37,11 +36,13 @@ style: |
     section {
         font-size: 30px;
         font-family: var(--font-body);
-        background: var(--background);
+        background: url('assets/background.png');
+        background-size: cover;
         color: var(--text);
     }
     section.invert {
-        background: var(--background-2);
+        background: url('assets/background-invert.png') center center no-repeat;
+        background-size: cover;
     }
     pre {
         border-radius: .4em;
@@ -83,7 +84,6 @@ style: |
 </center>
 
 ---
-
 # <i class="fas fa-clipboard-list"></i>&nbsp;&nbsp;Tópicos abordados
 
 <div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: -5; margin: -10; margin-top: 1em;">
@@ -127,11 +127,34 @@ style: |
 </div>
 
 ---
-
 # <i class="fas fa-diagram-project"></i>&nbsp;&nbsp;Progressão
 
 <center>
 
-<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 960px; height: auto; margin-top: 1.3em;">
+<img src="assets/progression-diagram.png" alt="Beetle model" style="width: 950px; height: auto; margin-top: 1.3em;">
 
 </center>
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-campground"></i>&nbsp;&nbsp;Prólogo
+
+---
+# <i class="fas fa-mountain-sun"></i>&nbsp;&nbsp;Montanha
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-dungeon"></i>&nbsp;&nbsp;Caverna
+---
+# <i class="fas fa-tree"></i>&nbsp;&nbsp;Floresta
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-skull"></i>&nbsp;&nbsp;Chefe e Epílogo
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; font-size: 400px;">
+? ? ?
+</div>
