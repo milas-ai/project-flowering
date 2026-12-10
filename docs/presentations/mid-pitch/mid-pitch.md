@@ -37,15 +37,15 @@ style: |
     section {
         font-size: 30px;
         font-family: var(--font-body);
-        background-color: var(--background);
+        background: var(--background);
         color: var(--text);
     }
     section.invert {
-        background-color: var(--background-2);
+        background: var(--background-2);
     }
     pre {
         border-radius: .4em;
-        background-color: var(--text);
+        background: var(--text);
     }
     pre code {
         color: var(--background);
