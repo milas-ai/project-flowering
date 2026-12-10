@@ -305,3 +305,22 @@ style: |
 <img src="assets/pillar-cave.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
 
 </div>
+
+---
+<!-- _class: invert -->
+
+# <i class="fas fa-map"></i>&nbsp;&nbsp; Unindo Visão Artística ao Level Design
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1.5em; margin-bottom: 1.5em;">
+
+
+<img src="assets/forest-lights.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+
+<img src="assets/cave-lights.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em; margin-right: 25px;">
+
+<img src="assets/godrays.png" alt="Beetle model" style="width: 390px; height: auto; border-radius: 0.6em;">
+
+</div>
+
+Os elementos visuais são utilizados tanto para guiar o jogador quanto para criar uma ambientação única para cada estágio, reforçando a narrativa do jogo.
+
