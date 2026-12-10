@@ -324,3 +324,15 @@ style: |
 
 Os elementos visuais são utilizados tanto para guiar o jogador quanto para criar uma ambientação única para cada estágio, reforçando a narrativa do jogo.
 
+---
+# <i class="fas fa-gamepad"></i>&nbsp;&nbsp; Convidamos todos a experimentar o jogo!
+
+- Data de lançamento: 16/12/2026
+
+<center>
+
+<a href="https://milas-ai.github.io/project-flowering/">
+<img src="../../poster/figures/site-qrcode.png" alt="Beetle model" style="width: 400px; height: auto; margin-top: 0.67em; border-radius: 0.6em;">
+</a>
+
+</center>
