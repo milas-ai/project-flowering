@@ -80,7 +80,7 @@ style: |
 
 # Aplicações de Computação Gráfica na construção de visuais estilizados, level design e jogabilidade para um jogo 3D
 
-<img src="assets\village-farewell-wide.png" alt="Village farewell" style="width: 967px; height: auto; border-radius: 0.6em; margin-top: 0.67em;">
+<img src="assets\main-menu.png" alt="main-menu" style="width: 1010px; height: auto; border-radius: 0.6em; margin-top: 0.67em;">
 </center>
 
 ---
@@ -91,21 +91,21 @@ style: |
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-gamepad"></i>&nbsp;Jogabilidade
-<img src="../../poster/figures/cave-jump.png" alt="Beetle model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="../../poster/figures/cave-jump.png" alt="cave-jump" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div style="margin-right: 50px;">
 
 ## <i class="fas fa-puzzle-piece"></i>&nbsp;Level Design
-<img src="../../poster/figures/village-farewell.png" alt="Ant model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="assets/level-design.png" alt="level-design" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 
 </div>
 
 <div>
 
 ## <i class="fas fa-brush"></i>&nbsp;Visuais
-<img src="../../poster/figures/forest-rain.png" alt="Sow bug model" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
+<img src="assets/forest-rain.png" alt="forest-rain" style="width: 350px; height: auto; border-radius: 0.3em; margin-top: 1em;">
 </div>
 
 </div>
@@ -260,6 +260,8 @@ style: |
 
 </div>
 
-<img src="assets/collision-boxes.png" alt="Beetle model" style="width: 530px; height: auto; border-radius: 0.3em; margin-top: 0.8em;">
+<img src="assets/collision-boxes.png" alt="Beetle model" style="width: 530px; height: auto; border-radius: 1em; margin-top: 0.8em;">
 
 </div>
+
+---
