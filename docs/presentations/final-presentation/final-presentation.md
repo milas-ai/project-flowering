@@ -284,10 +284,24 @@ style: |
 # <i class="fas fa-cube"></i>&nbsp;&nbsp; Criação de Shaders e Materiais
 
 <center>
-<img src="assets\shaders-and-materials.png" alt="main-menu" style="width: 1210px; height: auto; border-radius: 0.6em; margin-top: 2.3em; margin-left: -1.2em; margin-bottom: 1.5em;">
+<img src="assets\shaders-and-materials.png" alt="main-menu" style="width: 1210px; height: auto; margin-top: 2.3em; margin-left: -1.2em; margin-bottom: 1.5em;">
 </center>
 
 - Texturas 2D e 3D (ex: voronoi)
 - Cálculo "falso" de reflexões a partir da câmera
 - Operações matriciais na pipeline de computação gráfica
 - Composição final com visualização em tempo real de variáveis
+
+---
+# <i class="fas fa-map"></i>&nbsp;&nbsp; Level Design
+
+	    	 Mecânicas simples são trabalhadas para compor desafios mais complexos
+
+<div style="text-align: center; display: flex; justify-content: center; align-items: center; padding: 5; margin: -10; margin-top: 1.5em;">
+
+
+<img src="assets/pillar-gym.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em; margin-right: 45px;">
+
+<img src="assets/pillar-cave.png" alt="Beetle model" style="width: 567px; height: auto; border-radius: 0.3em;">
+
+</div>
