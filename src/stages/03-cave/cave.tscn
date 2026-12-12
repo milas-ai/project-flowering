@@ -750,11 +750,11 @@ transform = Transform3D(0.2331919, 0, 0, 0, 0.8381585, 0, 0, 0, 0.29427668, 1.62
 mesh = SubResource("PlaneMesh_ds2u4")
 surface_material_override/0 = SubResource("ShaderMaterial_a20jj")
 
-[node name="RespawnArea2" type="Area3D" parent="StageTerrain/Section4/Water2" unique_id=1891050895]
+[node name="RespawnArea" type="Area3D" parent="StageTerrain/Section4/Water2" unique_id=1891050895]
 collision_layer = 0
 collision_mask = 5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/Section4/Water2/RespawnArea2" unique_id=680167889]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/Section4/Water2/RespawnArea" unique_id=680167889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2249322, 0)
 shape = SubResource("BoxShape3D_ds2u4")
 
@@ -1214,7 +1214,7 @@ mesh = SubResource("CylinderMesh_5bcjj")
 surface_material_override/0 = SubResource("ShaderMaterial_8svx8")
 
 [connection signal="body_entered" from="StageTerrain/Section3/Water3/RespawnArea2" to="." method="_on_respawn_area_3d_body_entered"]
-[connection signal="body_entered" from="StageTerrain/Section4/Water2/RespawnArea2" to="." method="_on_respawn_area_3d_body_entered"]
+[connection signal="body_entered" from="StageTerrain/Section4/Water2/RespawnArea" to="." method="_on_respawn_area_body_entered"]
 [connection signal="interacted" from="InteractableAreas/GetItemArea" to="." method="_on_get_item_area_interacted"]
 [connection signal="interacted" from="InteractableAreas/DisplayScissorsTutorialArea" to="." method="_on_display_scissors_tutorial_area_interacted"]
 [connection signal="body_entered" from="RespawnArea" to="." method="_on_respawn_area_body_entered"]
