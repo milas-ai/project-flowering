@@ -1891,6 +1891,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.43201, 5.297607, -51.8442
 [node name="Tree3" parent="StageTerrain/SectionDark" unique_id=550211068 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(-0.014875384, 0, -0.9998894, 0, 1, 0, 0.9998894, 0, -0.014875384, -102.143616, 5.297607, -59.74152)
 
+[node name="Tree40" parent="StageTerrain/SectionDark" unique_id=2039823149 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.09762144, -0.0018122252, -0.6747886, 0.11365449, 0.6721171, 0.0146373045, 0.6651508, -0.11457881, 0.096534856, -106.33208, 6.830158, -73.73576)
+
+[node name="Tree38" parent="StageTerrain/SectionDark" unique_id=117492854 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.13487813, 0.07298137, -0.868567, 0.08682614, 0.8756581, 0.060094148, 0.86729246, -0.07631383, -0.14109245, -113.97407, 13.6847, -64.30918)
+
+[node name="Tree42" parent="StageTerrain/SectionDark" unique_id=516347884 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.21398284, 0.09933393, -0.8498654, -0.102607384, 0.8667378, 0.12714091, 0.8494765, 0.12971455, -0.1987236, -114.003784, 13.18001, -53.15387)
+
 [node name="Tree4" parent="StageTerrain/SectionDark" unique_id=51183470 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(0.5972722, 0, 0.8020386, 0, 1, 0, -0.8020386, 0, 0.5972722, -91.94101, 5.297607, -68.76529)
 
@@ -2362,7 +2371,13 @@ transform = Transform3D(-0.19296183, 0, -0.9812063, 0, 1, 0, 0.9812063, 0, -0.19
 transform = Transform3D(-0.80264616, 0, -0.59645545, 0, 1, 0, 0.59645545, 0, -0.80264616, -165.48552, 13.898372, -72.171684)
 
 [node name="Tree34" parent="StageTerrain/SectionDark" unique_id=1732788162 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(0.18613496, 0, -0.98252416, 0, 1, 0, 0.98252416, 0, 0.18613496, -146.07129, 13.898372, -42.131004)
+transform = Transform3D(0.18613496, 0, -0.98252416, 0, 1, 0, 0.98252416, 0, 0.18613496, -125.88403, 13.898372, -56.406914)
+
+[node name="Tree41" parent="StageTerrain/SectionDark" unique_id=1614539810 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(-0.29850227, 0.095993124, -0.94956934, 0.0041281898, 0.9950497, 0.099293046, 0.95440006, 0.025719205, -0.29742092, -133.91098, 11.478946, -28.148829)
+
+[node name="Tree39" parent="StageTerrain/SectionDark" unique_id=514189145 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.99932396, -0.0066683525, 0.036156174, 0.004712002, 0.99853384, 0.053925302, -0.036462754, -0.053718466, 0.99789023, -121.042625, 13.898372, -71.337395)
 
 [node name="Tree22" parent="StageTerrain/SectionDark" unique_id=1706293263 instance=ExtResource("24_j0ag8")]
 transform = Transform3D(-0.93776184, 0, -0.34727925, 0, 1, 0, 0.34727925, 0, -0.93776184, -177.41403, 14.303517, -77.93644)
@@ -2426,6 +2441,24 @@ transform = Transform3D(0.7358279, 0.11525901, 0.6672875, 0.042242736, 0.9756762
 
 [node name="PlatformMedium1" parent="StageTerrain/SectionDark" unique_id=1659374660 instance=ExtResource("25_e2qcf")]
 transform = Transform3D(-0.9997513, 0, -0.022300866, 0, 1, 0, 0.022300866, 0, -0.9997513, -92.82131, -0.5222564, -29.60259)
+
+[node name="CrackedRock2" parent="StageTerrain/SectionDark" unique_id=812206673 instance=ExtResource("2_exfab")]
+transform = Transform3D(3.4928193, 0, -0.22786641, 0, 3.5002444, 0, 0.22786641, 0, 3.4928193, -147.59792, 16.368023, -67.11665)
+
+[node name="CrackedRock3" parent="StageTerrain/SectionDark" unique_id=830746204 instance=ExtResource("2_exfab")]
+transform = Transform3D(2.6095383, 0, 2.332814, 0, 3.5002444, 0, -2.332814, 0, 2.6095383, -138.37833, 16.368023, -75.970436)
+
+[node name="CrackedRock4" parent="StageTerrain/SectionDark" unique_id=943489689 instance=ExtResource("2_exfab")]
+transform = Transform3D(3.428759, 0, -0.70379424, 0, 3.5002449, 0, 0.70379424, 0, 3.428759, -138.258, 16.368023, -58.240364)
+
+[node name="CrackedRock6" parent="StageTerrain/SectionDark" unique_id=41438621 instance=ExtResource("2_exfab")]
+transform = Transform3D(1.1454444, 0.5012395, -3.2693167, -0.40414613, 3.4551034, 0.38812616, 3.2827332, 0.25046945, 1.1885461, -129.40868, 13.55446, -37.706345)
+
+[node name="CrackedRock7" parent="StageTerrain/SectionDark" unique_id=791159260 instance=ExtResource("2_exfab")]
+transform = Transform3D(3.4610915, 0.5012395, -0.14601588, -0.5101507, 3.4551036, -0.23178075, 0.11094141, 0.25046948, 3.489509, -113.5758, 11.32644, -38.65664)
+
+[node name="CrackedRock5" parent="StageTerrain/SectionDark" unique_id=746246900 instance=ExtResource("2_exfab")]
+transform = Transform3D(3.3047686, 0, 1.1533511, 0, 3.5002449, 0, -1.1533511, 0, 3.3047686, -151.61946, 16.368023, -82.38023)
 
 [node name="SectionFinal" type="Node3D" parent="StageTerrain" unique_id=1270367642]
 
@@ -3147,6 +3180,22 @@ script = ExtResource("8_x43os")
 
 [node name="RolyPoly8" type="Marker3D" parent="EnemySpawnPoints" unique_id=868009022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.99306, 9.64906, 39.02469)
+script = ExtResource("8_x43os")
+
+[node name="RolyPoly9" type="Marker3D" parent="EnemySpawnPoints" unique_id=90486649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.70262, 18.479443, -68.81329)
+script = ExtResource("8_x43os")
+
+[node name="RolyPoly10" type="Marker3D" parent="EnemySpawnPoints" unique_id=2020846927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.07385, 18.479443, -76.36694)
+script = ExtResource("8_x43os")
+
+[node name="RolyPoly11" type="Marker3D" parent="EnemySpawnPoints" unique_id=1656839057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.04494, 18.479443, -45.749435)
+script = ExtResource("8_x43os")
+
+[node name="RolyPoly12" type="Marker3D" parent="EnemySpawnPoints" unique_id=1218475665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.83068, 17.16184, -50.666615)
 script = ExtResource("8_x43os")
 
 [node name="InteractableAreas" type="Node3D" parent="." unique_id=881535712]
