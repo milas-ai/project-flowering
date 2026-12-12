@@ -6,6 +6,10 @@ extends State
 @onready var _stun_marker: Marker3D = $"../../Markers/StunMarker"
 
 
+func _exit_tree() -> void:
+	ParticleSystem.remove_emitter(_stun_particle_emmitter)
+
+
 func enter() -> void:
 	body.animation_player.stop()
 	body.animation_player.play("idle")

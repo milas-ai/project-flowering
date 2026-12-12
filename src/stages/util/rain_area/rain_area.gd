@@ -12,6 +12,10 @@ func _ready() -> void:
 	ParticleSystem.hide_emitter(_rain_emitter)
 
 
+func _exit_tree() -> void:
+	ParticleSystem.remove_emitter(_rain_emitter)
+
+
 func _on_body_entered(_body: Node) -> void:
 	ParticleSystem.show_emitter(_rain_emitter)
 
