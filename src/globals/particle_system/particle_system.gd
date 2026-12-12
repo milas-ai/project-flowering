@@ -69,6 +69,12 @@ func hide_emitter(index: int) -> void:
 		emitter["particle"].hide()
 
 
+func show_emitter(index: int) -> void:
+	var emitter = _get_emitter(index)
+	if emitter:
+		emitter["particle"].show()
+
+
 func restart_emitter(index: int) -> void:
 	var emitter = _get_emitter(index)
 	if emitter:
