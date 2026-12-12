@@ -61,6 +61,7 @@ fog_mode = 1
 fog_light_color = Color(0.27615312, 0.23825872, 0.28156134, 1)
 fog_density = 0.208
 fog_depth_curve = 1e-05
+fog_depth_begin = 0.0
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0
 volumetric_fog_length = 120.0
@@ -128,6 +129,7 @@ size = Vector3(26.436523, 33.85327, 11.74707)
 size = Vector3(50, 13.085, 50)
 
 [sub_resource type="FogMaterial" id="FogMaterial_yqh5f"]
+density = 0.4645
 albedo = Color(0, 0, 0, 1)
 emission = Color(0.29954746, 0.29954746, 0.29954743, 1)
 edge_fade = 0.64980197
@@ -221,7 +223,7 @@ directional_shadow_max_distance = 8192.0
 [node name="Markers" type="Node3D" parent="." unique_id=520459582]
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -70.67004, 8.692579, -55.66212)
+transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -132.26825, 24.279663, -79.55052)
 
 [node name="CameraPosition" type="Marker3D" parent="Markers" unique_id=1209438398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.71918, 0, 53.4936)
