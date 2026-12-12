@@ -223,6 +223,9 @@ directional_shadow_max_distance = 8192.0
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
 transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -70.67004, 8.692579, -55.66212)
 
+[node name="CameraPosition" type="Marker3D" parent="Markers" unique_id=1209438398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.71918, 0, 53.4936)
+
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
 [node name="SectionBeginning" type="Node3D" parent="StageTerrain" unique_id=1956288515]
