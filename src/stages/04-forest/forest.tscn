@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdid25bcbh5lv"]
 
 [ext_resource type="Script" uid="uid://qb5622p4wl2h" path="res://src/stages/04-forest/forest.gd" id="1_mfo1r"]
+[ext_resource type="PackedScene" uid="uid://dg5lm7lvd55k3" path="res://src/stages/util/rain_area/rain_area.tscn" id="2_2ql6u"]
 [ext_resource type="Texture2D" uid="uid://dewiffjv7crhx" path="res://assets/textures/terrain/structures/trunk_texture.png" id="2_6uqvm"]
 [ext_resource type="PackedScene" uid="uid://cqcluma5h60ql" path="res://src/terrain/forest/props/cracked_rock.tscn" id="2_exfab"]
 [ext_resource type="ArrayMesh" uid="uid://digra6uun5loc" path="res://assets/models/terrain/forest/props/trunk_arena_outside.obj" id="2_jq4jy"]
@@ -221,51 +222,6 @@ directional_shadow_max_distance = 8192.0
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
 transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -70.67004, 8.692579, -55.66212)
-
-[node name="RainMarker" type="Marker3D" parent="Markers" unique_id=1376411723 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, 32.361187)
-
-[node name="RainMarker2" type="Marker3D" parent="Markers" unique_id=2112991279 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, -64.15187)
-
-[node name="RainMarker3" type="Marker3D" parent="Markers" unique_id=605943670 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.561852, 0, -64.15187)
-
-[node name="RainMarker4" type="Marker3D" parent="Markers" unique_id=1276067330 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.562004, 0, 32.361)
-
-[node name="RainMarker5" type="Marker3D" parent="Markers" unique_id=818011536 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, -64.15187)
-
-[node name="RainMarker6" type="Marker3D" parent="Markers" unique_id=128602706 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, 32.361)
-
-[node name="RainMarker7" type="Marker3D" parent="Markers" unique_id=845940787 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, -64.15187)
-
-[node name="RainMarker8" type="Marker3D" parent="Markers" unique_id=68809688 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, 32.361)
-
-[node name="RainMarker9" type="Marker3D" parent="Markers" unique_id=886134858 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -262.28302, 0, 43.114105)
-
-[node name="RainMarker10" type="Marker3D" parent="Markers" unique_id=1383733880 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.09064, 0, -160.665)
-
-[node name="RainMarker11" type="Marker3D" parent="Markers" unique_id=721958908 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.112999, 0, 128.874)
-
-[node name="RainMarker12" type="Marker3D" parent="Markers" unique_id=2145199232 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.01999, 0, 128.874)
-
-[node name="RainMarker13" type="Marker3D" parent="Markers" unique_id=1704504682 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -191.927, 0, 128.874)
-
-[node name="RainMarker14" type="Marker3D" parent="Markers" unique_id=1591239506 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.381798, 0, 225.387)
-
-[node name="RainMarker15" type="Marker3D" parent="Markers" unique_id=2109712332 groups=["rain_markers"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.28879, 0, 225.387)
 
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
@@ -2788,6 +2744,343 @@ shape = SubResource("BoxShape3D_2d1ua")
 [node name="CrackedRock" parent="StageTerrain/SectionFinal" unique_id=1771666435 instance=ExtResource("2_exfab")]
 transform = Transform3D(7.440784, 0, -0.48542586, 0, 7.4566016, 0, 0.48542586, 0, 7.440784, -152.22694, 9.197153, 54.254787)
 
+[node name="RainAreas" type="Node3D" parent="." unique_id=85274875]
+
+[node name="RainArea" parent="RainAreas" unique_id=648125179 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, 32.361187)
+
+[node name="RainArea2" parent="RainAreas" unique_id=1317518459 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, -64.15187)
+
+[node name="RainArea3" parent="RainAreas" unique_id=158140395 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.561852, 0, -64.15187)
+
+[node name="RainArea4" parent="RainAreas" unique_id=1186929784 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.562004, 0, 32.361)
+
+[node name="RainArea5" parent="RainAreas" unique_id=2063334765 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, -64.15187)
+
+[node name="RainArea6" parent="RainAreas" unique_id=867311045 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, 32.361)
+
+[node name="RainArea7" parent="RainAreas" unique_id=1807070197 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, -64.15187)
+
+[node name="RainArea8" parent="RainAreas" unique_id=417453492 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, 32.361)
+
+[node name="RainArea9" parent="RainAreas" unique_id=1841946729 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -262.28302, 0, 43.114105)
+
+[node name="RainArea10" parent="RainAreas" unique_id=1271035766 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.09064, 0, -160.665)
+
+[node name="RainArea11" parent="RainAreas" unique_id=1755709595 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.112999, 0, 128.874)
+
+[node name="RainArea12" parent="RainAreas" unique_id=947989657 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.01999, 0, 128.874)
+
+[node name="RainArea13" parent="RainAreas" unique_id=1491938762 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -191.927, 0, 128.874)
+
+[node name="RainArea14" parent="RainAreas" unique_id=712954413 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.381798, 0, 225.387)
+
+[node name="RainArea15" parent="RainAreas" unique_id=360443424 instance=ExtResource("2_2ql6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.28879, 0, 225.387)
+
+[node name="ParticleCollisionBoxes" type="Node3D" parent="." unique_id=1875649750]
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=554001665]
+transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -112.43129, 4.478569, 239.99411)
+size = Vector3(65.84393, 2, 75.940674)
+
+[node name="GPUParticlesCollisionBox3D34" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1622131564]
+transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -105.754684, 9.003876, 198.6613)
+size = Vector3(25.114258, 2, 26.928207)
+
+[node name="GPUParticlesCollisionBox3D35" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1885293430]
+transform = Transform3D(0.9735754, 0, 0.22836623, 0, 1, 0, -0.22836623, 0, 0.9735754, -110.448845, 9.003876, 204.16722)
+size = Vector3(20.969543, 2, 17.592476)
+
+[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=114933876]
+transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -86.811714, 4.478569, 164.02112)
+size = Vector3(176.4752, 2, 69.18048)
+
+[node name="GPUParticlesCollisionBox3D3" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=220806094]
+transform = Transform3D(0.8696504, 0, 0.49366826, 0, 1, 0, -0.49366826, 0, 0.8696504, -61.092487, 4.478569, 196.41591)
+size = Vector3(70.80957, 2, 56.88965)
+
+[node name="GPUParticlesCollisionBox3D4" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=349095097]
+transform = Transform3D(0.5295111, 0, 0.84830314, 0, 1, 0, -0.84830314, 0, 0.5295111, -94.573235, 1.4963679, 144.93257)
+size = Vector3(70.80957, 2, 147.85962)
+
+[node name="GPUParticlesCollisionBox3D5" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=452924959]
+transform = Transform3D(0.5295111, 0, 0.84830314, 0, 1, 0, -0.84830314, 0, 0.5295111, -55.834072, 1.5476131, 82.81532)
+size = Vector3(70.80957, 2, 50.94815)
+
+[node name="GPUParticlesCollisionBox3D6" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=520363298]
+transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -25.852873, 3.938922, 34.302147)
+size = Vector3(48.74185, 2, 31.963541)
+
+[node name="GPUParticlesCollisionBox3D7" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=2047027648]
+transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -53.540318, 3.938922, 11.290887)
+size = Vector3(24.86116, 2, 31.963541)
+
+[node name="GPUParticlesCollisionBox3D8" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=898129319]
+transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -65.31577, 3.938922, 38.43986)
+size = Vector3(24.86116, 2, 31.963541)
+
+[node name="GPUParticlesCollisionBox3D9" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=543519892]
+transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -0.88631326, 4.1764193, 47.790947)
+size = Vector3(25.163979, 2, 31.963541)
+
+[node name="GPUParticlesCollisionBox3D10" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=2074155206]
+transform = Transform3D(-0.47315, 0, 0.88098186, 0, 1, 0, -0.88098186, 0, -0.47315, 34.883305, 4.1764193, 45.955067)
+size = Vector3(49.189003, 2, 41.10494)
+
+[node name="GPUParticlesCollisionBox3D11" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1512638423]
+transform = Transform3D(-0.47315, 0, 0.88098186, 0, 1, 0, -0.88098186, 0, -0.47315, 90.458305, 1.5895166, 50.828087)
+size = Vector3(49.189003, 2, 41.10494)
+
+[node name="GPUParticlesCollisionBox3D12" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1933289518]
+transform = Transform3D(-0.99922776, 0, 0.039293632, 0, 1, 0, -0.039293632, 0, -0.99922776, 98.84301, 1.5895166, 33.140205)
+size = Vector3(49.189003, 2, 41.10494)
+
+[node name="GPUParticlesCollisionBox3D13" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=445523355]
+transform = Transform3D(-0.55092436, 0, 0.83455515, 0, 1, 0, -0.83455515, 0, -0.55092436, 58.815163, 1.5895166, 21.063452)
+size = Vector3(19.124329, 2, 16.240414)
+
+[node name="GPUParticlesCollisionBox3D14" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=898329464]
+transform = Transform3D(0.02389127, 0, 0.9997146, 0, 1, 0, -0.9997146, 0, 0.02389127, 71.3817, 3.3216867, -6.8247495)
+size = Vector3(29.965485, 2, 50.851547)
+
+[node name="GPUParticlesCollisionBox3D15" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=397778170]
+transform = Transform3D(-0.03830736, 0, 0.999266, 0, 1, 0, -0.999266, 0, -0.03830736, 76.619446, 3.3216867, -43.01994)
+size = Vector3(29.965485, 2, 50.851547)
+
+[node name="GPUParticlesCollisionBox3D16" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=432724723]
+transform = Transform3D(-0.03830736, 0, 0.999266, 0, 1, 0, -0.999266, 0, -0.03830736, 30.972996, 3.3216867, -16.75875)
+size = Vector3(17.369461, 2, 20.725578)
+
+[node name="GPUParticlesCollisionBox3D17" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=330573137]
+transform = Transform3D(-0.03830736, 0, 0.999266, 0.37409982, 0.92727757, 0.014341303, -0.926597, 0.3743746, -0.035521556, 31.370016, 3.7212846, -37.639454)
+size = Vector3(17.819294, 2, 11.810301)
+
+[node name="GPUParticlesCollisionBox3D18" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=342089962]
+transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 29.589415, 4.963971, -65.61771)
+size = Vector3(37.701252, 2, 30.122557)
+
+[node name="GPUParticlesCollisionBox3D19" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=470237447]
+transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 58.885933, 4.963971, -80.40227)
+size = Vector3(37.701252, 2, 30.122557)
+
+[node name="GPUParticlesCollisionBox3D20" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1355083583]
+transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 5.8442307, 3.6028948, -78.62824)
+size = Vector3(70.36989, 2, 79.86499)
+
+[node name="GPUParticlesCollisionBox3D21" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=808568008]
+transform = Transform3D(-0.17776676, 0, 0.9840727, 0, 1, 0, -0.9840727, 0, -0.17776676, -1.0986485, 7.178027, -31.792696)
+size = Vector3(30.610352, 2, 29.31726)
+
+[node name="GPUParticlesCollisionBox3D22" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1510178099]
+transform = Transform3D(-0.25777578, -0.2059803, 0.94399357, 0, 0.97701186, 0.21318495, -0.9662048, 0.05495391, -0.25184998, 12.437775, 3.3454535, -69.75906)
+size = Vector3(5.7976074, 2, 6.44928)
+
+[node name="GPUParticlesCollisionBox3D23" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=309433442]
+transform = Transform3D(0.48806515, -0.20555718, 0.8482562, -0.012880258, 0.9700693, 0.242487, -0.8727121, -0.12927525, 0.47080955, 0.95117944, 5.007779, -52.848484)
+size = Vector3(5.2579956, 2, 5.40625)
+
+[node name="GPUParticlesCollisionBox3D24" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1105172372]
+transform = Transform3D(-0.34437788, -0.02205359, 0.93857217, 0.03008074, 0.9989516, 0.034509465, -0.9383491, 0.04011721, -0.3433533, -7.445997, 3.1741016, -51.221786)
+size = Vector3(5.2579956, 2, 5.2250977)
+
+[node name="GPUParticlesCollisionBox3D25" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1365869690]
+transform = Transform3D(-0.17776676, 0, 0.9840727, 0, 1, 0, -0.9840727, 0, -0.17776676, 4.1448407, 4.6600275, -2.766039)
+size = Vector3(30.610352, 2, 29.31726)
+
+[node name="GPUParticlesCollisionBox3D26" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1101539996]
+transform = Transform3D(0.3212736, 0, 0.9469865, 0, 1, 0, -0.9469865, 0, 0.3212736, 5.2444825, 6.6770926, 16.152254)
+size = Vector3(19.49054, 2, 13.622528)
+
+[node name="GPUParticlesCollisionBox3D27" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1241873619]
+transform = Transform3D(0.3212736, 0, 0.9469865, 0, 1, 0, -0.9469865, 0, 0.3212736, -0.5686884, 2.4778304, 28.658503)
+size = Vector3(3.9262695, 2, 3.9121704)
+
+[node name="GPUParticlesCollisionBox3D28" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1128417307]
+transform = Transform3D(0.05901295, 0, 0.9982573, 0, 1, 0, -0.9982573, 0, 0.05901295, -44.23681, 2.4778304, -19.590948)
+size = Vector3(44.66925, 2, 38.90576)
+
+[node name="GPUParticlesCollisionBox3D29" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1386114377]
+transform = Transform3D(-0.7501924, 0, 0.66121966, 0, 1, 0, -0.66121966, 0, -0.7501924, -70.536156, 2.4778304, -56.464954)
+size = Vector3(79.75107, 2, 60.316772)
+
+[node name="GPUParticlesCollisionBox3D30" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1362797752]
+transform = Transform3D(-0.607974, 0, 0.793957, 0, 1, 0, -0.793957, 0, -0.607974, -109.10198, 6.1540103, -112.05251)
+size = Vector3(79.75107, 2, 60.316772)
+
+[node name="GPUParticlesCollisionBox3D31" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=610757649]
+transform = Transform3D(-0.607974, 0, 0.793957, 0, 1, 0, -0.793957, 0, -0.607974, -152.52187, 13.546892, -78.803665)
+size = Vector3(79.75107, 2, 60.316772)
+
+[node name="GPUParticlesCollisionBox3D32" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1574286914]
+transform = Transform3D(-0.59487635, 0.12551688, 0.793957, 0.20645109, 0.9784569, 0, -0.77685267, 0.16391326, -0.607974, -114.38275, 9.094021, -28.997559)
+size = Vector3(48.767014, 2, 60.316772)
+
+[node name="GPUParticlesCollisionBox3D56" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=625675953]
+transform = Transform3D(-0.3938961, -0.32239452, 0.86075985, -0.12672697, 0.94657385, 0.2965438, -0.91037685, 0.0077259764, -0.4137079, -128.5747, 5.9227743, -0.6315317)
+size = Vector3(21.825317, 29.236084, 16.058472)
+
+[node name="GPUParticlesCollisionBox3D57" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1193149243]
+transform = Transform3D(-0.71684587, 0.04649207, 0.69568, 0.055316567, 0.9984215, -0.009724499, -0.6950342, 0.031511635, -0.71828616, -84.074974, -6.59139, -21.10928)
+size = Vector3(9.248047, 31.747437, 11.087006)
+
+[node name="GPUParticlesCollisionBox3D58" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1545291283]
+transform = Transform3D(-0.64983696, 0.018208815, 0.7598554, -0.029264405, 0.9983723, -0.048951693, -0.7595104, -0.05404734, -0.6482466, 56.614246, 6.633894, -42.048504)
+size = Vector3(15.080444, 31.747437, 23.183018)
+
+[node name="GPUParticlesCollisionBox3D59" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1623167628]
+transform = Transform3D(0.99689966, -0.0075679556, 0.07832178, 0, 0.99536407, 0.09617852, -0.07868658, -0.0958803, 0.9922779, 17.508148, -2.9302142, -37.717724)
+size = Vector3(15.27153, 31.747437, 33.981983)
+
+[node name="GPUParticlesCollisionBox3D60" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=2016908268]
+transform = Transform3D(0.99439, -0.026735643, -0.10234415, 0.015852924, 0.99427116, -0.105707064, 0.10458397, 0.10349152, 0.9891167, 17.508148, -1.5555441, -6.4157925)
+size = Vector3(15.27153, 31.747437, 33.981983)
+
+[node name="GPUParticlesCollisionBox3D61" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=2929651]
+transform = Transform3D(0.99134755, -0.0015794965, -0.13125634, 0.013315795, 0.9959798, 0.08858565, 0.1305887, -0.08956697, 0.98738277, 29.196522, 2.8022614, 6.1622562)
+size = Vector3(26.418585, 31.747437, 35.293102)
+
+[node name="GPUParticlesCollisionBox3D62" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=410957971]
+transform = Transform3D(0.93167645, 0, -0.36329013, 0, 1.0000002, 0, 0.36329022, 0, 0.9316762, 12.991512, -2.9485397, 23.10909)
+size = Vector3(10.61075, 32.798645, 35.293102)
+
+[node name="GPUParticlesCollisionBox3D63" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1627764389]
+transform = Transform3D(0.93167645, 0, -0.36329013, 0, 1.0000002, 0, 0.36329022, 0, 0.9316762, 25.813784, -3.7228918, 16.274181)
+size = Vector3(10.61075, 32.798645, 35.293102)
+
+[node name="GPUParticlesCollisionBox3D64" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1925482794]
+transform = Transform3D(0.8396872, 0, 0.5430709, 0, 1.0000001, 0, -0.54307103, 0, 0.839687, -95.233505, -3.0622625, 224.55432)
+size = Vector3(22.169422, 34.119904, 35.293102)
+
+[node name="GPUParticlesCollisionBox3D65" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=604301854]
+transform = Transform3D(0.49869835, 0, 0.86677575, 0, 1, 0, -0.86677593, 0, 0.49869817, -83.66025, -3.0622625, 245.9457)
+size = Vector3(18.943598, 34.119904, 34.7237)
+
+[node name="GPUParticlesCollisionBox3D66" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=606008982]
+transform = Transform3D(-0.43016833, 0, 0.90274894, 0, 1, 0, -0.9027492, 0, -0.43016824, -90.73445, -3.0622625, 271.91946)
+size = Vector3(18.943598, 34.119904, 34.7237)
+
+[node name="GPUParticlesCollisionBox3D67" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1554574336]
+transform = Transform3D(0.6849849, 0, 0.7285576, 0, 1, 0, -0.7285578, 0, 0.68498474, -113.60812, -1.9436388, 268.36972)
+size = Vector3(24.754393, 34.119904, 37.62819)
+
+[node name="GPUParticlesCollisionBox3D68" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1014024969]
+transform = Transform3D(0.83928686, 0.11748668, 0.53084385, 0.104587615, 0.92324954, -0.36969158, -0.53353524, 0.36579674, 0.76258314, -133.40503, -4.822286, 248.81592)
+size = Vector3(18.405518, 34.119904, 37.62819)
+
+[node name="GPUParticlesCollisionBox3D69" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1202623620]
+transform = Transform3D(0.8921802, 0, 0.45168027, 0, 1, 0, -0.45168057, 0, 0.8921798, -148.27946, -6.7104573, 222.52298)
+size = Vector3(20.357056, 34.119904, 20.219238)
+
+[node name="GPUParticlesCollisionBox3D70" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1411416396]
+transform = Transform3D(0.4242852, 0, 0.90552855, 0, 1, 0, -0.9055291, 0, 0.42428505, -149.08618, -6.7104573, 202.20673)
+size = Vector3(20.357056, 34.119904, 20.219238)
+
+[node name="GPUParticlesCollisionBox3D71" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1833781747]
+transform = Transform3D(0.48182213, 0, 0.87626904, 0, 1, 0, -0.8762696, 0, 0.48182192, -39.54494, -3.7047334, 107.06088)
+size = Vector3(57.535828, 34.119904, 32.186646)
+
+[node name="GPUParticlesCollisionBox3D72" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=141381893]
+transform = Transform3D(0.48182213, 0, 0.87626904, 0, 1, 0, -0.8762696, 0, 0.48182192, -72.04371, -3.7047334, 92.00411)
+size = Vector3(50.71762, 34.119904, 17.138245)
+
+[node name="GPUParticlesCollisionBox3D33" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1773621088]
+transform = Transform3D(-0.60779417, -0.0147863105, 0.79395694, -0.02432061, 0.99970424, 0, -0.7937221, -0.01930952, -0.607974, -94.0223, 6.6149855, -29.449677)
+size = Vector3(17.754028, 2, 20.352905)
+
+[node name="GPUParticlesCollisionBox3D36" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=173356650]
+transform = Transform3D(-0.91037977, -0.01478631, 0.41350937, -0.021446522, 0.9997042, -0.011469043, -0.41321746, -0.01930952, -0.91042763, -94.084496, 3.1712425, 48.216904)
+size = Vector3(35.42093, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D37" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=418791316]
+transform = Transform3D(-0.89352554, -0.014786309, -0.4487689, -0.0045435093, 0.99970424, -0.023892453, 0.4489894, -0.01930952, -0.8933285, -108.40652, 2.997338, 50.18023)
+size = Vector3(35.42093, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D38" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1076600169]
+transform = Transform3D(-0.9991868, -0.01478631, 0.03750956, -0.015497586, 0.9997042, -0.018743461, -0.037221283, -0.01930952, -0.99912053, -132.60564, 5.3477144, 59.030396)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D39" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=451094328]
+transform = Transform3D(-0.9991868, -0.01478631, 0.03750956, -0.015497586, 0.9997042, -0.018743461, -0.037221283, -0.01930952, -0.99912053, -144.35956, 5.781154, 90.4709)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D40" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1376035250]
+transform = Transform3D(-0.9852695, -0.0147863105, 0.17036813, -0.017857812, 0.9997041, -0.01651033, -0.17007355, -0.01930952, -0.98524225, -187.90099, 5.0155783, 84.177)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D41" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1055622523]
+transform = Transform3D(-0.9719341, -0.0147863105, 0.23478812, -0.018904837, 0.9997042, -0.015300312, -0.23449239, -0.01930952, -0.9719263, -187.17839, 4.768242, 43.238396)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D42" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=16394247]
+transform = Transform3D(-0.9719341, -0.0147863105, 0.23478812, -0.018904837, 0.9997042, -0.015300312, -0.23449239, -0.01930952, -0.9719263, -173.18141, 4.2937284, 7.9534025)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D43" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1300980312]
+transform = Transform3D(-0.99882966, -0.0147863105, -0.046050504, -0.013878448, 0.9997042, -0.019972013, 0.046332195, -0.01930952, -0.99873954, -136.32002, 6.123832, 20.163239)
+size = Vector3(29.64112, 2, 30.349457)
+
+[node name="GPUParticlesCollisionBox3D44" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1452683526]
+transform = Transform3D(-0.6897897, -0.0147863105, -0.72385883, 0.0037817766, 0.99970424, -0.024024805, 0.7239999, -0.01930952, -0.68952984, -162.09166, 4.6729684, 46.82825)
+size = Vector3(8.422852, 2, 8.396484)
+
+[node name="GPUParticlesCollisionBox3D45" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1657928079]
+transform = Transform3D(-0.06486601, -0.0147863105, -0.99778444, 0.018311908, 0.99970436, -0.016005227, 0.99772596, -0.01930952, -0.0645761, -152.63106, 4.958137, 54.349285)
+size = Vector3(8.422852, 2, 8.396484)
+
+[node name="GPUParticlesCollisionBox3D46" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=231337471]
+transform = Transform3D(-0.99454427, -0.0147863105, -0.10326196, -0.012710119, 0.9997041, -0.020735128, 0.10353799, -0.01930952, -0.9944382, -215.1633, 7.0686884, 39.107384)
+size = Vector3(33.608414, 2, 49.11786)
+
+[node name="GPUParticlesCollisionBox3D47" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1637309684]
+transform = Transform3D(-0.57632065, -0.014786312, 0.81709, -0.02430205, 0.9997042, 0.00094989873, -0.8168622, -0.01930952, -0.5765096, -256.57892, 6.508415, 41.814777)
+size = Vector3(72.54767, 2, 75.15903)
+
+[node name="GPUParticlesCollisionBox3D48" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=2127274300]
+transform = Transform3D(-0.32855085, -0.08779331, 0.9403971, -0.2691391, 0.9630925, -0.004118306, -0.9053277, -0.25445068, -0.3400536, -285.7339, 26.12817, 65.49904)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D49" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=846251160]
+transform = Transform3D(-0.7120132, -0.1960912, 0.6742294, -0.2691391, 0.9630925, -0.004118309, -0.64853764, -0.18439376, -0.73851055, -277.98773, 26.12817, 59.177486)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D50" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=684671805]
+transform = Transform3D(-0.8694966, -0.24114017, 0.4310766, -0.26913914, 0.9630926, -0.0041182996, -0.41417357, -0.11960041, -0.9023061, -267.65955, 26.12817, 50.18485)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D51" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=227949157]
+transform = Transform3D(-0.9627366, -0.26915243, -0.026370913, -0.26913914, 0.9630926, -0.0041182935, 0.026505977, 0.0031326339, -0.99964404, -265.29974, 26.128174, 38.83768)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D52" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=514681926]
+transform = Transform3D(-0.8453456, -0.23827894, -0.478136, -0.2691391, 0.96309257, -0.004118292, 0.46147037, 0.12520373, -0.87827635, -267.8403, 26.128166, 26.22093)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D53" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=346631049]
+transform = Transform3D(-0.61384594, -0.17483293, -0.7698225, -0.2691391, 0.96309257, -0.0041183014, 0.74213016, 0.20466134, -0.6382449, -276.03836, 26.12817, 15.391024)
+size = Vector3(26.421783, 46.9458, 16.999023)
+
+[node name="GPUParticlesCollisionBox3D54" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=1192616623]
+transform = Transform3D(-0.41388944, -0.5386739, 0.73384345, -0.79565763, 0.60573256, -0.0041183084, -0.44229424, -0.58559275, -0.67930645, -262.643, 12.794376, 61.135845)
+size = Vector3(26.421783, 46.9458, 16.677612)
+
+[node name="GPUParticlesCollisionBox3D55" type="GPUParticlesCollisionBox3D" parent="ParticleCollisionBoxes" unique_id=412575879]
+transform = Transform3D(-0.512844, -0.67723155, -0.52758753, -0.79565763, 0.6057325, -0.0041182535, 0.32236582, 0.41766706, -0.84949106, -259.05554, 8.370743, 20.847178)
+size = Vector3(26.421783, 46.9458, 16.677612)
+
 [node name="EnemySpawnPoints" type="Node3D" parent="." unique_id=1507018028]
 
 [node name="RolyPoly" type="Marker3D" parent="EnemySpawnPoints" unique_id=354015645]
@@ -2971,296 +3264,6 @@ size = Vector3(13.450195, 6.534424, 14.900391)
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1533823062]
 mesh = SubResource("PlaneMesh_kgtat")
 surface_material_override/0 = SubResource("ShaderMaterial_a20jj")
-
-[node name="ParticleCollision" type="Node3D" parent="." unique_id=1875649750]
-
-[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=554001665]
-transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -112.43129, 4.478569, 239.99411)
-size = Vector3(65.84393, 2, 75.940674)
-
-[node name="GPUParticlesCollisionBox3D34" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1622131564]
-transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -105.754684, 9.003876, 198.6613)
-size = Vector3(25.114258, 2, 26.928207)
-
-[node name="GPUParticlesCollisionBox3D35" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1885293430]
-transform = Transform3D(0.9735754, 0, 0.22836623, 0, 1, 0, -0.22836623, 0, 0.9735754, -110.448845, 9.003876, 204.16722)
-size = Vector3(20.969543, 2, 17.592476)
-
-[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=114933876]
-transform = Transform3D(0.9996286, 0, 0.027257234, 0, 1, 0, -0.027257234, 0, 0.9996286, -86.811714, 4.478569, 164.02112)
-size = Vector3(176.4752, 2, 69.18048)
-
-[node name="GPUParticlesCollisionBox3D3" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=220806094]
-transform = Transform3D(0.8696504, 0, 0.49366826, 0, 1, 0, -0.49366826, 0, 0.8696504, -61.092487, 4.478569, 196.41591)
-size = Vector3(70.80957, 2, 56.88965)
-
-[node name="GPUParticlesCollisionBox3D4" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=349095097]
-transform = Transform3D(0.5295111, 0, 0.84830314, 0, 1, 0, -0.84830314, 0, 0.5295111, -94.573235, 1.4963679, 144.93257)
-size = Vector3(70.80957, 2, 147.85962)
-
-[node name="GPUParticlesCollisionBox3D5" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=452924959]
-transform = Transform3D(0.5295111, 0, 0.84830314, 0, 1, 0, -0.84830314, 0, 0.5295111, -55.834072, 1.5476131, 82.81532)
-size = Vector3(70.80957, 2, 50.94815)
-
-[node name="GPUParticlesCollisionBox3D6" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=520363298]
-transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -25.852873, 3.938922, 34.302147)
-size = Vector3(48.74185, 2, 31.963541)
-
-[node name="GPUParticlesCollisionBox3D7" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=2047027648]
-transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -53.540318, 3.938922, 11.290887)
-size = Vector3(24.86116, 2, 31.963541)
-
-[node name="GPUParticlesCollisionBox3D8" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=898129319]
-transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -65.31577, 3.938922, 38.43986)
-size = Vector3(24.86116, 2, 31.963541)
-
-[node name="GPUParticlesCollisionBox3D9" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=543519892]
-transform = Transform3D(0.33842176, 0, 0.94099456, 0, 1, 0, -0.94099456, 0, 0.33842176, -0.88631326, 4.1764193, 47.790947)
-size = Vector3(25.163979, 2, 31.963541)
-
-[node name="GPUParticlesCollisionBox3D10" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=2074155206]
-transform = Transform3D(-0.47315, 0, 0.88098186, 0, 1, 0, -0.88098186, 0, -0.47315, 34.883305, 4.1764193, 45.955067)
-size = Vector3(49.189003, 2, 41.10494)
-
-[node name="GPUParticlesCollisionBox3D11" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1512638423]
-transform = Transform3D(-0.47315, 0, 0.88098186, 0, 1, 0, -0.88098186, 0, -0.47315, 90.458305, 1.5895166, 50.828087)
-size = Vector3(49.189003, 2, 41.10494)
-
-[node name="GPUParticlesCollisionBox3D12" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1933289518]
-transform = Transform3D(-0.99922776, 0, 0.039293632, 0, 1, 0, -0.039293632, 0, -0.99922776, 98.84301, 1.5895166, 33.140205)
-size = Vector3(49.189003, 2, 41.10494)
-
-[node name="GPUParticlesCollisionBox3D13" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=445523355]
-transform = Transform3D(-0.55092436, 0, 0.83455515, 0, 1, 0, -0.83455515, 0, -0.55092436, 58.815163, 1.5895166, 21.063452)
-size = Vector3(19.124329, 2, 16.240414)
-
-[node name="GPUParticlesCollisionBox3D14" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=898329464]
-transform = Transform3D(0.02389127, 0, 0.9997146, 0, 1, 0, -0.9997146, 0, 0.02389127, 71.3817, 3.3216867, -6.8247495)
-size = Vector3(29.965485, 2, 50.851547)
-
-[node name="GPUParticlesCollisionBox3D15" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=397778170]
-transform = Transform3D(-0.03830736, 0, 0.999266, 0, 1, 0, -0.999266, 0, -0.03830736, 76.619446, 3.3216867, -43.01994)
-size = Vector3(29.965485, 2, 50.851547)
-
-[node name="GPUParticlesCollisionBox3D16" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=432724723]
-transform = Transform3D(-0.03830736, 0, 0.999266, 0, 1, 0, -0.999266, 0, -0.03830736, 30.972996, 3.3216867, -16.75875)
-size = Vector3(17.369461, 2, 20.725578)
-
-[node name="GPUParticlesCollisionBox3D17" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=330573137]
-transform = Transform3D(-0.03830736, 0, 0.999266, 0.37409982, 0.92727757, 0.014341303, -0.926597, 0.3743746, -0.035521556, 31.370016, 3.7212846, -37.639454)
-size = Vector3(17.819294, 2, 11.810301)
-
-[node name="GPUParticlesCollisionBox3D18" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=342089962]
-transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 29.589415, 4.963971, -65.61771)
-size = Vector3(37.701252, 2, 30.122557)
-
-[node name="GPUParticlesCollisionBox3D19" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=470237447]
-transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 58.885933, 4.963971, -80.40227)
-size = Vector3(37.701252, 2, 30.122557)
-
-[node name="GPUParticlesCollisionBox3D20" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1355083583]
-transform = Transform3D(0.018078022, 0, 0.9998366, 0, 1, 0, -0.9998366, 0, 0.018078022, 5.8442307, 3.6028948, -78.62824)
-size = Vector3(70.36989, 2, 79.86499)
-
-[node name="GPUParticlesCollisionBox3D21" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=808568008]
-transform = Transform3D(-0.17776676, 0, 0.9840727, 0, 1, 0, -0.9840727, 0, -0.17776676, -1.0986485, 7.178027, -31.792696)
-size = Vector3(30.610352, 2, 29.31726)
-
-[node name="GPUParticlesCollisionBox3D22" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1510178099]
-transform = Transform3D(-0.25777578, -0.2059803, 0.94399357, 0, 0.97701186, 0.21318495, -0.9662048, 0.05495391, -0.25184998, 12.437775, 3.3454535, -69.75906)
-size = Vector3(5.7976074, 2, 6.44928)
-
-[node name="GPUParticlesCollisionBox3D23" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=309433442]
-transform = Transform3D(0.48806515, -0.20555718, 0.8482562, -0.012880258, 0.9700693, 0.242487, -0.8727121, -0.12927525, 0.47080955, 0.95117944, 5.007779, -52.848484)
-size = Vector3(5.2579956, 2, 5.40625)
-
-[node name="GPUParticlesCollisionBox3D24" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1105172372]
-transform = Transform3D(-0.34437788, -0.02205359, 0.93857217, 0.03008074, 0.9989516, 0.034509465, -0.9383491, 0.04011721, -0.3433533, -7.445997, 3.1741016, -51.221786)
-size = Vector3(5.2579956, 2, 5.2250977)
-
-[node name="GPUParticlesCollisionBox3D25" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1365869690]
-transform = Transform3D(-0.17776676, 0, 0.9840727, 0, 1, 0, -0.9840727, 0, -0.17776676, 4.1448407, 4.6600275, -2.766039)
-size = Vector3(30.610352, 2, 29.31726)
-
-[node name="GPUParticlesCollisionBox3D26" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1101539996]
-transform = Transform3D(0.3212736, 0, 0.9469865, 0, 1, 0, -0.9469865, 0, 0.3212736, 5.2444825, 6.6770926, 16.152254)
-size = Vector3(19.49054, 2, 13.622528)
-
-[node name="GPUParticlesCollisionBox3D27" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1241873619]
-transform = Transform3D(0.3212736, 0, 0.9469865, 0, 1, 0, -0.9469865, 0, 0.3212736, -0.5686884, 2.4778304, 28.658503)
-size = Vector3(3.9262695, 2, 3.9121704)
-
-[node name="GPUParticlesCollisionBox3D28" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1128417307]
-transform = Transform3D(0.05901295, 0, 0.9982573, 0, 1, 0, -0.9982573, 0, 0.05901295, -44.23681, 2.4778304, -19.590948)
-size = Vector3(44.66925, 2, 38.90576)
-
-[node name="GPUParticlesCollisionBox3D29" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1386114377]
-transform = Transform3D(-0.7501924, 0, 0.66121966, 0, 1, 0, -0.66121966, 0, -0.7501924, -70.536156, 2.4778304, -56.464954)
-size = Vector3(79.75107, 2, 60.316772)
-
-[node name="GPUParticlesCollisionBox3D30" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1362797752]
-transform = Transform3D(-0.607974, 0, 0.793957, 0, 1, 0, -0.793957, 0, -0.607974, -109.10198, 6.1540103, -112.05251)
-size = Vector3(79.75107, 2, 60.316772)
-
-[node name="GPUParticlesCollisionBox3D31" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=610757649]
-transform = Transform3D(-0.607974, 0, 0.793957, 0, 1, 0, -0.793957, 0, -0.607974, -152.52187, 13.546892, -78.803665)
-size = Vector3(79.75107, 2, 60.316772)
-
-[node name="GPUParticlesCollisionBox3D32" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1574286914]
-transform = Transform3D(-0.59487635, 0.12551688, 0.793957, 0.20645109, 0.9784569, 0, -0.77685267, 0.16391326, -0.607974, -114.38275, 9.094021, -28.997559)
-size = Vector3(48.767014, 2, 60.316772)
-
-[node name="GPUParticlesCollisionBox3D56" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=625675953]
-transform = Transform3D(-0.3938961, -0.32239452, 0.86075985, -0.12672697, 0.94657385, 0.2965438, -0.91037685, 0.0077259764, -0.4137079, -128.5747, 5.9227743, -0.6315317)
-size = Vector3(21.825317, 29.236084, 16.058472)
-
-[node name="GPUParticlesCollisionBox3D57" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1193149243]
-transform = Transform3D(-0.71684587, 0.04649207, 0.69568, 0.055316567, 0.9984215, -0.009724499, -0.6950342, 0.031511635, -0.71828616, -84.074974, -6.59139, -21.10928)
-size = Vector3(9.248047, 31.747437, 11.087006)
-
-[node name="GPUParticlesCollisionBox3D58" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1545291283]
-transform = Transform3D(-0.64983696, 0.018208815, 0.7598554, -0.029264405, 0.9983723, -0.048951693, -0.7595104, -0.05404734, -0.6482466, 56.614246, 6.633894, -42.048504)
-size = Vector3(15.080444, 31.747437, 23.183018)
-
-[node name="GPUParticlesCollisionBox3D59" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1623167628]
-transform = Transform3D(0.99689966, -0.0075679556, 0.07832178, 0, 0.99536407, 0.09617852, -0.07868658, -0.0958803, 0.9922779, 17.508148, -2.9302142, -37.717724)
-size = Vector3(15.27153, 31.747437, 33.981983)
-
-[node name="GPUParticlesCollisionBox3D60" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=2016908268]
-transform = Transform3D(0.99439, -0.026735643, -0.10234415, 0.015852924, 0.99427116, -0.105707064, 0.10458397, 0.10349152, 0.9891167, 17.508148, -1.5555441, -6.4157925)
-size = Vector3(15.27153, 31.747437, 33.981983)
-
-[node name="GPUParticlesCollisionBox3D61" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=2929651]
-transform = Transform3D(0.99134755, -0.0015794965, -0.13125634, 0.013315795, 0.9959798, 0.08858565, 0.1305887, -0.08956697, 0.98738277, 29.196522, 2.8022614, 6.1622562)
-size = Vector3(26.418585, 31.747437, 35.293102)
-
-[node name="GPUParticlesCollisionBox3D62" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=410957971]
-transform = Transform3D(0.93167645, 0, -0.36329013, 0, 1.0000002, 0, 0.36329022, 0, 0.9316762, 12.991512, -2.9485397, 23.10909)
-size = Vector3(10.61075, 32.798645, 35.293102)
-
-[node name="GPUParticlesCollisionBox3D63" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1627764389]
-transform = Transform3D(0.93167645, 0, -0.36329013, 0, 1.0000002, 0, 0.36329022, 0, 0.9316762, 25.813784, -3.7228918, 16.274181)
-size = Vector3(10.61075, 32.798645, 35.293102)
-
-[node name="GPUParticlesCollisionBox3D64" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1925482794]
-transform = Transform3D(0.8396872, 0, 0.5430709, 0, 1.0000001, 0, -0.54307103, 0, 0.839687, -95.233505, -3.0622625, 224.55432)
-size = Vector3(22.169422, 34.119904, 35.293102)
-
-[node name="GPUParticlesCollisionBox3D65" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=604301854]
-transform = Transform3D(0.49869835, 0, 0.86677575, 0, 1, 0, -0.86677593, 0, 0.49869817, -83.66025, -3.0622625, 245.9457)
-size = Vector3(18.943598, 34.119904, 34.7237)
-
-[node name="GPUParticlesCollisionBox3D66" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=606008982]
-transform = Transform3D(-0.43016833, 0, 0.90274894, 0, 1, 0, -0.9027492, 0, -0.43016824, -90.73445, -3.0622625, 271.91946)
-size = Vector3(18.943598, 34.119904, 34.7237)
-
-[node name="GPUParticlesCollisionBox3D67" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1554574336]
-transform = Transform3D(0.6849849, 0, 0.7285576, 0, 1, 0, -0.7285578, 0, 0.68498474, -113.60812, -1.9436388, 268.36972)
-size = Vector3(24.754393, 34.119904, 37.62819)
-
-[node name="GPUParticlesCollisionBox3D68" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1014024969]
-transform = Transform3D(0.83928686, 0.11748668, 0.53084385, 0.104587615, 0.92324954, -0.36969158, -0.53353524, 0.36579674, 0.76258314, -133.40503, -4.822286, 248.81592)
-size = Vector3(18.405518, 34.119904, 37.62819)
-
-[node name="GPUParticlesCollisionBox3D69" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1202623620]
-transform = Transform3D(0.8921802, 0, 0.45168027, 0, 1, 0, -0.45168057, 0, 0.8921798, -148.27946, -6.7104573, 222.52298)
-size = Vector3(20.357056, 34.119904, 20.219238)
-
-[node name="GPUParticlesCollisionBox3D70" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1411416396]
-transform = Transform3D(0.4242852, 0, 0.90552855, 0, 1, 0, -0.9055291, 0, 0.42428505, -149.08618, -6.7104573, 202.20673)
-size = Vector3(20.357056, 34.119904, 20.219238)
-
-[node name="GPUParticlesCollisionBox3D71" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1833781747]
-transform = Transform3D(0.48182213, 0, 0.87626904, 0, 1, 0, -0.8762696, 0, 0.48182192, -39.54494, -3.7047334, 107.06088)
-size = Vector3(57.535828, 34.119904, 32.186646)
-
-[node name="GPUParticlesCollisionBox3D72" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=141381893]
-transform = Transform3D(0.48182213, 0, 0.87626904, 0, 1, 0, -0.8762696, 0, 0.48182192, -72.04371, -3.7047334, 92.00411)
-size = Vector3(50.71762, 34.119904, 17.138245)
-
-[node name="GPUParticlesCollisionBox3D33" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1773621088]
-transform = Transform3D(-0.60779417, -0.0147863105, 0.79395694, -0.02432061, 0.99970424, 0, -0.7937221, -0.01930952, -0.607974, -94.0223, 6.6149855, -29.449677)
-size = Vector3(17.754028, 2, 20.352905)
-
-[node name="GPUParticlesCollisionBox3D36" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=173356650]
-transform = Transform3D(-0.91037977, -0.01478631, 0.41350937, -0.021446522, 0.9997042, -0.011469043, -0.41321746, -0.01930952, -0.91042763, -94.084496, 3.1712425, 48.216904)
-size = Vector3(35.42093, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D37" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=418791316]
-transform = Transform3D(-0.89352554, -0.014786309, -0.4487689, -0.0045435093, 0.99970424, -0.023892453, 0.4489894, -0.01930952, -0.8933285, -108.40652, 2.997338, 50.18023)
-size = Vector3(35.42093, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D38" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1076600169]
-transform = Transform3D(-0.9991868, -0.01478631, 0.03750956, -0.015497586, 0.9997042, -0.018743461, -0.037221283, -0.01930952, -0.99912053, -132.60564, 5.3477144, 59.030396)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D39" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=451094328]
-transform = Transform3D(-0.9991868, -0.01478631, 0.03750956, -0.015497586, 0.9997042, -0.018743461, -0.037221283, -0.01930952, -0.99912053, -144.35956, 5.781154, 90.4709)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D40" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1376035250]
-transform = Transform3D(-0.9852695, -0.0147863105, 0.17036813, -0.017857812, 0.9997041, -0.01651033, -0.17007355, -0.01930952, -0.98524225, -187.90099, 5.0155783, 84.177)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D41" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1055622523]
-transform = Transform3D(-0.9719341, -0.0147863105, 0.23478812, -0.018904837, 0.9997042, -0.015300312, -0.23449239, -0.01930952, -0.9719263, -187.17839, 4.768242, 43.238396)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D42" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=16394247]
-transform = Transform3D(-0.9719341, -0.0147863105, 0.23478812, -0.018904837, 0.9997042, -0.015300312, -0.23449239, -0.01930952, -0.9719263, -173.18141, 4.2937284, 7.9534025)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D43" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1300980312]
-transform = Transform3D(-0.99882966, -0.0147863105, -0.046050504, -0.013878448, 0.9997042, -0.019972013, 0.046332195, -0.01930952, -0.99873954, -136.32002, 6.123832, 20.163239)
-size = Vector3(29.64112, 2, 30.349457)
-
-[node name="GPUParticlesCollisionBox3D44" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1452683526]
-transform = Transform3D(-0.6897897, -0.0147863105, -0.72385883, 0.0037817766, 0.99970424, -0.024024805, 0.7239999, -0.01930952, -0.68952984, -162.09166, 4.6729684, 46.82825)
-size = Vector3(8.422852, 2, 8.396484)
-
-[node name="GPUParticlesCollisionBox3D45" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1657928079]
-transform = Transform3D(-0.06486601, -0.0147863105, -0.99778444, 0.018311908, 0.99970436, -0.016005227, 0.99772596, -0.01930952, -0.0645761, -152.63106, 4.958137, 54.349285)
-size = Vector3(8.422852, 2, 8.396484)
-
-[node name="GPUParticlesCollisionBox3D46" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=231337471]
-transform = Transform3D(-0.99454427, -0.0147863105, -0.10326196, -0.012710119, 0.9997041, -0.020735128, 0.10353799, -0.01930952, -0.9944382, -215.1633, 7.0686884, 39.107384)
-size = Vector3(33.608414, 2, 49.11786)
-
-[node name="GPUParticlesCollisionBox3D47" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1637309684]
-transform = Transform3D(-0.57632065, -0.014786312, 0.81709, -0.02430205, 0.9997042, 0.00094989873, -0.8168622, -0.01930952, -0.5765096, -256.57892, 6.508415, 41.814777)
-size = Vector3(72.54767, 2, 75.15903)
-
-[node name="GPUParticlesCollisionBox3D48" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=2127274300]
-transform = Transform3D(-0.32855085, -0.08779331, 0.9403971, -0.2691391, 0.9630925, -0.004118306, -0.9053277, -0.25445068, -0.3400536, -285.7339, 26.12817, 65.49904)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D49" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=846251160]
-transform = Transform3D(-0.7120132, -0.1960912, 0.6742294, -0.2691391, 0.9630925, -0.004118309, -0.64853764, -0.18439376, -0.73851055, -277.98773, 26.12817, 59.177486)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D50" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=684671805]
-transform = Transform3D(-0.8694966, -0.24114017, 0.4310766, -0.26913914, 0.9630926, -0.0041182996, -0.41417357, -0.11960041, -0.9023061, -267.65955, 26.12817, 50.18485)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D51" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=227949157]
-transform = Transform3D(-0.9627366, -0.26915243, -0.026370913, -0.26913914, 0.9630926, -0.0041182935, 0.026505977, 0.0031326339, -0.99964404, -265.29974, 26.128174, 38.83768)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D52" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=514681926]
-transform = Transform3D(-0.8453456, -0.23827894, -0.478136, -0.2691391, 0.96309257, -0.004118292, 0.46147037, 0.12520373, -0.87827635, -267.8403, 26.128166, 26.22093)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D53" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=346631049]
-transform = Transform3D(-0.61384594, -0.17483293, -0.7698225, -0.2691391, 0.96309257, -0.0041183014, 0.74213016, 0.20466134, -0.6382449, -276.03836, 26.12817, 15.391024)
-size = Vector3(26.421783, 46.9458, 16.999023)
-
-[node name="GPUParticlesCollisionBox3D54" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=1192616623]
-transform = Transform3D(-0.41388944, -0.5386739, 0.73384345, -0.79565763, 0.60573256, -0.0041183084, -0.44229424, -0.58559275, -0.67930645, -262.643, 12.794376, 61.135845)
-size = Vector3(26.421783, 46.9458, 16.677612)
-
-[node name="GPUParticlesCollisionBox3D55" type="GPUParticlesCollisionBox3D" parent="ParticleCollision" unique_id=412575879]
-transform = Transform3D(-0.512844, -0.67723155, -0.52758753, -0.79565763, 0.6057325, -0.0041182535, 0.32236582, 0.41766706, -0.84949106, -259.05554, 8.370743, 20.847178)
-size = Vector3(26.421783, 46.9458, 16.677612)
 
 [connection signal="interacted" from="InteractableAreas/GetItemArea" to="." method="_on_get_item_area_interacted"]
 [connection signal="body_entered" from="RespawnArea" to="." method="_on_respawn_area_body_entered"]
