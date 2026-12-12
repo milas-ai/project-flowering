@@ -222,6 +222,51 @@ directional_shadow_max_distance = 8192.0
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
 transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -70.67004, 8.692579, -55.66212)
 
+[node name="RainMarker" type="Marker3D" parent="Markers" unique_id=1376411723 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, 32.361187)
+
+[node name="RainMarker2" type="Marker3D" parent="Markers" unique_id=2112991279 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.345, 0, -64.15187)
+
+[node name="RainMarker3" type="Marker3D" parent="Markers" unique_id=605943670 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.561852, 0, -64.15187)
+
+[node name="RainMarker4" type="Marker3D" parent="Markers" unique_id=1276067330 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.562004, 0, 32.361)
+
+[node name="RainMarker5" type="Marker3D" parent="Markers" unique_id=818011536 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, -64.15187)
+
+[node name="RainMarker6" type="Marker3D" parent="Markers" unique_id=128602706 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.468994, 0, 32.361)
+
+[node name="RainMarker7" type="Marker3D" parent="Markers" unique_id=845940787 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, -64.15187)
+
+[node name="RainMarker8" type="Marker3D" parent="Markers" unique_id=68809688 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.376, 0, 32.361)
+
+[node name="RainMarker9" type="Marker3D" parent="Markers" unique_id=886134858 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -262.28302, 0, 43.114105)
+
+[node name="RainMarker10" type="Marker3D" parent="Markers" unique_id=1383733880 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.09064, 0, -160.665)
+
+[node name="RainMarker11" type="Marker3D" parent="Markers" unique_id=721958908 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.112999, 0, 128.874)
+
+[node name="RainMarker12" type="Marker3D" parent="Markers" unique_id=2145199232 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.01999, 0, 128.874)
+
+[node name="RainMarker13" type="Marker3D" parent="Markers" unique_id=1704504682 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -191.927, 0, 128.874)
+
+[node name="RainMarker14" type="Marker3D" parent="Markers" unique_id=1591239506 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.381798, 0, 225.387)
+
+[node name="RainMarker15" type="Marker3D" parent="Markers" unique_id=2109712332 groups=["rain_markers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.28879, 0, 225.387)
+
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
 [node name="SectionBeginning" type="Node3D" parent="StageTerrain" unique_id=1956288515]
