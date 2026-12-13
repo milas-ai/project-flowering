@@ -228,6 +228,9 @@ transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9
 [node name="CameraPosition" type="Marker3D" parent="Markers" unique_id=1209438398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.71918, 0, 53.4936)
 
+[node name="FirefliesMarker" type="Marker3D" parent="Markers" unique_id=1902522064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.90683, 8.791373, -15.02504)
+
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
 [node name="SectionBeginning" type="Node3D" parent="StageTerrain" unique_id=1956288515]
