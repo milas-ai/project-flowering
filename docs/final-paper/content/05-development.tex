@@ -58,7 +58,7 @@ O sistema de câmera foi estruturado para oferecer uma visão isométrica em
 projeção ortogonal com rotação livre em {\boldmath $360^\circ$} ao redor do personagem. Na
 hierarquia da cena, um nó \textbf{CameraPivot} (\textbf{Node3D}) atua como filho do nó \textbf{Player}
 (\textbf{CharacterBody3D}), iniciando com rotação de {\boldmath $45^\circ$} no eixo \textbf{Y} e {\boldmath $0^\circ$} nos eixos \textbf{X}
-e \textbf{Z}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
+e \textbf{Z}, ilustrado no diagrama \ref{fig:camera_rotation}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
 parâmetro \textbf{\textit{size}} igual a $\mathbf{15}$ metros --- esse valor representa o total de metros
 visíveis de uma borda a outra da tela, e sua propriedade \textbf{\textit{keep\_aspect}} está definida como
 \textbf{\textit{keep\_height}}, o que faz com que esse valor indique especificamente a altura, ajustando
@@ -67,7 +67,7 @@ a largura conforme a proporção da janela ---, posicionada em \textbf{(0, 50, 5
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\textwidth]{camera-rotation}
+	\includegraphics[width=0.7\textwidth]{camera-rotation-2}
 	\caption{Diagrama do ponto de vista da câmera e seu movimento.}\label{fig:camera_rotation}
 \end{figure}
 
@@ -78,7 +78,7 @@ lê o movimento horizontal do cursor, já o método responsável pelo controle l
 No caso do mouse, o deslocamento relativo captado é diretamente impactado pela redução da resolução
 de renderização. Isso exige que o evento seja transformado pela
 matriz final do \textit{viewport}, normalizando o movimento
-em relação à transformação final da tela antes de calcular a rotação, o efeito de pixelização é compensado em seguida para que a
+em relação à transformação final da tela antes de calcular a rotação. O efeito de pixelização é compensado em seguida para que a
 resposta permaneça precisa mesmo quando a resolução interna é reduzida.
 
 \begin{programruledcaption}{Transformação do vetor de movimento da câmera.\label{prog:camera}}
@@ -114,7 +114,7 @@ Para manter a resposta de rotação coerente com a configuração visual e a
 sensibilidade escolhida pelo jogador, ambas as funções escalam o
 deslocamento horizontal pela sensibilidade configurada, pelo nível de pixelização,
 e por constantes de conversão específicas escolhidas por periférico, com sinal negativo para alinhar o sentido
-da rotação ao comando. Diferentemente do deslocamento suavizado do personagem
+da rotação ao comando, como mostrado no trecho de código \ref{prog:camera}. Diferentemente do deslocamento suavizado do personagem
 --- que emprega \textbf{\textit{lerpfd}} e será detalhado na próxima seção ---, a rotação do
 pivô responde diretamente aos valores de entrada de cada evento/atualização.
 
