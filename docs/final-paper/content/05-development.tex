@@ -135,7 +135,8 @@ de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do pro
 formulação exponencial popularizada por Freya Holmér (cuja palestra pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken}), com
 suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
 padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
-diferentes taxas de quadros.
+diferentes taxas de quadros --- a figura \ref{fig:lerp} mostra que a função nativa da Godot (\textit{lerp}) converge de forma diferente em diferentes QPS (quadros por segundo),
+enquanto a função implementada no projeto (\textit{lerpfd}) mantém o mesmo comportamento de suavização independentemente da taxa de quadros.
 
 \begin{figure}[H]
 	\centering
