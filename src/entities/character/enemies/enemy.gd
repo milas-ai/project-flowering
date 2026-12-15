@@ -3,6 +3,8 @@ class_name Enemy
 extends Character
 
 
+const CLOSE_RANGE: float = 2.5
+
 @export var steady: bool = false
 @export var attack_cooldown: float = 2.0
 @export var attack_range_increase: float = 0.0
@@ -41,6 +43,12 @@ func take_damage(amount: int) -> void:
 func apply_stun() -> void:
 	if _state_machine.current_state_name != "StateEnemyDead":
 		_state_machine.transition_to("StateEnemyStunned")
+
+
+func _is_player_in_rotation_range() -> bool:
+	var player_above_ground: bool = global_position.y + 0.35 < player.global_transform.origin.y
+	var player_too_close: bool = global_position.distance_to(player.global_transform.origin) <= CLOSE_RANGE
+	return not (player_above_ground and player_too_close)
 
 
 func _on_far_sight_body_entered(_body: Node3D) -> void:
