@@ -11,7 +11,7 @@ radius = 1.6586914
 
 [node name="BossArenaStone" type="RigidBody3D" unique_id=1825558513]
 collision_layer = 10
-collision_mask = 66
+collision_mask = 2
 mass = 1.2
 angular_damp = 70.0
 script = ExtResource("1_wyirh")

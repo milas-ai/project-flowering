@@ -91,6 +91,8 @@ func _update_banner_texture() -> void:
 			%Banner.texture = _banner_texture_yellow
 		SceneUID.STAGES.CAVE:
 			%Banner.texture = _banner_texture_pink
+		SceneUID.STAGES.FOREST:
+			%Banner.texture = _banner_texture_yellow
 		SceneUID.STAGES.EPILOGUE_VILLAGE:
 			%Banner.texture = _banner_texture_green
 		_:

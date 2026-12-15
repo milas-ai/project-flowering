@@ -14,13 +14,13 @@
 radius = 0.45
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nhhn2"]
-radius = 7.0
+radius = 5.1196976
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_h4oqn"]
-radius = 10.0
+radius = 6.445405
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ay5lc"]
-radius = 15.0
+radius = 10.538638
 
 [node name="RolyPoly" type="CharacterBody3D" unique_id=386571338]
 collision_layer = 4
@@ -38,7 +38,7 @@ shape = SubResource("CapsuleShape3D_0wksd")
 
 [node name="ExplosionArea" type="Area3D" parent="." unique_id=687035384]
 collision_layer = 0
-collision_mask = 13
+collision_mask = 141
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionArea" unique_id=839732407]
 shape = SubResource("SphereShape3D_nhhn2")

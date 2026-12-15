@@ -11,7 +11,7 @@ class STAGES:
 	const PROLOGUE_VILLAGE: String = "uid://cawgug5pc6il8"
 	const MOUNTAIN: String = "uid://cnohyrkccqdd6"
 	const CAVE: String = "uid://bylhtxg58dhou"
-	const FOREST: String = ""
+	const FOREST: String = "uid://cdid25bcbh5lv"
 	const BOSS_ARENA: String = "uid://6i6gb2v3ot6r"
 	const EPILOGUE_VILLAGE: String = "uid://f4x75q1mltoq"
 

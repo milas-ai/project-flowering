@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dg5lm7lvd55k3"]
+
+[ext_resource type="Script" uid="uid://bmmxnb7m5ekv4" path="res://src/stages/util/rain_area/rain_area.gd" id="1_u6jpc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oto1i"]
+size = Vector3(140, 25.911, 140)
+
+[node name="RainArea" type="Area3D" unique_id=648125179]
+collision_layer = 0
+script = ExtResource("1_u6jpc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2077073299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+shape = SubResource("BoxShape3D_oto1i")

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bufsq3dl1vkcb"]
+
+[ext_resource type="Script" uid="uid://nfplxlsobkrt" path="res://src/globals/particle_system/particle_preset.gd" id="1_lbmsa"]
+
+[sub_resource type="Curve" id="Curve_fqir8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.06463878, 1), 0.0, 0.0, 0, 0, Vector2(0.13688213, 0), 0.0, 0.0, 0, 0, Vector2(0.19391635, 1), 0.0, 0.0, 0, 0, Vector2(0.25855514, 0), 0.0, 0.0, 0, 0, Vector2(0.33079848, 1), 0.0, 0.0, 0, 0, Vector2(0.41064638, 0), 0.0, 0.0, 0, 0, Vector2(0.49809885, 1), 0.0, 0.0, 0, 0, Vector2(0.5703422, 0), 0.0, 0.0, 0, 0, Vector2(0.6539924, 1), 0.0, 0.0, 0, 0, Vector2(0.7338403, 0), 0.0, 0.0, 0, 0, Vector2(0.7984791, 1), 0.0, 0.0, 0, 0, Vector2(0.8707224, 0), 0.0, 0.0, 0, 0, Vector2(0.9353612, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.1284697, 0.0, 0, 0]
+point_count = 15
+
+[sub_resource type="CurveTexture" id="CurveTexture_28fth"]
+curve = SubResource("Curve_fqir8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t7reu"]
+emission_shape = 1
+emission_sphere_radius = 6.7
+gravity = Vector3(0, -0.2, 0)
+radial_accel_min = 0.14999776
+radial_accel_max = 0.66999775
+tangential_accel_min = 0.04999776
+tangential_accel_max = 0.13999777
+damping_min = 0.067
+damping_max = 0.120000005
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_28fth")
+
+[sub_resource type="Gradient" id="Gradient_c0s20"]
+offsets = PackedFloat32Array(0, 0.18257262, 1)
+colors = PackedColorArray(1, 0.696, 0.24000001, 1, 1, 0.7585, 0.31, 1, 0.3526467, 0.19350553, 2.4065375e-08, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_on7ra"]
+gradient = SubResource("Gradient_c0s20")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8888889, 0.11965812)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gn4dx"]
+render_priority = 1
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_on7ra")
+emission_enabled = true
+emission = Color(1, 0.77283335, 0.53, 1)
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_nhhn2"]
+material = SubResource("StandardMaterial3D_gn4dx")
+
+[node name="Fireflies" type="Node3D" unique_id=331497051]
+script = ExtResource("1_lbmsa")
+id = &"fireflies"
+metadata/_custom_type_script = "uid://nfplxlsobkrt"
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1915858604]
+amount = 33
+lifetime = 5.0
+speed_scale = 0.12
+randomness = 1.0
+fixed_fps = 60
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_t7reu")
+draw_pass_1 = SubResource("QuadMesh_nhhn2")

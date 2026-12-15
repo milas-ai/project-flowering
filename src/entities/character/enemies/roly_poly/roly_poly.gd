@@ -62,6 +62,8 @@ func _explode() -> void:
 			body.apply_impulse(push_direction * 10)
 		elif body.has_method("take_damage"):
 			body.take_damage(BaseStat.ENEMY.ROLY_POLY.DAMAGE)
-	ParticleSystem.play(ParticleID.EXPLOSION, global_transform.origin)
+		elif body.has_method("explode"):
+			body.explode()
+	ParticleSystem.play(ParticleID.EXPLOSION, global_transform.origin + Vector3.UP * 0.5)
 	queue_free()
 	

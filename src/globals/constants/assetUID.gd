@@ -39,6 +39,7 @@ class TEXTURE:
 				const ZR: String = "uid://8uku2xafc27l"
 			class KEYBOARD:
 				const E: String = "uid://c1jr4fu2x7fpw"
+				const C: String = "uid://b5e2u1h4pxcip"
 				const CTRL: String = "uid://ctolxf7rx0r8e"
 			class MOUSE:
 				const LEFT: String = "uid://cpfmy5ipa81sc"
