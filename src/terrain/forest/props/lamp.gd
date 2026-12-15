@@ -39,7 +39,6 @@ func light_up(instant: bool) -> void:
 
 func light_other_lamps() -> void:
 	for entity in $LightArea.get_overlapping_bodies():
-		print(entity.name)
 		if entity.collision_layer & LayerBitmask.LIGHTABLE:
 			entity.light_up(false)
 		
