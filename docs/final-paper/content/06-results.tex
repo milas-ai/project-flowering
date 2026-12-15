@@ -14,21 +14,48 @@ O código-fonte e os arquivos do projeto encontram-se disponíveis no repositór
 proposta, a monografia e o pôster. O jogo pode ser baixado tanto no site do projeto quanto na seção de \textit{Releases}
 do repositório do \textit{GitHub}.
 
-O projeto foi desenvolvido ao longo de nove meses, gerando mais de 1300 commits totalizando cerca de 320 mil adições e 125 mil deleções de linhas
-de código, modelos, documentação e recursos adicionados por meio de aproximadamente 100 \textit{Pull Requests}.
+O projeto foi desenvolvido ao longo de nove meses, gerando mais de 1300 \textit{commits} totalizando cerca de 320 mil adições e 125 mil deleções de linhas
+em arquivos de código, modelos, cenas e documentação adicionados por meio de aproximadamente 100 \textit{Pull Requests}.
 Neste período, foram produzidos X arquivos de código-fonte e Y arquivos de documentação. A hierarquia do código é composta por Z classes,
-possuindo três inimigos simples e um chefe final. Os seis diferentes estágios compõem um total de W cenas, com média de seis a sete minutos entre
-cada estágio.
+possuindo três inimigos simples e um chefe final. Os seis diferentes estágios compõem um total de W cenas, com duração média de seis a sete minutos por
+estágio.
 
 \section{Escopo}
-\label{cap:escopo}
+\label{sec:escopo}
 
-Durante o desenvolvimento do projeto, foram realizadas duas implementações que foram eventualmente descartadas
-por conta dos resultados em testes --- a sombra de queda (ilustrada na figura \ref{fig:drop_shadow_example} na seção \ref{cap:conceitos}), e
-a colisão customizada. Além disso, o aspecto \textit{fast-paced} do jogo não foi tão abordado quanto desejado, tendo foco maior apenas durante
-o primeiro estágio e servindo de mecânica auxiliar nos subsequentes.
+Em relação ao ritmo de jogo pretendido inicialmente, a proposta enfatizava uma dinâmica
+mais acelerada, mas, na implementação final, a movimentação do jogo
+manteve um ritmo mais controlado, com o deslizamento atuando sobretudo como recurso
+pontual de impulso em alguns trechos ao invés de alterar radicalmente a velocidade
+contínua do deslocamento. Dessa forma, o aspecto \textit{fast-paced} do jogo teve
+foco maior como mecânica auxiliar, dando mais espaço para resolução de quebra-cabeças
+e desafios de combate ao longo das fases.
+
+\subsection{Funcionalidades Descartadas}
+\label{sec:funcionalidades_descartadas}
+
+Ao longo do desenvolvimento, algumas soluções inicialmente cogitadas foram repensadas ou
+descartadas após testes práticos e avaliação de custo-benefício em relação ao escopo do
+projeto:
 
 \begin{description}
-	\item[Sombra de Queda]
-	\item[Colisão] 
+	\item[Sombra de queda (\textit{drop shadow}):] Inicialmente,
+	avaliou-se a inclusão de uma sombra circular projetada diretamente abaixo do personagem
+	para auxiliar a percepção de profundidade durante saltos. Nos testes realizados, porém,
+	foi observado que esse recurso é mais relevante em jogos cujo foco exploratório está em
+	plataformas suspensas estreitas, o que não reflete a estrutura predominante das fases deste
+	projeto, cuja exploração dá mais ênfase na resolução de quebra-cabeças. Diante da complexidade adicional
+	para tratar casos de borda na projeção sobre
+	diferentes superfícies e do baixo ganho prático observado, optou-se por remover o indicador
+	e garantir a legibilidade dos saltos diretamente pelo \textit{level design}, por meio de
+	plataformas conexas e boa separação visual entre planos.
+
+	\item[Sistema customizado de detecção e resposta de colisão:] Estudou-se a
+	implementação de um algoritmo próprio de colisão contínua com volume elipsoidal baseado na
+	abordagem do artigo \textit{Improved Collision Detection and Response} (\cite{collision}). Contudo,
+	como o jogo adota geometrias \textit{low poly} simplificadas e é possível controlar diretamente
+	a topologia das fases durante a etapa de \textit{level design}, os benefícios dessa implementação ficariam restritos a casos extremos
+	de quinas e intersecções complexas. Assim, priorizou-se o sistema nativo de física da
+	\textit{engine}, que demonstrou estabilidade e desempenho adequados ao projeto, mitigando
+	eventuais irregularidades geométricas na própria construção dos cenários.
 \end{description}
