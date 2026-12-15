@@ -583,7 +583,7 @@ transform = Transform3D(0.8944309, 0, 0.44720644, 0, 1, 0, -0.44720644, 0, 0.894
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume2" unique_id=151396583]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume2/StaticBody3D" unique_id=2120600363]
@@ -595,7 +595,7 @@ transform = Transform3D(0.74820876, 0, 0.99317527, 0, 1, 0, -0.88039416, 0, 0.84
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume3" unique_id=307692445]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume3/StaticBody3D" unique_id=599031975]
@@ -607,7 +607,7 @@ transform = Transform3D(-0.07010955, 0, 0.99753934, 0, 1, 0, -0.99753934, 0, -0.
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume4" unique_id=569827162]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume4/StaticBody3D" unique_id=2006553119]
@@ -619,7 +619,7 @@ transform = Transform3D(0.2053225, 0, 0.97869456, 0, 1, 0, -0.97869456, 0, 0.205
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume5" unique_id=1362329575]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume5/StaticBody3D" unique_id=607611090]
@@ -631,7 +631,7 @@ transform = Transform3D(0.4069187, 0, 0.9134647, 0, 1, 0, -0.9134647, 0, 0.40691
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume6" unique_id=97091967]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume6/StaticBody3D" unique_id=1332055769]
@@ -643,7 +643,7 @@ transform = Transform3D(-0.09065678, 0, 0.99588233, 0, 1, 0, -0.99588233, 0, -0.
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume7" unique_id=1421018749]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume7/StaticBody3D" unique_id=1050951709]
@@ -655,7 +655,7 @@ transform = Transform3D(0.024119757, 0, 0.99970925, 0, 1, 0, -0.99970925, 0, 0.0
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume8" unique_id=393113486]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume8/StaticBody3D" unique_id=212264881]
@@ -667,7 +667,7 @@ transform = Transform3D(0.39484686, 0, 0.91874707, 0, 1, 0, -0.91874707, 0, 0.39
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume9" unique_id=1555821784]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume9/StaticBody3D" unique_id=243465539]
@@ -679,7 +679,7 @@ transform = Transform3D(0.74581236, 0, 0.6661561, 0, 1, 0, -0.6661561, 0, 0.7458
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume10" unique_id=1605434304]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume10/StaticBody3D" unique_id=615104031]
@@ -691,7 +691,7 @@ transform = Transform3D(0.8413867, 0, 0.54043365, 0, 1, 0, -0.54043365, 0, 0.841
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume11" unique_id=1539271494]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume11/StaticBody3D" unique_id=1131542844]
@@ -703,7 +703,7 @@ transform = Transform3D(0.99200606, 0, 0.12619025, 0, 1, 0, -0.12619025, 0, 0.99
 size = Vector3(33.029053, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume12" unique_id=129780361]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume12/StaticBody3D" unique_id=2093714081]
@@ -715,7 +715,7 @@ transform = Transform3D(0.4652018, 0, 0.8852047, 0, 1, 0, -0.8852047, 0, 0.46520
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume13" unique_id=2066259128]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume13/StaticBody3D" unique_id=991940977]
@@ -727,7 +727,7 @@ transform = Transform3D(0.29412907, 0, 0.9557657, 0, 1, 0, -0.9557657, 0, 0.2941
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionBeginning/FogVolume14" unique_id=242873275]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionBeginning/FogVolume14/StaticBody3D" unique_id=1978433787]
@@ -766,7 +766,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section1/Ground/Rock" unique_id=413244421]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section1/Ground/Rock/StaticBody3D" unique_id=594511340]
@@ -985,7 +985,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section2/Ground/Rock" unique_id=393524352]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section2/Ground/Rock/StaticBody3D" unique_id=1271064914]
@@ -1107,7 +1107,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock" unique_id=1227506307]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock/StaticBody3D" unique_id=1418897745]
@@ -1215,7 +1215,7 @@ transform = Transform3D(-0.951951, 0, 0.30625033, 0, 1, 0, -0.30625033, 0, -0.95
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Borders/FogVolume15" unique_id=833971765]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Borders/FogVolume15/StaticBody3D" unique_id=37307421]
@@ -1571,7 +1571,7 @@ transform = Transform3D(-0.9990988, 0, -0.042445675, 0, 1, 0, 0.042445675, 0, -0
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume16" unique_id=547488535]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume16/StaticBody3D" unique_id=847837796]
@@ -1583,7 +1583,7 @@ transform = Transform3D(-0.91773087, 0, -0.3972029, 0, 1, 0, 0.3972029, 0, -0.91
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume17" unique_id=53425351]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume17/StaticBody3D" unique_id=1759180167]
@@ -1595,7 +1595,7 @@ transform = Transform3D(-0.75090647, 0, -0.6604086, 0, 1, 0, 0.6604086, 0, -0.75
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume18" unique_id=1057600069]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume18/StaticBody3D" unique_id=102806721]
@@ -1607,7 +1607,7 @@ transform = Transform3D(-0.04228276, 0, -0.99910563, 0, 1, 0, 0.99910563, 0, -0.
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume19" unique_id=2006623444]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume19/StaticBody3D" unique_id=1743269376]
@@ -1619,7 +1619,7 @@ transform = Transform3D(0.045044187, 0, -0.99898493, 0, 1, 0, 0.99898493, 0, 0.0
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume20" unique_id=1213051965]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume20/StaticBody3D" unique_id=1445072819]
@@ -1631,7 +1631,7 @@ transform = Transform3D(0.045044187, 0, -0.99898493, 0, 1, 0, 0.99898493, 0, 0.0
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume21" unique_id=1161448663]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume21/StaticBody3D" unique_id=18622714]
@@ -1643,7 +1643,7 @@ transform = Transform3D(0.99909776, 0, -0.042468727, 0, 1, 0, 0.042468727, 0, 0.
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume22" unique_id=20667045]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume22/StaticBody3D" unique_id=1195621564]
@@ -1655,7 +1655,7 @@ transform = Transform3D(-0.14627564, 0.010137653, 0.98919207, 0.08779897, 0.9961
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume23" unique_id=1161645570]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume23/StaticBody3D" unique_id=21607326]
@@ -1667,7 +1667,7 @@ transform = Transform3D(0.97755635, 0, -0.21067397, 0, 1, 0, 0.21067397, 0, 0.97
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume24" unique_id=217145694]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume24/StaticBody3D" unique_id=1971680617]
@@ -1679,7 +1679,7 @@ transform = Transform3D(0.99871486, 0, 0.050683886, 0, 1, 0, -0.050683886, 0, 0.
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume25" unique_id=74295511]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume25/StaticBody3D" unique_id=213001652]
@@ -1691,7 +1691,7 @@ transform = Transform3D(0.99871486, 0, 0.050683886, 0, 1, 0, -0.050683886, 0, 0.
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume26" unique_id=920435385]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume26/StaticBody3D" unique_id=1649526683]
@@ -1703,7 +1703,7 @@ transform = Transform3D(-0.20854752, 0, -0.9780124, 0, 1, 0, 0.9780124, 0, -0.20
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume27" unique_id=336900828]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume27/StaticBody3D" unique_id=62408513]
@@ -1715,7 +1715,7 @@ transform = Transform3D(0.10066781, 0, -0.9949202, 0.11890249, 0.9928331, 0.0120
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume28" unique_id=820459392]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume28/StaticBody3D" unique_id=337162381]
@@ -1727,7 +1727,7 @@ transform = Transform3D(0.20406114, 0, -0.97895825, 0, 1, 0, 0.97895825, 0, 0.20
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume29" unique_id=1362883306]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume29/StaticBody3D" unique_id=1446108781]
@@ -1739,7 +1739,7 @@ transform = Transform3D(0.097377375, 0, -0.9952476, 0, 1, 0, 0.9952476, 0, 0.097
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume31" unique_id=466452325]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume31/StaticBody3D" unique_id=65889260]
@@ -1751,7 +1751,7 @@ transform = Transform3D(0.9441826, 0, -0.32942253, 0, 1, 0, 0.32942253, 0, 0.944
 size = Vector3(26.210938, 35.168945, 12.298828)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionItem/FogVolume30" unique_id=1948481032]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionItem/FogVolume30/StaticBody3D" unique_id=1262997958]
@@ -1802,7 +1802,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig" unique_id=532929243]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig/StaticBody3D" unique_id=1611945443]
@@ -1835,7 +1835,7 @@ mesh = SubResource("QuadMesh_abukt")
 navigation_mesh = SubResource("NavigationMesh_e2qcf")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig2" unique_id=678013050]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig2/StaticBody3D" unique_id=589336438]
@@ -1865,7 +1865,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig3" unique_id=1177856418]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig3/StaticBody3D" unique_id=882441534]
@@ -2140,7 +2140,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig4" unique_id=713865079]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig4/StaticBody3D" unique_id=1677644462]
@@ -2151,7 +2151,7 @@ transform = Transform3D(-0.33951172, 0, -0.9406019, 0, 1, 0, 0.9406019, 0, -0.33
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume32" unique_id=168269549]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume32/StaticBody3D" unique_id=938961804]
@@ -2163,7 +2163,7 @@ transform = Transform3D(0.4693061, 0, -0.88303566, 0, 1, 0, 0.88303566, 0, 0.469
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume33" unique_id=483094762]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume33/StaticBody3D" unique_id=338655936]
@@ -2175,7 +2175,7 @@ transform = Transform3D(0.4693061, 0, -0.88303566, 0, 1, 0, 0.88303566, 0, 0.469
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume34" unique_id=991511957]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume34/StaticBody3D" unique_id=1051002599]
@@ -2187,7 +2187,7 @@ transform = Transform3D(0.5390397, 0, -0.84228045, 0, 1, 0, 0.84228045, 0, 0.539
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume35" unique_id=224527446]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume35/StaticBody3D" unique_id=1057564374]
@@ -2199,7 +2199,7 @@ transform = Transform3D(0.6321214, 0, -0.7748694, 0, 1, 0, 0.7748694, 0, 0.63212
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume36" unique_id=1448366911]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume36/StaticBody3D" unique_id=697560495]
@@ -2211,7 +2211,7 @@ transform = Transform3D(-0.87899697, 0, -0.47682744, 0, 1, 0, 0.47682744, 0, -0.
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume37" unique_id=2098768596]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume37/StaticBody3D" unique_id=753326432]
@@ -2223,7 +2223,7 @@ transform = Transform3D(-0.8177885, 0, -0.5755189, 0, 1, 0, 0.5755189, 0, -0.817
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume38" unique_id=1069773153]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume38/StaticBody3D" unique_id=910273165]
@@ -2235,7 +2235,7 @@ transform = Transform3D(-0.8177885, 0, -0.5755189, 0, 1, 0, 0.5755189, 0, -0.817
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume39" unique_id=882137353]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume39/StaticBody3D" unique_id=1575352610]
@@ -2247,7 +2247,7 @@ transform = Transform3D(-0.8177885, 0, -0.5755189, 0, 1, 0, 0.5755189, 0, -0.817
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume40" unique_id=477994724]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume40/StaticBody3D" unique_id=2068516199]
@@ -2259,7 +2259,7 @@ transform = Transform3D(0.5556149, 0, -0.8314397, 0, 1, 0, 0.8314397, 0, 0.55561
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume41" unique_id=1941738341]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume41/StaticBody3D" unique_id=1378969033]
@@ -2271,7 +2271,7 @@ transform = Transform3D(0.5556149, 0, -0.8314397, 0, 1, 0, 0.8314397, 0, 0.55561
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume42" unique_id=86784313]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume42/StaticBody3D" unique_id=1156369995]
@@ -2283,7 +2283,7 @@ transform = Transform3D(0.57170475, 0.030773647, -0.8198821, -0.09676373, 0.9948
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/FogVolume43" unique_id=1423762642]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/FogVolume43/StaticBody3D" unique_id=1528972543]
@@ -2496,7 +2496,7 @@ material_override = SubResource("StandardMaterial3D_aadmc")
 mesh = ExtResource("2_jq4jy")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/TrunkArenaOutside" unique_id=506405251]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/TrunkArenaOutside/StaticBody3D" unique_id=1560201460]
@@ -2521,7 +2521,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/GroundBig5" unique_id=278883361]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/GroundBig5/StaticBody3D" unique_id=1029133779]
@@ -2644,7 +2644,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -108.551765,
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume44" unique_id=741613656]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume44/StaticBody3D" unique_id=2118832397]
@@ -2656,7 +2656,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -139.00706, 
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume50" unique_id=1298616383]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume50/StaticBody3D" unique_id=1431424636]
@@ -2668,7 +2668,7 @@ transform = Transform3D(0.9943848, 0, -0.10582328, 0, 1, 0, 0.10582327, 0, 0.994
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume51" unique_id=675988879]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume51/StaticBody3D" unique_id=1261421504]
@@ -2680,7 +2680,7 @@ transform = Transform3D(0.9943848, 0, -0.10582328, 0, 1, 0, 0.10582327, 0, 0.994
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume52" unique_id=1629761845]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume52/StaticBody3D" unique_id=235751635]
@@ -2692,7 +2692,7 @@ transform = Transform3D(0.9021568, 0, -0.4314081, 0, 1, 0, 0.4314081, 0, 0.90215
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume53" unique_id=768879696]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume53/StaticBody3D" unique_id=258917696]
@@ -2704,7 +2704,7 @@ transform = Transform3D(0.978703, 0, 0.20528105, 0, 1, 0, -0.20528105, 0, 0.9787
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume54" unique_id=1241613117]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume54/StaticBody3D" unique_id=2124174991]
@@ -2716,7 +2716,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -134.18262, 
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume45" unique_id=198647506]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume45/StaticBody3D" unique_id=9978522]
@@ -2728,7 +2728,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -159.17305, 
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume46" unique_id=271820121]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume46/StaticBody3D" unique_id=218430280]
@@ -2740,7 +2740,7 @@ transform = Transform3D(0.9882782, 0, -0.1526629, 0, 1, 0, 0.1526629, 0, 0.98827
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume47" unique_id=1150410569]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume47/StaticBody3D" unique_id=710449367]
@@ -2752,7 +2752,7 @@ transform = Transform3D(0.999155, 0, -0.041098736, 0, 1, 0, 0.041098744, 0, 0.99
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume48" unique_id=1721180907]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume48/StaticBody3D" unique_id=2133379466]
@@ -2764,7 +2764,7 @@ transform = Transform3D(0.981764, 0, 0.19010338, 0, 1, 0, -0.19010338, 0, 0.9817
 size = Vector3(34.83008, 35.168945, 23.073975)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/FogVolume49" unique_id=1528724178]
-collision_layer = 2
+collision_layer = 512
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/FogVolume49/StaticBody3D" unique_id=1690125891]

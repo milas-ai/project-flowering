@@ -187,7 +187,7 @@ material_override = SubResource("StandardMaterial3D_b53mn")
 mesh = ExtResource("5_547wd")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Tree1Trunk" unique_id=618573426]
-collision_layer = 2
+collision_layer = 130
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tree1Trunk/StaticBody3D" unique_id=1204588927]
