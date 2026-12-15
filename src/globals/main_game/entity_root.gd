@@ -57,6 +57,13 @@ func spawn_npcs(spawn_points: Array) -> void:
 		npc.dialog_finished.connect(_main_game._current_stage._on_npc_dialog_finished)
 
 
+func spawn_roly_poly(spawn_position: Vector3) -> Enemy:
+	var roly_poly := _roly_poly_scene.instantiate() as Enemy
+	roly_poly.position = spawn_position
+	add_child(roly_poly)
+	return roly_poly
+
+
 func _on_beetle_shoot(direction: Vector3, location: Vector3, speed: float) -> void:
 	var spawned_bullet: BeetleBullet = _beetle_bullet_scene.instantiate()
 	add_child(spawned_bullet)
