@@ -223,13 +223,22 @@ estados às respostas do cenário e dos inimigos. Com relação às colisões e 
 mecânicas apoiam-se na separação entre áreas que aplicam dano/efeito --- associadas a
 ataques e ações ativas --- e áreas que recebem dano ou respondem a interações
 específicas, evitando que colisões físicas comuns ou contatos acidentais sejam tratados como
-golpes válidos.
+golpes válidos. A figura \ref{fig:collision_boxes} ilustra as duas caixas de colisão da formiga,
+onde a caixa amarela representa a área que aplica dano quando o jogador entra em contato durante seu
+ataque; e a cápsula azul representa a área que recebe dano e interage fisicamente com o jogador, sem
+ser considerada uma área de golpe válida.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{collision-boxes}
+	\caption{Caixas de colisão utilizadas para detectar interações da formiga.}\label{fig:collision_boxes}
+\end{figure}
 
 A \textbf{Tampa} é usada para bloquear projéteis disparados por inimigos à distância, como os
 besouros, além de permitir a mecânica de deslize em superfícies inclinadas. Na prática, o ato de
 bloqueio ativa uma área de colisão na direção que o jogador está olhando:
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.45\textwidth}
 		\centering
@@ -245,9 +254,9 @@ bloqueio ativa uma área de colisão na direção que o jogador está olhando:
 \end{figure}
 
 Já o deslize combina controle direcional com o ganho de velocidade nas rampas (vide seção \ref{sec:movimentacao_do_jogador}).
-Uma superfície inclinada é definida quando a normal entre o personagem e o solo é menor que um \textit{threshold} com valor $0.98$.:
+Uma superfície inclinada é definida quando a normal entre o personagem e o solo é menor que um limiar com valor $0.98$.:
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.67\textwidth]{slide-example}
 	\caption{Personagem deslizando sobre uma superfície inclinada.}\label{fig:lid_slide}
