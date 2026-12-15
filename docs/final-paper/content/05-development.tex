@@ -132,7 +132,7 @@ câmera em {\boldmath $360^\circ$}, a entrada direcional lida do teclado ou do c
 rotacionada de acordo com a orientação atual do pivô da câmera e convertida para a direção no
 mundo. Em seguida, essa direção passa por uma função própria de interpolação ajustada ao tempo
 de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do projeto a partir da
-formulação exponencial popularizada por Freya Holmér (cuja palestra pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken}), com
+formulação exponencial popularizada na palestra que pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken} (\cite{lerp}), com
 suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
 padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
 diferentes taxas de quadros --- a figura \ref{fig:lerp} mostra que a função nativa da Godot (\textit{lerp}) converge de forma diferente em diferentes QPS (quadros por segundo),
