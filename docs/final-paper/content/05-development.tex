@@ -357,3 +357,146 @@ No cenário, pode ser usado para acender tochas, dissipando névoa do ambiente o
 
 \section{Progressão e \textit{Level Design}}
 \label{sec:progressao_e_level_design}
+
+
+\section{Recursos Visuais e \textit{Shaders}}
+\label{sec:recursos_visuais_e_shaders}
+
+Para estruturar a apresentação dos ambientes e dos elementos interativos sem sobrecarregar a
+renderização, o projeto combina materiais customizados, \textit{shaders} e recursos visuais
+aplicados ao cenário, aos objetos e aos efeitos de cena. Essa seção apresenta a construção
+dos componentes visuais desenvolvidos.
+
+\subsection{Vegetação Estilizada e Folhagens}
+\label{sec:vegetacao_shaders}
+
+Em concordância com a estética cartunesca e \textit{low poly} do projeto, o sistema de vegetação
+foi construído de modo a evitar ruído visual e manter leitura limpa do cenário. Para isso, a grama
+utiliza uma paleta reduzida a três tonalidades principais, de modo que as lâminas individuais
+permaneçam visualmente integradas ao terreno e se destaquem sobretudo nas transições entre
+tons ou ao longo das bordas das plataformas. A construção desse efeito divide-se em duas etapas:
+espalhamento geométrico e renderização em lote via \textit{shader}.
+
+\begin{description}
+	\item[Espalhamento] As superfícies de grama constituem em malhas distintas da base das plataformas. Para
+	distribuir as lâminas, define-se uma densidade proporcional ao número de faces da malha e,
+	para cada instância, sorteia-se uma face aleatória, calculando-se pesos aleatórios normalizados
+	para seus vértices a fim de interpolar a posição final. Embora a
+	\textit{engine} disponha de ferramentas nativas similares para distribuição em superfície, a abordagem
+	própria adotada favorece naturalmente as bordas das plataformas: como essas regiões possuem faces
+	menores e o sorteio ocorre de maneira uniforme entre as faces, há maior concentração de
+	lâminas justamente nos contornos onde a silhueta da grama fica mais visível.
+	\item[Renderização e \textit{Shader} de Grama] Para evitar o custo de desenhar milhares de lâminas individualmente e reduzir gargalos de
+	comunicação entre CPU e GPU, todas as instâncias de uma mesma plataforma são agrupadas em um
+	único lote de renderização (\textit{instanced rendering}) com material compartilhado, sendo
+	processadas em uma única chamada de desenho (\textit{draw call}). O comportamento visual das
+	lâminas é controlado por um \textit{shader} composto pelas seguintes etapas:
+
+	\begin{itemize}
+		\item \textbf{Orientação para a câmera (\textit{billboarding}):} cada lâmina consiste em um
+		plano bidimensional ancorado na base inferior e orientado dinamicamente em direção à câmera
+		por meio de transformações matriciais. Como a silhueta se integra ao fundo, a rotação
+		contínua permanece imperceptível ao jogador, eliminando problemas de visualização lateral
+		comuns em vegetação plana.
+
+		\begin{figure}[H]
+			\centering
+			\begin{subfigure}{0.45\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{scattered_planes}
+				\caption{Lâminas sem orientação.}\label{fig:billboarding:a}
+			\end{subfigure}
+			\begin{subfigure}{0.41\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{billboard}
+				\caption{Lâminas orientadas para a câmera.}\label{fig:billboarding:b}
+			\end{subfigure}
+			\caption{Orientação das lâminas em relação à câmera.}\label{fig:billboarding}
+		\end{figure}
+
+		\item \textbf{Simulação de vento:} uma função de ruído (\textit{noise}) bidimensional,
+		amostrada a partir da posição global do vértice deslocada pelo tempo e pela direção do
+		vento, determina a intensidade do movimento. O deslocamento é ponderado pelas coordenadas
+		de textura (UV) para afetar apenas a extremidade superior das lâminas, mantendo suas bases
+		fixas ao solo e preservando coerência global em toda a vegetação.
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.75\textwidth]{wind_noise}
+			\caption{Valores globais de vento. As partes brancas representam 1 e as pretas representam 0.}\label{fig:wind_noise}
+		\end{figure}
+
+		\item \textbf{Variações florais:} para permitir a inclusão de flores --- especialmente no
+		epílogo ---, o sistema associa conjuntos de texturas a pesos de probabilidade, selecionados
+		por meio de uma função de ruído espacial somada a um fator aleatório de dispersão, gerando
+		agrupamentos naturais em vez de distribuição puramente ruidosa.
+		\begin{figure}[H]
+			\centering
+			\begin{subfigure}{0.32\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{variations_noise_0}
+				\caption{Fator 0}\label{fig:flower_variations:a}
+			\end{subfigure}
+			\begin{subfigure}{0.32\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{variations_noise_5}
+				\caption{Fator 5}\label{fig:flower_variations:b}
+			\end{subfigure}
+			\begin{subfigure}{0.32\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{variations_noise_100}
+				\caption{Fator 100}\label{fig:flower_variations:c}
+			\end{subfigure}
+			\caption{Seção de grama com diferentes fatores de dispersão.}\label{fig:flower_variations}
+		\end{figure}
+
+		\item \textbf{Coloração e integração ao terreno:} o material aplicado ao solo combina ruído
+		e rampa de cores para produzir três faixas tonais controladas. Como as lâminas compartilham
+		essa mesma paleta, suas formas fundem-se ao terreno nas regiões homogêneas e revelam-se nas
+		fronteiras de cor.
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{grass_albedo}
+			\caption{Coloração final das lâminas e chão.}\label{fig:grass_albedo}
+		\end{figure}
+
+		\item \textbf{Iluminação uniforme por lâmina:} ao invés de avaliar a iluminação por fragmento
+		ao longo da superfície do plano --- o que poderia dividir uma mesma lâmina entre luz e
+		sombra ---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa
+		forma, cada lâmina recebe luminosidade uniforme, preservando a estética simplificada.
+		\begin{figure}[H]
+			\centering
+			\begin{subfigure}{0.45\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{grass_lighting_no_light_vertex}
+				\caption{Iluminação por fragmento.}\label{fig:grass_lighting:a}
+			\end{subfigure}
+			\begin{subfigure}{0.45\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{grass_lighting}
+				\caption{Iluminação por instância.}\label{fig:grass_lighting:b}
+			\end{subfigure}
+			\caption{Iluminação das lâminas de grama.}\label{fig:grass_lighting}
+		\end{figure}
+	\end{itemize}
+\end{description}
+
+O material das copas das árvores reutiliza a mesma estrutura base do \textit{shader} da grama,
+com duas adaptações principais além da textura específica de folha: a âncora de origem é
+deslocada para o centro do plano bidimensional e o deslocamento do vento passa a atuar sobre
+todos os vértices com coordenadas UV remapeadas do intervalo $[0, 1]$ para $[-1, 1]$. Esse
+ajuste faz com que as folhas oscilem rotacionalmente em torno de seu próprio centro, produzindo
+movimento orgânico nas copas.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{leave_uv}
+		\caption{Visualização das coordenadas UV da folha.}\label{fig:tree_materials:a}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{tree}
+		\caption{Resultado final}\label{fig:tree_materials:b}
+	\end{subfigure}
+	\caption{Construção do material das árvores.}\label{fig:tree_materials}
+\end{figure}
