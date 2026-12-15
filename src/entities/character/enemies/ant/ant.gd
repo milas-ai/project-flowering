@@ -15,9 +15,10 @@ func _ready() -> void:
 
 
 func attack_player() -> void:
-	look_at(player.global_transform.origin, Vector3.UP)
-	_hurtbox.look_at(player.global_transform.origin, Vector3.UP)
-	rotation.x = 0
+	if _is_player_in_rotation_range():
+		look_at(player.global_transform.origin, Vector3.UP)
+		_hurtbox.look_at(player.global_transform.origin, Vector3.UP)
+		rotation.x = 0
 	animation_player.stop()
 	animation_player.clear_queue()
 	animation_player.play("attack")
