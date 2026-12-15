@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqcluma5h60ql"]
+
+[ext_resource type="Script" uid="uid://cwnq2ce88p7i5" path="res://src/terrain/forest/props/explodable_stone.gd" id="1_3kaqs"]
+[ext_resource type="ArrayMesh" uid="uid://cn5hrb0cdwuwj" path="res://assets/models/terrain/cave/rock/small/cave_rock_small_2.obj" id="2_ik8ed"]
+[ext_resource type="Material" uid="uid://7u8evwyjx2li" path="res://assets/materials/terrain/breakable_stone.tres" id="3_srv65"]
+[ext_resource type="PackedScene" uid="uid://c7dfvcgmv5td0" path="res://src/terrain/props/breakable_stone_pieces.tscn" id="4_qh3ok"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0qy0h"]
+height = 2.6467285
+radius = 1.6586914
+
+[node name="ExplodableStone" type="StaticBody3D" unique_id=2063881386]
+collision_layer = 130
+collision_mask = 2
+script = ExtResource("1_3kaqs")
+metadata/_custom_type_script = "uid://cwnq2ce88p7i5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1304833802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10681152, 0)
+shape = SubResource("CylinderShape3D_0qy0h")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=455706541]
+mesh = ExtResource("2_ik8ed")
+surface_material_override/0 = ExtResource("3_srv65")
+
+[node name="BreakableStonePieces" parent="." unique_id=1274854930 instance=ExtResource("4_qh3ok")]
+visible = false
