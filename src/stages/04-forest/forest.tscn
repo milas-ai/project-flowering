@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://chcx7fo0mcd61" path="res://src/terrain/mountain/platform/medium/mountain_platform_medium_3.tscn" id="28_ead15"]
 [ext_resource type="Script" uid="uid://d0px6yj7h1qdt" path="res://src/stages/util/interactable_area.gd" id="28_r5fbu"]
 [ext_resource type="PackedScene" uid="uid://bica5b2qxhuh5" path="res://src/terrain/mountain/platform/small/mountain_platform_small_1.tscn" id="28_yqh5f"]
+[ext_resource type="PackedScene" uid="uid://cmmjljlplwkwv" path="res://src/terrain/props/sign.tscn" id="30_83cf4"]
 [ext_resource type="Script" uid="uid://daqkgqctr3tqp" path="res://src/stages/util/check_point_area.gd" id="30_sqvp1"]
 [ext_resource type="Script" uid="uid://dxqe716qb2txf" path="res://src/stages/util/enemy_spawn_point/beetle_spawn_point.gd" id="31_0dobu"]
 [ext_resource type="Script" uid="uid://cs52mrxk0n47s" path="res://src/stages/util/transition_area.gd" id="31_s6rcj"]
@@ -179,6 +180,15 @@ emission_energy_multiplier = 16.0
 albedo_color = Color(0.5774079, 0.45179385, 0.41999537, 1)
 emission = Color(0.66984963, 0.6663229, 0.025103845, 1)
 emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_83cf4"]
+radius = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ek4sf"]
+radius = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d1uok"]
+radius = 2.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gn4dx"]
 size = Vector3(19.335693, 10, 14.760742)
@@ -1765,6 +1775,12 @@ collision_mask = 0
 transform = Transform3D(1.0000007, 0, -2.682209e-07, 0, 1, 0, 2.682209e-07, 0, 1.0000007, -1.7915068, 0, 0.71484184)
 shape = SubResource("BoxShape3D_jq4jy")
 
+[node name="Sign" parent="StageTerrain/SectionItem" unique_id=1537760339 instance=ExtResource("30_83cf4")]
+transform = Transform3D(0.39053005, 0, -0.92059016, 0, 1, 0, 0.92059016, 0, 0.39053005, 32.350155, 3.2598822, -17.95425)
+
+[node name="Sign2" parent="StageTerrain/SectionItem" unique_id=1433937918 instance=ExtResource("30_83cf4")]
+transform = Transform3D(-0.83543134, 0, -0.5495949, 0, 1, 0, 0.5495949, 0, -0.83543134, 27.73309, 7.7689037, -45.419453)
+
 [node name="SectionDark" type="Node3D" parent="StageTerrain" unique_id=1401378317]
 
 [node name="WallMedium1" parent="StageTerrain/SectionDark" unique_id=1127282034 instance=ExtResource("27_h03wj")]
@@ -2778,6 +2794,9 @@ collision_mask = 0
 transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000006, 0, 0, 0)
 shape = SubResource("BoxShape3D_2d1ua")
 
+[node name="Sign" parent="StageTerrain/SectionFinal" unique_id=368779279 instance=ExtResource("30_83cf4")]
+transform = Transform3D(-0.30064708, 0, -0.9537355, 0, 1, 0, 0.9537355, 0, -0.30064708, -145.54675, 6.5499635, 40.915707)
+
 [node name="CrackedRock" parent="StageTerrain/SectionFinal" unique_id=1771666435 instance=ExtResource("2_exfab")]
 transform = Transform3D(3.4925756, 0, -0.22785053, 0, 3.5, 0, 0.22785053, 0, 3.4925756, -152.22694, 9.197153, 54.254787)
 
@@ -2894,6 +2913,30 @@ omni_range = 7.5
 transform = Transform3D(0.7800001, 1.1641532e-10, 0, -3.8999133e-09, 0.7800002, -5.5879354e-09, -1.8626451e-08, 5.5879354e-09, 0.78000027, -0.45162964, -0.00905323, 0.09225273)
 mesh = SubResource("SphereMesh_kgtat")
 surface_material_override/0 = SubResource("StandardMaterial3D_2ql6u")
+
+[node name="DisplayFireflyTutorialArea" type="Area3D" parent="InteractableAreas" unique_id=826297163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.35, 4.33, -17.954)
+script = ExtResource("28_r5fbu")
+metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableAreas/DisplayFireflyTutorialArea" unique_id=119961057]
+shape = SubResource("SphereShape3D_83cf4")
+
+[node name="DisplayStunTutorialArea" type="Area3D" parent="InteractableAreas" unique_id=1345272307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.733, 8.839, -45.419)
+script = ExtResource("28_r5fbu")
+metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableAreas/DisplayStunTutorialArea" unique_id=2073815319]
+shape = SubResource("SphereShape3D_ek4sf")
+
+[node name="DisplayStunExplosionTutorialArea" type="Area3D" parent="InteractableAreas" unique_id=1359018150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.547, 7.62, 40.916)
+script = ExtResource("28_r5fbu")
+metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableAreas/DisplayStunExplosionTutorialArea" unique_id=2096786635]
+shape = SubResource("SphereShape3D_d1uok")
 
 [node name="CheckPoints" type="Node3D" parent="." unique_id=596337516]
 
@@ -3338,4 +3381,7 @@ transform = Transform3D(-0.512844, -0.67723155, -0.52758753, -0.79565763, 0.6057
 size = Vector3(26.421783, 46.9458, 16.677612)
 
 [connection signal="interacted" from="InteractableAreas/GetItemArea" to="." method="_on_get_item_area_interacted"]
+[connection signal="interacted" from="InteractableAreas/DisplayFireflyTutorialArea" to="." method="_on_display_firefly_tutorial_area_interacted"]
+[connection signal="interacted" from="InteractableAreas/DisplayStunTutorialArea" to="." method="_on_display_stun_tutorial_area_interacted"]
+[connection signal="interacted" from="InteractableAreas/DisplayStunExplosionTutorialArea" to="." method="_on_display_stun_explosion_tutorial_area_interacted"]
 [connection signal="body_entered" from="RespawnArea" to="." method="_on_respawn_area_body_entered"]
