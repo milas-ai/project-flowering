@@ -19,8 +19,8 @@ tangential_accel_min = 0.04999776
 tangential_accel_max = 0.13999777
 damping_min = 0.067
 damping_max = 0.120000005
-scale_min = 0.049999997
-scale_max = 0.14999999
+scale_min = 0.099999994
+scale_max = 0.29999998
 scale_curve = SubResource("CurveTexture_28fth")
 
 [sub_resource type="Gradient" id="Gradient_c0s20"]
