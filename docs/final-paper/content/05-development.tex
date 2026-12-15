@@ -500,3 +500,85 @@ movimento orgânico nas copas.
 	\end{subfigure}
 	\caption{Construção do material das árvores.}\label{fig:tree_materials}
 \end{figure}
+
+\subsection{Material dos Cristais}
+\label{sec:material_dos_cristais}
+
+Para dar aos cristais uma aparência facetada e reativa ao ângulo de observação sem
+recorrer a técnicas custosas de refração ou reflexão em tempo real, o material combina
+texturas tridimensionais, transformações de normais e realces especulares
+simplificados. Sua composição divide-se nos seguintes componentes:
+
+\begin{itemize}
+	\item \textbf{Textura Voronoi 3D:} para reproduzir o aspecto de fraturas e
+	faces internas, utiliza-se uma função de ruído Voronoi tridimensional. Esse algoritmo
+	distribui pontos de referência em uma grade espacial, aplica um deslocamento aleatório a
+	cada ponto e atribui a qualquer amostra no espaço o valor normalizado (entre $0$ e $1$)
+	associado ao ponto mais próximo. No material dos cristais, duas camadas Voronoi em
+	escalas distintas são sobrepostas para enriquecer os detalhes geométricos, e seus valores
+	são utilizados para interpolar duas tonalidades base.
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{voronoi_node}
+			\caption{Nó de uma textura Voronoi 2D.}\label{fig:voronoi:a}
+		\end{subfigure}
+		\begin{subfigure}{0.51\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{voronoi}
+			\caption{Aplicação da textura Voronoi 3D.}\label{fig:voronoi:b}
+		\end{subfigure}
+		\caption{Representações da textura Voronoi.}\label{fig:voronoi}
+	\end{figure}
+
+	\item \textbf{Variação cromática dependente da visão:} a fim de simular propriedades
+	ópticas características de superfícies cristalinas, a cor base é modulada por uma fração
+	da normal da superfície transformada sucessivamente pela matriz de modelo e pela matriz de
+	visão. A transformação pelo modelo orienta cada face no espaço tridimensional, enquanto a
+	projeção para o espaço de visão faz com que a coloração varie dinamicamente conforme o
+	ângulo em que a câmera observa o cristal.
+
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{color-variation-1}
+		\end{subfigure}
+		\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{color-variation-2}
+		\end{subfigure}
+		\caption{Variação cromática em diferentes ângulos de visão.}\label{fig:cromatic_variation}
+	\end{figure}
+
+	\item \textbf{Reflexos especulares facetados:} para gerar pontos de brilho intenso e
+	alto contraste, calcula-se o produto escalar entre o vetor de direção da câmera e a normal
+	da superfície, destacando regiões voltadas para o observador. A normal é modulada pela
+	própria textura Voronoi para fragmentar o brilho em múltiplas face, e um deslocamento
+	(\textit{offset}) é adicionado ao vetor de visão para evitar que o reflexo acompanhe a
+	câmera de modo excessivamente rígido.
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{dot_light}
+			\caption{Luz sem textura.}\label{fig:dot_light:a}
+		\end{subfigure}
+		\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{dot_light_textured}
+			\caption{Luz com textura.}\label{fig:dot_light:b}
+		\end{subfigure}
+		\caption{Impacto da textura na iluminação.}\label{fig:dot_light}
+	\end{figure}
+\end{itemize}
+
+Por fim, o parâmetro de metalicidade (\textit{metallic}) do material é elevado para intensificar o
+contraste entre as áreas sombreadas e os realces luminosos, consolidando o aspecto final do
+cristal no cenário.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{crystal_final}
+	\caption{Resultado final.}\label{fig:crystal_final}
+\end{figure}
