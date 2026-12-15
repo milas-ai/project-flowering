@@ -766,7 +766,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section1/Ground/Rock" unique_id=413244421]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section1/Ground/Rock/StaticBody3D" unique_id=594511340]
@@ -985,7 +985,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section2/Ground/Rock" unique_id=393524352]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section2/Ground/Rock/StaticBody3D" unique_id=1271064914]
@@ -1107,7 +1107,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock" unique_id=1227506307]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionMaze/Section3/Ground/Rock/StaticBody3D" unique_id=1418897745]
@@ -1270,10 +1270,13 @@ transform = Transform3D(0.8897482, 0, 0.45645148, 0, 1, 0, -0.45645148, 0, 0.889
 transform = Transform3D(0.8427109, 0, 0.53836626, 0, 1, 0, -0.53836626, 0, 0.8427109, 80.7032, 3.7274895, -34.736736)
 
 [node name="Tree19" parent="StageTerrain/SectionItem" unique_id=666467902 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(0.28409088, 0, -0.95879734, 0, 1, 0, 0.95879734, 0, 0.28409088, 53.552197, 3.7274895, -70.54057)
+transform = Transform3D(0.28409088, 0, -0.95879734, 0, 1, 0, 0.95879734, 0, 0.28409088, 38.78523, 8.094494, -71.43913)
+
+[node name="Tree28" parent="StageTerrain/SectionItem" unique_id=256849364 instance=ExtResource("23_ksfc1")]
+transform = Transform3D(0.28409088, 0, -0.95879734, 0, 1, 0, 0.95879734, 0, 0.28409088, 40.887157, 8.094494, -49.363754)
 
 [node name="Tree20" parent="StageTerrain/SectionItem" unique_id=817260665 instance=ExtResource("23_ksfc1")]
-transform = Transform3D(0.8427109, 0, 0.53836626, 0, 1, 0, -0.53836626, 0, 0.8427109, 57.609585, 3.7274895, -61.67454)
+transform = Transform3D(0.8427109, 0, 0.53836626, 0, 1, 0, -0.53836626, 0, 0.8427109, 42.32028, 8.094494, -61.68162)
 
 [node name="Tree21" parent="StageTerrain/SectionItem" unique_id=597448787 instance=ExtResource("23_ksfc1")]
 transform = Transform3D(-0.9530315, 0, -0.30287123, 0, 1, 0, 0.30287123, 0, -0.9530315, 15.062198, 3.7274895, -83.945045)
@@ -1802,7 +1805,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig" unique_id=532929243]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig/StaticBody3D" unique_id=1611945443]
@@ -1835,7 +1838,7 @@ mesh = SubResource("QuadMesh_abukt")
 navigation_mesh = SubResource("NavigationMesh_e2qcf")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig2" unique_id=678013050]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig2/StaticBody3D" unique_id=589336438]
@@ -1865,7 +1868,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig3" unique_id=1177856418]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig3/StaticBody3D" unique_id=882441534]
@@ -2140,7 +2143,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionDark/GroundBig4" unique_id=713865079]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionDark/GroundBig4/StaticBody3D" unique_id=1677644462]
@@ -2435,22 +2438,22 @@ transform = Transform3D(0.7358279, 0.11525901, 0.6672875, 0.042242736, 0.9756762
 transform = Transform3D(-0.9997513, 0, -0.022300866, 0, 1, 0, 0.022300866, 0, -0.9997513, -92.82131, -0.5222564, -29.60259)
 
 [node name="CrackedRock2" parent="StageTerrain/SectionDark" unique_id=812206673 instance=ExtResource("2_exfab")]
-transform = Transform3D(3.4928193, 0, -0.22786643, 0, 3.5002444, 0, 0.22786643, 0, 3.4928193, -147.59792, 16.368023, -67.11665)
+transform = Transform3D(1.9957575, 0, -0.13020031, 0, 2, 0, 0.13020031, 0, 1.9957575, -147.59792, 16.368023, -67.11665)
 
 [node name="CrackedRock3" parent="StageTerrain/SectionDark" unique_id=830746204 instance=ExtResource("2_exfab")]
-transform = Transform3D(2.6095383, 0, 2.332814, 0, 3.5002444, 0, -2.332814, 0, 2.6095383, -138.37833, 16.368023, -75.970436)
+transform = Transform3D(1.4910606, 0, 1.3329434, 0, 2, 0, -1.3329434, 0, 1.4910606, -138.37833, 16.368023, -75.970436)
 
 [node name="CrackedRock4" parent="StageTerrain/SectionDark" unique_id=943489689 instance=ExtResource("2_exfab")]
-transform = Transform3D(3.428759, 0, -0.70379424, 0, 3.5002449, 0, 0.70379424, 0, 3.428759, -138.258, 16.368023, -58.240364)
+transform = Transform3D(1.9591538, 0, -0.40213993, 0, 2, 0, 0.40213993, 0, 1.9591538, -138.258, 16.368023, -58.240364)
 
 [node name="CrackedRock6" parent="StageTerrain/SectionDark" unique_id=41438621 instance=ExtResource("2_exfab")]
-transform = Transform3D(1.1454444, 0.5012395, -3.2693167, -0.40414613, 3.4551034, 0.38812616, 3.2827332, 0.25046945, 1.1885461, -129.40868, 13.55446, -37.706345)
+transform = Transform3D(0.6544938, 0.28640252, -1.8680501, -0.23092447, 1.9742066, 0.22177087, 1.8757163, 0.14311543, 0.6791217, -129.40868, 13.55446, -37.706345)
 
 [node name="CrackedRock7" parent="StageTerrain/SectionDark" unique_id=791159260 instance=ExtResource("2_exfab")]
-transform = Transform3D(3.4610915, 0.5012395, -0.14601588, -0.5101507, 3.4551036, -0.23178075, 0.11094141, 0.25046948, 3.489509, -113.5758, 11.32644, -38.65664)
+transform = Transform3D(1.977628, 0.28640252, -0.08343177, -0.29149425, 1.9742067, -0.13243687, 0.06339066, 0.14311539, 1.9938655, -113.5758, 11.32644, -38.65664)
 
 [node name="CrackedRock5" parent="StageTerrain/SectionDark" unique_id=746246900 instance=ExtResource("2_exfab")]
-transform = Transform3D(3.3047686, 0, 1.1533511, 0, 3.5002449, 0, -1.1533511, 0, 3.3047686, -151.61946, 16.368023, -82.38023)
+transform = Transform3D(1.8883071, 0, 0.65901166, 0, 2, 0, -0.65901166, 0, 1.8883071, -151.61946, 16.368023, -82.38023)
 
 [node name="SectionFinal" type="Node3D" parent="StageTerrain" unique_id=1270367642]
 
@@ -2496,7 +2499,7 @@ material_override = SubResource("StandardMaterial3D_aadmc")
 mesh = ExtResource("2_jq4jy")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/TrunkArenaOutside" unique_id=506405251]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/TrunkArenaOutside/StaticBody3D" unique_id=1560201460]
@@ -2521,7 +2524,7 @@ visible = false
 mesh = SubResource("QuadMesh_abukt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StageTerrain/SectionFinal/GroundBig5" unique_id=278883361]
-collision_layer = 512
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StageTerrain/SectionFinal/GroundBig5/StaticBody3D" unique_id=1029133779]
@@ -2772,7 +2775,7 @@ transform = Transform3D(1.0000006, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0,
 shape = SubResource("BoxShape3D_2d1ua")
 
 [node name="CrackedRock" parent="StageTerrain/SectionFinal" unique_id=1771666435 instance=ExtResource("2_exfab")]
-transform = Transform3D(7.440784, 0, -0.48542586, 0, 7.4566016, 0, 0.48542586, 0, 7.440784, -152.22694, 9.197153, 54.254787)
+transform = Transform3D(3.4925756, 0, -0.22785053, 0, 3.5, 0, 0.22785053, 0, 3.4925756, -152.22694, 9.197153, 54.254787)
 
 [node name="EnemySpawnPoints" type="Node3D" parent="." unique_id=1507018028]
 
@@ -2830,7 +2833,7 @@ steady = true
 attack_range_increase = 0.8
 
 [node name="RolyPoly7" type="Marker3D" parent="EnemySpawnPoints" unique_id=1769871125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.53008, 4.904114, 88.63951)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.6348, 4.904114, 91.7099)
 script = ExtResource("8_x43os")
 attack_range_increase = 2.0
 
