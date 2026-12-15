@@ -358,6 +358,71 @@ No cenário, pode ser usado para acender tochas, dissipando névoa do ambiente o
 \section{Progressão e \textit{Level Design}}
 \label{sec:progressao_e_level_design}
 
+A organização das fases foi feita de modo a equilibrar exploração, resolução de quebra-cabeças e
+combate ao longo de uma progressão linear em seis etapas, introduzindo cada mecânica em um
+ambiente adequado ao seu aprendizado. Para sustentar o fluxo entre os estágios e manter uma fluidez
+durante o percurso, a estrutura de \textit{level design} usa mecanismos
+de controle de progresso, posicionamento de entidades e direcionamento imersivo.
+
+\subsection{Progresso}
+\label{sec:progresso}
+
+Durante a travessia das fases, o sistema utiliza pontos de controle (\textit{checkpoints})
+distribuídos estrategicamente antes de trechos de maior desafio. Quando o jogador cai pra fora do mapa,
+o personagem retorna ao último ponto ativado, preservando o
+ritmo da experiência sem exigir o reinício integral da fase. Quando o jogador é derrotado, ele é
+enviado de volta ao ínicio da fase, servindo como punição e fator de dificuldade. De modo complementar, os
+inimigos são associados a pontos de surgimento (\textit{spawnpoints}) que definem suas
+posições iniciais e orientam o reestabelecimento dos encontros quando a fase é reiniciada.
+
+Entre sessões de jogo, a persistência ocorre apenas por fase: ao salvar e encerrar a
+partida, o progresso registrado corresponde ao estágio atual, fazendo com que o carregamento
+retome a jornada a partir do início daquela fase. Essa decisão simplifica o gerenciamento de
+estado das entidades e quebra-cabeças internos de cada ambiente, mantendo o foco da
+progressão na conclusão de cada etapa. Já a passagem entre diferentes ambientes é demarcada
+por vinhetas de transição desenvolvidas para suavizar a troca de cena e reforçar a continuidade narrativa
+do deslocamento pelo mundo.
+
+\subsection{Decisões de \textit{Design}}
+\label{sec:decisoes_de_design}
+
+Para conduzir o jogador sem depender de elementos invasivos, as fases possuem
+mecanismos de sinalização integrada ao cenário --- com o exemplo das placas indicativas (Figura \ref{fig:signs}) --- e na variação
+estrutural dos espaços entre percursos abertos, corredores ramificados, trechos de
+visibilidade reduzida, áreas com quebra-cabeças de interação e arenas fechadas.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{sign-sign}
+		\caption{Placa de sinalização.}\label{fig:signs:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{tutorial-sign}
+		\caption{Placa de tutorial.}\label{fig:signs:b}
+	\end{subfigure}
+	\caption{Elementos que se fundem ao cenário servem de guia para o jogador.}\label{fig:signs}
+\end{figure}
+
+O retorno ao vilarejo no encerramento da aventura também cumpre um papel específico de
+\textit{level design} e ambientação: reutiliza-se o espaço inicial com alterações visuais
+que evidenciam a restauração da primavera, oferecendo um contraste direto com o estado
+inicial da vila e reforçando a percepção de progressão ao fim da jornada.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{prologue}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{epilogue}
+	\end{subfigure}
+	\caption{O impacto da primavera no vilarejo.}\label{fig:spring}
+\end{figure}
 
 \section{Recursos Visuais e \textit{Shaders}}
 \label{sec:recursos_visuais_e_shaders}
