@@ -205,7 +205,7 @@ shader_parameter/waves_noise = SubResource("NoiseTexture2D_o5tcc")
 
 [node name="Forest" type="Node3D" unique_id=138948264]
 script = ExtResource("1_mfo1r")
-player_items_on_spawn = 3
+player_items_on_spawn = 2
 metadata/_custom_type_script = "uid://duu016e02tjwd"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278497640]
@@ -2952,7 +2952,7 @@ shape = SubResource("BoxShape3D_gn4dx")
 [node name="Markers" type="Node3D" parent="." unique_id=520459582]
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.9957448, 0, 0.092152566, 0, 1, 0, -0.092152566, 0, 0.9957448, -71.47595, 24.279663, 133.99776)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.61246, 4.2704964, 255.1065)
 
 [node name="CameraPosition" type="Marker3D" parent="Markers" unique_id=1209438398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.71918, 0, 53.4936)
