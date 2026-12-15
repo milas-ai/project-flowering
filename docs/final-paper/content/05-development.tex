@@ -36,6 +36,11 @@ assume o valor 4 e a renderização interna do mundo é reduzida
 proporcionalmente (de $1600 \times 1200$ para $400 \times 300$ na resolução base), sendo
 reescalonada para a tela com aspecto pixelado.
 
+Esse reescalonamento é feito com o filtro \textit{nearest} (vizinho mais próximo), que
+preserva a definição marcada dos blocos de \textit{pixel}, tendo em vista que a filtragem
+\textit{linear} interpola valores entre \textit{pixels} vizinhos e suaviza a imagem,
+produzindo um efeito de borrão (\textit{blur}) que comprometeria a estética pixelada.
+
 O segundo \textit{subviewport} é dedicado a elementos auxiliares de HUD que
 aparecem na cena --- como indicadores flutuantes sobre itens interativos
 (por exemplo, quando o jogador se aproxima do item \textbf{Tampa} para coletá-lo,
