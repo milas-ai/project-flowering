@@ -92,6 +92,8 @@ size = Vector3(10, 10, 10)
 [node name="BossArena" type="Node3D" unique_id=2049005284]
 script = ExtResource("1_g1u56")
 player_items_on_spawn = 3
+camera_rotation = 3.9269908169872414
+player_rotation = Vector3(0, 0, -0.1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=84437712]
 environment = SubResource("Environment_g1u56")

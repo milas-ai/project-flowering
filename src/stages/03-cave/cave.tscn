@@ -128,6 +128,7 @@ rings = 0
 script = ExtResource("1_2sot5")
 player_items_on_spawn = 1
 turntable_camera_size = 105
+player_rotation = Vector3(-0.1, 0, -0.1)
 metadata/_custom_type_script = "uid://duu016e02tjwd"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278497640]

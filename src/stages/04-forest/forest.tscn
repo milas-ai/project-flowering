@@ -220,6 +220,7 @@ shader_parameter/waves_noise = SubResource("NoiseTexture2D_o5tcc")
 [node name="Forest" type="Node3D" unique_id=138948264]
 script = ExtResource("1_mfo1r")
 player_items_on_spawn = 2
+player_rotation = Vector3(-0.1, 0, -0.1)
 metadata/_custom_type_script = "uid://duu016e02tjwd"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278497640]
