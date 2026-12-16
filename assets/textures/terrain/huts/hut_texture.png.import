@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2v751dp6snl2"
 path.s3tc="res://.godot/imported/hut_texture.png-b9e1f02cefbbcde79c8d853443ff245f.s3tc.ctex"
+path.etc2="res://.godot/imported/hut_texture.png-b9e1f02cefbbcde79c8d853443ff245f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/huts/hut_texture.png"
-dest_files=["res://.godot/imported/hut_texture.png-b9e1f02cefbbcde79c8d853443ff245f.s3tc.ctex"]
+dest_files=["res://.godot/imported/hut_texture.png-b9e1f02cefbbcde79c8d853443ff245f.s3tc.ctex", "res://.godot/imported/hut_texture.png-b9e1f02cefbbcde79c8d853443ff245f.etc2.ctex"]
 
 [params]
 

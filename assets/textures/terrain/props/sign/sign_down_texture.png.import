@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://2sw73n8nt0p6"
 path.s3tc="res://.godot/imported/sign_down_texture.png-0a218b0110fa7b6299d99345f82e5909.s3tc.ctex"
+path.etc2="res://.godot/imported/sign_down_texture.png-0a218b0110fa7b6299d99345f82e5909.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/props/sign/sign_down_texture.png"
-dest_files=["res://.godot/imported/sign_down_texture.png-0a218b0110fa7b6299d99345f82e5909.s3tc.ctex"]
+dest_files=["res://.godot/imported/sign_down_texture.png-0a218b0110fa7b6299d99345f82e5909.s3tc.ctex", "res://.godot/imported/sign_down_texture.png-0a218b0110fa7b6299d99345f82e5909.etc2.ctex"]
 
 [params]
 

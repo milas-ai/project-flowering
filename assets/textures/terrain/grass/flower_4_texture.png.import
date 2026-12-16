@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://62o247gphy7m"
 path.s3tc="res://.godot/imported/flower_4_texture.png-e43c1b546bd6a06a1d01b1b69a8b96b3.s3tc.ctex"
+path.etc2="res://.godot/imported/flower_4_texture.png-e43c1b546bd6a06a1d01b1b69a8b96b3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/grass/flower_4_texture.png"
-dest_files=["res://.godot/imported/flower_4_texture.png-e43c1b546bd6a06a1d01b1b69a8b96b3.s3tc.ctex"]
+dest_files=["res://.godot/imported/flower_4_texture.png-e43c1b546bd6a06a1d01b1b69a8b96b3.s3tc.ctex", "res://.godot/imported/flower_4_texture.png-e43c1b546bd6a06a1d01b1b69a8b96b3.etc2.ctex"]
 
 [params]
 
