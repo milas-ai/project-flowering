@@ -66,3 +66,6 @@ metadata/_custom_type_script = "uid://cqfrn4tljnset"
 [node name="StateBossDead" type="Node" parent="StateMachine" unique_id=1946486279]
 script = ExtResource("6_4ixus")
 metadata/_custom_type_script = "uid://pwtkerakpwwx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=867685714]
+root_node = NodePath("../CharacterModel")

@@ -12,7 +12,7 @@ const WAVE_COOLDOWN: float = 5.0
 var _wave_on_cooldown: bool = false
 
 @onready var _model: Node3D = $Model
-@onready var _animation_player: AnimationPlayer = $Model/AnimationPlayer
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _main_game: MainGame = $/root/MainGame
 
 

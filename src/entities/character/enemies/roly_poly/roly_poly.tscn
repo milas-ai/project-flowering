@@ -87,6 +87,9 @@ metadata/_custom_type_script = "uid://c34847w1pv5fd"
 script = ExtResource("9_meg4s")
 metadata/_custom_type_script = "uid://brw1jfe5clsvm"
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=587770084]
+root_node = NodePath("../CharacterModel")
+
 [connection signal="body_entered" from="NearSight" to="." method="_on_near_sight_body_entered"]
 [connection signal="body_exited" from="NearSight" to="." method="_on_near_sight_body_exited"]
 [connection signal="body_entered" from="FarSight" to="." method="_on_far_sight_body_entered"]

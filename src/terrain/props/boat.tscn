@@ -31,3 +31,6 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InvisibleWall" unique_id=1853309085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23706055, -1.0813408)
 shape = SubResource("BoxShape3D_nhhn2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=170194809]
+root_node = NodePath("../Model")

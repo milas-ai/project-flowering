@@ -20,4 +20,7 @@ collision_mask = 9
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StompArea3D" unique_id=1753619586]
 shape = SubResource("CylinderShape3D_nhhn2")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=707732962]
+root_node = NodePath("../Model")
+
 [connection signal="body_entered" from="StompArea3D" to="." method="_on_stomp_area_3d_body_entered"]

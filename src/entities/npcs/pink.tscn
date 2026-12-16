@@ -43,5 +43,8 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 shape = SubResource("SphereShape3D_mcanb")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=891536832]
+root_node = NodePath("../Model")
+
 [connection signal="body_entered" from="WaveArea" to="." method="_on_wave_area_body_entered"]
 [connection signal="interacted" from="DialogArea" to="." method="_on_dialog_area_interacted"]
