@@ -9,6 +9,12 @@
 [ext_resource type="Script" uid="uid://cte7ggrq7jija" path="res://src/entities/character/enemies/enemy_components/state_enemy_stunned.gd" id="7_tbead"]
 [ext_resource type="Script" uid="uid://c34847w1pv5fd" path="res://src/entities/character/enemies/enemy_components/state_enemy_hurt.gd" id="8_id7qc"]
 [ext_resource type="Script" uid="uid://brw1jfe5clsvm" path="res://src/entities/character/enemies/enemy_components/state_enemy_dead.gd" id="9_meg4s"]
+[ext_resource type="Animation" uid="uid://b8wfe3okoiod2" path="res://assets/animations/enemies/roly_poly/roly_poly_reset.res" id="10_0sl7k"]
+[ext_resource type="Animation" uid="uid://bgrleoda6wau8" path="res://assets/animations/enemies/roly_poly/roly_poly_attack.res" id="11_irejq"]
+[ext_resource type="Animation" uid="uid://c4eqgqn65wo7f" path="res://assets/animations/enemies/roly_poly/roly_poly_dead.res" id="12_nc5k0"]
+[ext_resource type="Animation" uid="uid://dh2aejkxcjyrb" path="res://assets/animations/enemies/roly_poly/roly_poly_idle.res" id="13_fud20"]
+[ext_resource type="Animation" uid="uid://c0oui4rldmjrl" path="res://assets/animations/enemies/roly_poly/roly_poly_roll.res" id="14_mbuu3"]
+[ext_resource type="Animation" uid="uid://6orwgn3vb1oy" path="res://assets/animations/enemies/roly_poly/roly_poly_walk.res" id="15_822g7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0wksd"]
 radius = 0.45
@@ -21,6 +27,16 @@ radius = 6.445405
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ay5lc"]
 radius = 10.538638
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3tiry"]
+_data = {
+&"RESET": ExtResource("10_0sl7k"),
+&"attack": ExtResource("11_irejq"),
+&"die": ExtResource("12_nc5k0"),
+&"idle": ExtResource("13_fud20"),
+&"roll": ExtResource("14_mbuu3"),
+&"walk": ExtResource("15_822g7")
+}
 
 [node name="RolyPoly" type="CharacterBody3D" unique_id=386571338]
 collision_layer = 4
@@ -89,6 +105,7 @@ metadata/_custom_type_script = "uid://brw1jfe5clsvm"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=587770084]
 root_node = NodePath("../CharacterModel")
+libraries/ = SubResource("AnimationLibrary_3tiry")
 
 [connection signal="body_entered" from="NearSight" to="." method="_on_near_sight_body_entered"]
 [connection signal="body_exited" from="NearSight" to="." method="_on_near_sight_body_exited"]

@@ -10,6 +10,12 @@
 [ext_resource type="Script" uid="uid://y66w2o3cq0xj" path="res://src/entities/character/character_components/hurtbox_component_3D.gd" id="8_bcgaa"]
 [ext_resource type="Script" uid="uid://c34847w1pv5fd" path="res://src/entities/character/enemies/enemy_components/state_enemy_hurt.gd" id="9_7pgu2"]
 [ext_resource type="Script" uid="uid://brw1jfe5clsvm" path="res://src/entities/character/enemies/enemy_components/state_enemy_dead.gd" id="10_acf8w"]
+[ext_resource type="Animation" uid="uid://d0psp1x8ne4fl" path="res://assets/animations/enemies/ant/ant_reset.res" id="11_ur075"]
+[ext_resource type="Animation" uid="uid://bay7orr2swulj" path="res://assets/animations/enemies/ant/ant_attack.res" id="12_qasw4"]
+[ext_resource type="Animation" uid="uid://yee5tfan045n" path="res://assets/animations/enemies/ant/ant_dead.res" id="13_k5uxk"]
+[ext_resource type="Animation" uid="uid://b00qseno4n8pr" path="res://assets/animations/enemies/ant/ant_hurt.res" id="14_vray4"]
+[ext_resource type="Animation" uid="uid://djf3t6qju8qw6" path="res://assets/animations/enemies/ant/ant_idle.res" id="15_hd2pm"]
+[ext_resource type="Animation" uid="uid://s721lvpjf7u1" path="res://assets/animations/enemies/ant/ant_walk.res" id="16_ri05j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mtr0v"]
 radius = 0.5209961
@@ -27,6 +33,16 @@ radius = 1.800293
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nhhn2"]
 size = Vector3(1, 0.97740173, 1.7469482)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mw110"]
+_data = {
+&"RESET": ExtResource("11_ur075"),
+&"attack": ExtResource("12_qasw4"),
+&"die": ExtResource("13_k5uxk"),
+&"hurt": ExtResource("14_vray4"),
+&"idle": ExtResource("15_hd2pm"),
+&"walk": ExtResource("16_ri05j")
+}
 
 [node name="Ant" type="CharacterBody3D" unique_id=386571338]
 collision_layer = 4
@@ -102,6 +118,7 @@ metadata/_custom_type_script = "uid://brw1jfe5clsvm"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=704133063]
 root_node = NodePath("../CharacterModel")
+libraries/ = SubResource("AnimationLibrary_mw110")
 
 [connection signal="body_entered" from="NearSight" to="." method="_on_near_sight_body_entered"]
 [connection signal="body_exited" from="NearSight" to="." method="_on_near_sight_body_exited"]
