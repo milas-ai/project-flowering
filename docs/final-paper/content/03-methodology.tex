@@ -64,7 +64,7 @@ recebe apenas códigos completos e funcionais.
 \label{sec:desenvolvimento}
 
 Para o fluxo de desenvolvimento foi aplicado o método ágil \textit{Kanban}, onde
-cada tarefa foi separada em \textbf{Planejado}, \textbf{Desenvolvimento}, \textbf{Testes}, \textbf{Completo}.
+cada tarefa foi separada em \textbf{Planejado}, \textbf{Desenvolvimento}, \textbf{Testes}, \textbf{Completo} (Figura \ref{fig:obsidian:a}).
 Quando no estado \textbf{Completo} a tarefa era avaliada por outro integrante para uma
 segunda opinião e só depois de ser aceita na branch main que era removida da
 lista de tarefas. As tarefas eram definidas em reuniões online esporádicas,
@@ -76,7 +76,7 @@ de \textit{pair programming} ou \textit{brainstorm}.
 	\centering
 	\begin{subfigure}{\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{obsidian}
+		\includegraphics[width=0.82\textwidth]{obsidian}
 		\caption{Aplicação do \textit{Kanban}.}\label{fig:obsidian:a}
 	\end{subfigure}
 	\caption{Templates criados pelo grupo para o software Obsidian (\cite{obsidian}).}\label{fig:obsidian}
@@ -86,7 +86,7 @@ Para manter esse controle foi utilizado o \textit{software} Obsidian, uma ferram
 organização e anotação de projetos. Foram criados dois templates neste \textit{software}:
 \textbf{Devlogs} e \textbf{Tasks}. Os \textbf{Devlogs} contêm anotações rápidas sobre o que foi feito, quando
 e por quem, referências utilizadas como tutoriais, documentações e artigos, e a
-opção de atrelar uma \textbf{Task} (tarefa) ao \textit{devlog} daquele dia. Cada \textbf{Task} contém uma
+opção de atrelar uma \textbf{Task} (tarefa) ao \textit{devlog} daquele dia (Figura \ref{fig:obsidian:b}). Cada \textbf{Task} contém uma
 descrição simples e concisa que pode ser subdividida em várias etapas que compõem a
 tarefa. Cada tarefa pode ser atribuída a uma ou mais pessoas.
 
@@ -95,7 +95,7 @@ tarefa. Cada tarefa pode ser atribuída a uma ou mais pessoas.
 	\centering
 	\begin{subfigure}{\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{devlog}
+		\includegraphics[width=0.82\textwidth]{devlog}
 		\caption{Exemplo de \textit{devlog}.}\label{fig:obsidian:b}
 	\end{subfigure}
 	\caption[]{Templates criados pelo grupo para o software Obsidian (\cite{obsidian}) (conclusão).}
@@ -148,23 +148,23 @@ alocar cada \textit{software} à sua respectiva especialidade técnica dentro da
 \textit{low-poly} pixelizada.
 
 O Blender foi empregado na construção de geometrias mais complexas,
-modelagem orgânica e ajustes estruturais avançados de malhas poligonais. Em
+modelagem orgânica e ajustes estruturais avançados de malhas poligonais, como mostrado na Figura \ref{fig:modeling:b}. Em
 contrapartida, o \mbox{Blockbench} foi adotado como a principal ferramenta para a
 criação dos modelos low-poly baseados em formas simples e
-modelagem modular. O Blockbench destaca-se por sua compatibilidade nativa
+modelagem modular (Figura \ref{fig:modeling:a}). O Blockbench destaca-se por sua compatibilidade nativa
 com a estética estilizada de baixa poligonia e alinhamento de \textit{pixel art},
 facilitando o mapeamento de texturas por pixel (\textit{texture
 mapping}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.77\textwidth}
+	\begin{subfigure}{0.69\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{block-beetle-model}
 		\caption{Modelagem em Blockbench.}\label{fig:modeling:a}
 	\end{subfigure}
 	\par\medskip
-	\begin{subfigure}{0.77\textwidth}
+	\begin{subfigure}{0.69\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{blender-model}
 		\caption{Modelagem em Blender.}\label{fig:modeling:b}
@@ -181,20 +181,20 @@ os personagens se moverem.
 
 O fluxo de animação consistiu na definição de sequências baseadas em
 \textit{keyframes} (quadros-chave) para transições de estados, tais como locomoção,
-deslize (\textit{slide}), ataque e morte. Como o estilo visual prioriza a legibilidade de
+deslize (\textit{slide}), ataque e morte (Figura \ref{fig:animation}). Como o estilo visual prioriza a legibilidade de
 silhuetas e o dinamismo \textit{fast-paced}, as animações foram projetadas com
 quadros de antecipação e recuperação curtos, assegurando que o \textit{feedback}
 visual acompanhasse a resposta imediata dos comandos do jogador.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.8\textwidth}
+	\begin{subfigure}{0.7\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{block-ant-anim}
 		\caption{Animação em Blockbench.}\label{fig:animation:a}
 	\end{subfigure}
 	\par\bigskip
-	\begin{subfigure}{0.8\textwidth}
+	\begin{subfigure}{0.7\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{blender-anim}
 		\caption{Animação em Blender.}\label{fig:animation:b}
@@ -230,7 +230,7 @@ adotou uma abordagem híbrida, fazendo uso tanto da \textit{Godot Shading Langua
 	programas de \textit{shaders} que interagem diretamente com a GPU do computador. Foram empregados
 	em rotinas que demandam alto desempenho computacional e controle matemático preciso a nível de
 	vértices e fragmentos.
-	\item[\textit{Visual Shaders:}] Construídos através de uma interface baseada em grafos de nós,
+	\item[\textit{Visual Shaders:}] Construídos através de uma interface baseada em grafos de nós --- como mostrado na Figura \ref{fig:visual_shaders} ---,
 	foram utilizados para a prototipagem e composição modular de materiais, além de tarefas
 	que demandam menos esforço computacional.
 \end{description}
