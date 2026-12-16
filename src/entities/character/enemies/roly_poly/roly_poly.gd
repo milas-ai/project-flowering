@@ -33,6 +33,9 @@ func attack_player() -> void:
 
 
 func apply_stun() -> void:
+	if _state_machine.current_state_name == "StateEnemyDead":
+		return
+	
 	animation_player.play("roll")
 	_state_machine.transition_to("StateEnemyStunned")
 	var tween := create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)

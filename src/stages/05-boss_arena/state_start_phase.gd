@@ -3,7 +3,7 @@ extends State
 
 
 func enter() -> void:
-	body.player.rotation.y = PI
+	pass
 
 
 func update(_delta: float) -> void:
