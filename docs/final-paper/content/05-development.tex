@@ -591,6 +591,9 @@ movimento orgânico nas copas.
 \subsection{Material dos Cristais}
 \label{sec:material_dos_cristais}
 
+Como mencionado na Seção \ref{sec:mecanicas} durante a descrição da tesoura, os cristais aparecem nas áreas
+da caverna como objetos empurráveis em quebra-cabeças, mas também servem como elementos decorativos, recebendo
+um destaque visual.
 Para dar aos cristais uma aparência facetada e reativa ao ângulo de observação sem
 recorrer a técnicas custosas de refração ou reflexão em tempo real, o material combina
 texturas tridimensionais, transformações de normais e realces especulares
@@ -642,8 +645,8 @@ simplificados. Sua composição divide-se nos seguintes componentes:
 	\item \textbf{Reflexos especulares facetados:} para gerar pontos de brilho intenso e
 	alto contraste, calcula-se o produto escalar entre o vetor de direção da câmera e a normal
 	da superfície, destacando regiões voltadas para o observador. A normal é modulada pela
-	própria textura Voronoi para fragmentar o brilho em múltiplas face, e um deslocamento
-	(\textit{offset}) é adicionado ao vetor de visão para evitar que o reflexo acompanhe a
+	própria textura Voronoi para fragmentar o brilho em múltiplas faces, e um deslocamento
+	é adicionado ao vetor de visão para evitar que o reflexo acompanhe a
 	câmera de modo excessivamente rígido.
 	\begin{figure}[H]
 		\centering
