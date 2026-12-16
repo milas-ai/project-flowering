@@ -736,3 +736,33 @@ realiza-se um teste de profundidade manual no próprio \textit{shader}
 	\end{subfigure}
 	\caption{Correção da ordem de renderização.}\label{fig:godray_depth_test}
 \end{figure}
+
+\subsection{Água}
+\label{sec:agua}
+
+A superfície da água é construída a partir da sobreposição de duas camadas de
+\textit{Perlin noise} --- uma função de ruído de gradiente que produz variações
+contínuas e orgânicas no espaço --- em escalas distintas. Cada camada desloca-se segundo uma
+direção linear comum combinada a oscilações senoidais em diferentes velocidades,
+gerando movimento contínuo e não repetitivo.
+
+Os valores resultantes de ruído, normalizados no intervalo $[0, 1]$, controlam a
+interpolação entre duas cores de entrada. Esse processo produz inicialmente uma
+transição suave com múltiplos tons intermediários, e em seguida, aplica-se a
+posterização para restringir o resultado a três tons distintos, alinhados à
+estética minimalista do jogo (Figura \ref{fig:water}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.42\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{water_in_editor}
+		\caption{Visualização do material da água no editor.}\label{fig:water:editor}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{water_in_game}
+		\caption{Aspecto final da água em execução no jogo.}\label{fig:water:game}
+	\end{subfigure}
+	\caption{Construção do visual estilizado na água.}\label{fig:water}
+\end{figure}
