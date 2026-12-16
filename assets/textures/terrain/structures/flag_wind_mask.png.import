@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhfqkorl3iea"
 path.s3tc="res://.godot/imported/flag_wind_mask.png-e7e4212ed819498dc8ffb4476ed6d430.s3tc.ctex"
+path.etc2="res://.godot/imported/flag_wind_mask.png-e7e4212ed819498dc8ffb4476ed6d430.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/structures/flag_wind_mask.png"
-dest_files=["res://.godot/imported/flag_wind_mask.png-e7e4212ed819498dc8ffb4476ed6d430.s3tc.ctex"]
+dest_files=["res://.godot/imported/flag_wind_mask.png-e7e4212ed819498dc8ffb4476ed6d430.s3tc.ctex", "res://.godot/imported/flag_wind_mask.png-e7e4212ed819498dc8ffb4476ed6d430.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkkfhwlpfhf75"
 path.s3tc="res://.godot/imported/grass_blade_texture.png-120c3ad5b4191308a29f75ae02500295.s3tc.ctex"
+path.etc2="res://.godot/imported/grass_blade_texture.png-120c3ad5b4191308a29f75ae02500295.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/grass/grass_blade_texture.png"
-dest_files=["res://.godot/imported/grass_blade_texture.png-120c3ad5b4191308a29f75ae02500295.s3tc.ctex"]
+dest_files=["res://.godot/imported/grass_blade_texture.png-120c3ad5b4191308a29f75ae02500295.s3tc.ctex", "res://.godot/imported/grass_blade_texture.png-120c3ad5b4191308a29f75ae02500295.etc2.ctex"]
 
 [params]
 

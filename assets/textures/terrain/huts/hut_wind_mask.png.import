@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boqic4b5kdtpi"
 path.s3tc="res://.godot/imported/hut_wind_mask.png-fb39a717200224b3e1e6380c40a0ffba.s3tc.ctex"
+path.etc2="res://.godot/imported/hut_wind_mask.png-fb39a717200224b3e1e6380c40a0ffba.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/huts/hut_wind_mask.png"
-dest_files=["res://.godot/imported/hut_wind_mask.png-fb39a717200224b3e1e6380c40a0ffba.s3tc.ctex"]
+dest_files=["res://.godot/imported/hut_wind_mask.png-fb39a717200224b3e1e6380c40a0ffba.s3tc.ctex", "res://.godot/imported/hut_wind_mask.png-fb39a717200224b3e1e6380c40a0ffba.etc2.ctex"]
 
 [params]
 

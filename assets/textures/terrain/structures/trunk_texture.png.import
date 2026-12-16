@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dewiffjv7crhx"
 path.s3tc="res://.godot/imported/trunk_texture.png-73273e0a496f622a5a88b4255ed4d832.s3tc.ctex"
+path.etc2="res://.godot/imported/trunk_texture.png-73273e0a496f622a5a88b4255ed4d832.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/structures/trunk_texture.png"
-dest_files=["res://.godot/imported/trunk_texture.png-73273e0a496f622a5a88b4255ed4d832.s3tc.ctex"]
+dest_files=["res://.godot/imported/trunk_texture.png-73273e0a496f622a5a88b4255ed4d832.s3tc.ctex", "res://.godot/imported/trunk_texture.png-73273e0a496f622a5a88b4255ed4d832.etc2.ctex"]
 
 [params]
 

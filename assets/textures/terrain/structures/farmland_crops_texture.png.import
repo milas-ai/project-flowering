@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ggit6jkh2gui"
 path.s3tc="res://.godot/imported/farmland_crops_texture.png-a39a6378b84ae63cdb51e93e2c9899dd.s3tc.ctex"
+path.etc2="res://.godot/imported/farmland_crops_texture.png-a39a6378b84ae63cdb51e93e2c9899dd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terrain/structures/farmland_crops_texture.png"
-dest_files=["res://.godot/imported/farmland_crops_texture.png-a39a6378b84ae63cdb51e93e2c9899dd.s3tc.ctex"]
+dest_files=["res://.godot/imported/farmland_crops_texture.png-a39a6378b84ae63cdb51e93e2c9899dd.s3tc.ctex", "res://.godot/imported/farmland_crops_texture.png-a39a6378b84ae63cdb51e93e2c9899dd.etc2.ctex"]
 
 [params]
 
