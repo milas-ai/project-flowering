@@ -3,7 +3,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play("Idle")
+	body.animation_player.play("idle")
 
 
 func update(delta: float) -> void:

@@ -8,7 +8,7 @@ var _sudden_stop: bool
 
 
 func enter() -> void:
-	body.animation_player.play("Slide")
+	body.animation_player.play("slide")
 	
 	_current_speed = max(BaseStat.PLAYER.SLIDE_SPEED, body.horizontal_velocity.length())
 	_exit_slide = false

@@ -6,7 +6,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play("Poke")
+	body.animation_player.play("push")
 	_ray_cast.enabled = true
 	_ray_cast.force_raycast_update()
 

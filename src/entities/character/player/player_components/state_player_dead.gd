@@ -3,7 +3,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play("Die")
+	body.animation_player.play("die")
 	get_tree().create_timer(2.0).timeout.connect(
 			func() -> void:
 				var position: Vector3 = body.global_position + Vector3(0, 0.5, 0)
