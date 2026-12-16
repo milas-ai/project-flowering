@@ -17,7 +17,7 @@ var _wave_on_cooldown: bool = false
 
 
 func _ready() -> void:
-	_animation_player.play("Idle")
+	_animation_player.play("idle")
 
 
 func _on_wave_area_body_entered(player: Node) -> void:
@@ -25,8 +25,8 @@ func _on_wave_area_body_entered(player: Node) -> void:
 		_wave_on_cooldown = true
 		_model.look_at(player.global_transform.origin, Vector3.UP, use_model_front)
 		_model.rotation.x = 0.0
-		_animation_player.play("Wave")
-		_animation_player.queue("Idle")
+		_animation_player.play("wave")
+		_animation_player.queue("idle")
 		get_tree().create_timer(WAVE_COOLDOWN).timeout.connect(
 				func(): _wave_on_cooldown = false)
 

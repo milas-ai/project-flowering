@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://v5ufhupi8wd" path="res://src/entities/npcs/npc.gd" id="1_saqhp"]
 [ext_resource type="PackedScene" uid="uid://bjx13wnaxjks7" path="res://assets/models/npcs/npc_1.glb" id="2_7u5ah"]
 [ext_resource type="Script" uid="uid://d0px6yj7h1qdt" path="res://src/stages/util/interactable_area.gd" id="3_an3ot"]
+[ext_resource type="Animation" uid="uid://uq2bhgmpihtp" path="res://assets/animations/npcs/npc_1_idle.res" id="4_842y4"]
+[ext_resource type="Animation" uid="uid://d07cl6j4m0irk" path="res://assets/animations/npcs/npc_1_wave.res" id="5_4n88a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nhhn2"]
 radius = 0.4633789
@@ -13,6 +15,12 @@ radius = 5.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5w73n"]
 radius = 3.5
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1y3kv"]
+_data = {
+&"idle": ExtResource("4_842y4"),
+&"wave": ExtResource("5_4n88a")
+}
 
 [node name="Orange" type="StaticBody3D" unique_id=982502636]
 collision_layer = 16
@@ -46,6 +54,7 @@ shape = SubResource("SphereShape3D_5w73n")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1444378730]
 root_node = NodePath("../Model")
+libraries/ = SubResource("AnimationLibrary_1y3kv")
 
 [connection signal="body_entered" from="WaveArea" to="." method="_on_wave_area_body_entered"]
 [connection signal="interacted" from="DialogArea" to="." method="_on_dialog_area_interacted"]
