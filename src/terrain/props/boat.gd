@@ -6,7 +6,7 @@ extends Node3D
 
 
 func _ready() -> void:
-	dock()
+	_animation_player.play("RESET")
 
 
 func row() -> void:
