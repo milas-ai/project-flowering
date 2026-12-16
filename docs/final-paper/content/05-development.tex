@@ -437,6 +437,7 @@ inicial da vila e reforçando a percepção de progressão ao fim da jornada, co
 
 \begin{figure}[H]
 	\centering
+	\captionsetup{justification=centering}
 	\begin{subfigure}{0.48\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{prologue}
@@ -447,7 +448,7 @@ inicial da vila e reforçando a percepção de progressão ao fim da jornada, co
 		\includegraphics[width=\textwidth]{epilogue}
 		\caption{Epílogo.}\label{fig:spring:b}
 	\end{subfigure}
-	\caption{Com o retorno da primavera no vilarejo é possível ver flores no chão, brotos nascendo na horta e colorações mais vivas.}\label{fig:spring}
+	\caption{Com o retorno da primavera no vilarejo é possível ver flores no chão, \\ brotos nascendo na horta e colorações mais vivas.}\label{fig:spring}
 \end{figure}
 
 \section{Recursos Visuais e \textit{Shaders}}
@@ -468,108 +469,118 @@ permaneçam visualmente integradas ao terreno e se destaquem sobretudo nas trans
 tons ou ao longo das bordas das plataformas. A construção desse efeito divide-se em duas etapas:
 espalhamento geométrico e renderização em lote via \textit{shader}.
 
-\begin{description}
-	\item[Espalhamento] As superfícies de grama constituem malhas distintas da base das plataformas. Para
-	distribuir as lâminas, define-se uma densidade proporcional ao número de faces da malha e,
-	para cada instância, sorteia-se uma face aleatória, calculando-se pesos aleatórios normalizados
-	para seus vértices a fim de interpolar a posição final. Embora a
-	\textit{engine} disponha de ferramentas nativas similares para distribuição em superfície, a abordagem
-	própria adotada favorece naturalmente as bordas das plataformas: como essas regiões possuem faces
-	menores e o sorteio ocorre de maneira uniforme entre as faces, há maior concentração de
-	lâminas justamente nos contornos onde a silhueta da grama fica mais visível.
-	\item[Renderização e \textit{Shader} de Grama] Para evitar o custo de desenhar milhares de lâminas individualmente e reduzir gargalos de
-	comunicação entre CPU e GPU, todas as instâncias de uma mesma plataforma são agrupadas em um
-	único lote de renderização (\textit{instanced rendering}) com material compartilhado, sendo
-	processadas em uma única chamada de desenho (\textit{draw call}). O comportamento visual das
-	lâminas é controlado por um \textit{shader} composto pelas seguintes etapas:
 
-	\begin{itemize}
-		\item \textbf{Orientação para a câmera (\textit{billboarding}):} cada lâmina consiste em um
-		plano bidimensional ancorado na base inferior e orientado dinamicamente em direção à câmera
-		por meio de transformações matriciais (Figura \ref{fig:billboarding}). Como a silhueta se integra ao fundo, a rotação
-		contínua permanece imperceptível ao jogador, eliminando problemas de visualização lateral
-		comuns em vegetação plana.
+\subsubsection*{Espalhamento}
+As superfícies de grama constituem malhas distintas da base das plataformas. Para
+distribuir as lâminas, define-se uma densidade proporcional ao número de faces da malha e,
+para cada instância, sorteia-se uma face aleatória, calculando-se pesos aleatórios normalizados
+para seus vértices a fim de interpolar a posição final. Embora a
+\textit{engine} disponha de ferramentas nativas similares para distribuição em superfície, a abordagem
+própria adotada favorece naturalmente as bordas das plataformas: como essas regiões possuem faces
+menores e o sorteio ocorre de maneira uniforme entre as faces, há maior concentração de
+lâminas justamente nos contornos onde a silhueta da grama fica mais visível.
 
-		\begin{figure}[H]
-			\centering
-			\begin{subfigure}{0.45\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{scattered-planes}
-				\caption{Lâminas sem orientação.}\label{fig:billboarding:a}
-			\end{subfigure}
-			\begin{subfigure}{0.45\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{billboard}
-				\caption{Lâminas orientadas para a câmera.}\label{fig:billboarding:b}
-			\end{subfigure}
-			\caption{Orientação das lâminas em relação à câmera.}\label{fig:billboarding}
-		\end{figure}
+\subsubsection*{Renderização e \textit{Shader} de Grama}
+Para evitar o custo de desenhar milhares de lâminas individualmente e reduzir gargalos de
+comunicação entre CPU e GPU, todas as instâncias de uma mesma plataforma são agrupadas em um
+único lote de renderização (\textit{instanced rendering}) com material compartilhado, sendo
+processadas em uma única chamada de desenho (\textit{draw call}). O comportamento visual das
+lâminas é controlado por um \textit{shader} composto pelas seguintes etapas:
 
-		\item \textbf{Simulação de vento:} uma função de ruído (\textit{noise}) bidimensional,
-		amostrada a partir da posição global do vértice deslocada pelo tempo e pela direção do
-		vento, determina a intensidade do movimento, cuja representação pode ser vista na Figura \ref{fig:wind_noise}. O deslocamento é ponderado pelas coordenadas
-		de textura (UV) para afetar apenas a extremidade superior das lâminas, mantendo suas bases
-		fixas ao solo e preservando coerência global em toda a vegetação.
-		\begin{figure}[H]
-			\centering
-			\includegraphics[width=0.75\textwidth]{wind-noise}
-			\caption{Valores globais de vento derivados da função de ruído. As partes brancas representam 1 e as pretas representam 0.}\label{fig:wind_noise}
-		\end{figure}
+\paragraph{1. Orientação para a câmera (\textit{billboarding}):}
+cada lâmina consiste em um plano bidimensional ancorado na base inferior e orientado
+dinamicamente em direção à câmera por meio de transformações matriciais (Figura
+\ref{fig:billboarding}). Como a silhueta se integra ao fundo, a rotação contínua permanece
+imperceptível ao jogador, eliminando problemas de visualização lateral comuns em vegetação plana.
 
-		\item \textbf{Variações florais:} para permitir a inclusão de flores --- especialmente no
-		epílogo ---, o sistema associa conjuntos de texturas a pesos de probabilidade, selecionados
-		por meio de uma função de ruído espacial somada a um fator aleatório de dispersão, gerando
-		agrupamentos naturais em vez de distribuição puramente ruidosa. Tal comportamento é apresentado na Figura \ref{fig:flower_variations}.
-		\begin{figure}[H]
-			\centering
-			\begin{subfigure}{0.32\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{variations-noise-0}
-				\caption{Fator 0}\label{fig:flower_variations:a}
-			\end{subfigure}
-			\begin{subfigure}{0.32\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{variations-noise-5}
-				\caption{Fator 5}\label{fig:flower_variations:b}
-			\end{subfigure}
-			\begin{subfigure}{0.32\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{variations-noise-100}
-				\caption{Fator 100}\label{fig:flower_variations:c}
-			\end{subfigure}
-			\caption{Seção de grama com diferentes fatores de dispersão.}\label{fig:flower_variations}
-		\end{figure}
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{scattered-planes}
+		\caption{Lâminas sem orientação.}\label{fig:billboarding:a}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{billboard}
+		\caption{Lâminas orientadas para a câmera.}\label{fig:billboarding:b}
+	\end{subfigure}
+	\caption{Orientação das lâminas em relação à câmera.}\label{fig:billboarding}
+\end{figure}
 
-		\item \textbf{Coloração e integração ao terreno:} o material aplicado ao solo combina ruído
-		e rampa de cores para produzir três faixas tonais controladas. Como as lâminas compartilham
-		essa mesma paleta, suas formas fundem-se ao terreno nas regiões homogêneas e revelam-se nas
-		fronteiras de cor, gerando o comportamento mostrado na Figura \ref{fig:grass_albedo}.
-		\begin{figure}[H]
-			\centering
-			\includegraphics[width=0.8\textwidth]{grass-albedo}
-			\caption{Coloração final das lâminas e chão.}\label{fig:grass_albedo}
-		\end{figure}
+\paragraph{2. Simulação de vento:}
+uma função de ruído (\textit{noise}) bidimensional, amostrada a partir da posição global
+do vértice deslocada pelo tempo e pela direção do vento, determina a intensidade do
+movimento, cuja representação pode ser vista na Figura \ref{fig:wind_noise}. O deslocamento
+é ponderado pelas coordenadas de textura (UV) para afetar apenas a extremidade superior
+das lâminas, mantendo suas bases fixas ao solo e preservando coerência global em toda a vegetação.
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\includegraphics[width=0.6\textwidth]{wind-noise}
+	\caption{Valores globais de vento derivados da função de ruído.\\ As partes brancas representam 1 e as pretas representam 0.}\label{fig:wind_noise}
+\end{figure}
 
-		\item \textbf{Iluminação uniforme por lâmina:} ao invés de avaliar a iluminação por fragmento
-		ao longo da superfície do plano --- o que poderia dividir uma mesma lâmina entre luz e
-		sombra (Figura \ref{fig:grass_lighting:a}) ---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa
-		forma, cada lâmina recebe luminosidade uniforme, preservando a estética simplificada (Figura \ref{fig:grass_lighting:b}).
-		\begin{figure}[H]
-			\centering
-			\begin{subfigure}{0.48\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{grass-lighting-no-light-vertex}
-				\caption{Iluminação por fragmento.}\label{fig:grass_lighting:a}
-			\end{subfigure}
-			\begin{subfigure}{0.48\textwidth}
-				\centering
-				\includegraphics[width=\textwidth]{grass-lighting}
-				\caption{Iluminação por instância.}\label{fig:grass_lighting:b}
-			\end{subfigure}
-			\caption{Iluminação das lâminas de grama.}\label{fig:grass_lighting}
-		\end{figure}
-	\end{itemize}
-\end{description}
+\paragraph{3. Variações florais:}
+para permitir a inclusão de flores --- especialmente no epílogo ---, o sistema associa
+conjuntos de texturas a pesos de probabilidade, selecionados por meio de uma função de
+ruído espacial somada a um fator aleatório de dispersão, gerando agrupamentos naturais
+em vez de distribuição puramente ruidosa. Tal comportamento é apresentado na Figura
+\ref{fig:flower_variations}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-0}
+		\caption{Fator 0}\label{fig:flower_variations:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-5}
+		\caption{Fator 5}\label{fig:flower_variations:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-100}
+		\caption{Fator 100}\label{fig:flower_variations:c}
+	\end{subfigure}
+	\caption{Seção de grama com diferentes fatores de dispersão.}\label{fig:flower_variations}
+\end{figure}
+
+\paragraph{4. Coloração e integração ao terreno:}
+o material aplicado ao solo combina ruído e rampa de cores para produzir três faixas
+tonais controladas. Como as lâminas compartilham essa mesma paleta, suas formas fundem-se
+ao terreno nas regiões homogêneas e revelam-se nas fronteiras de cor, gerando o
+comportamento mostrado na Figura \ref{fig:grass_albedo}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{grass-albedo}
+	\caption{Coloração final das lâminas e chão.}\label{fig:grass_albedo}
+\end{figure}
+
+\paragraph{5. Iluminação uniforme por lâmina:}
+ao invés de avaliar a iluminação por fragmento ao longo da superfície do plano --- o que
+poderia dividir uma mesma lâmina entre luz e sombra (Figura \ref{fig:grass_lighting:a})
+---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa forma,
+cada lâmina recebe luminosidade uniforme, preservando a estética simplificada (Figura
+\ref{fig:grass_lighting:b}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{grass-lighting-no-light-vertex}
+		\caption{Iluminação por fragmento.}\label{fig:grass_lighting:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{grass-lighting}
+		\caption{Iluminação por instância.}\label{fig:grass_lighting:b}
+	\end{subfigure}
+	\caption{Iluminação das lâminas de grama.}\label{fig:grass_lighting}
+\end{figure}
 
 O material das copas das árvores reutiliza a mesma estrutura base do \textit{shader} da grama,
 com duas adaptações principais além da textura específica de folha: a âncora de origem é
@@ -603,70 +614,73 @@ recorrer a técnicas custosas de refração ou reflexão em tempo real, o materi
 texturas tridimensionais, transformações de normais e realces especulares
 simplificados. Sua composição divide-se nos seguintes componentes:
 
-\begin{itemize}
-	\item \textbf{Textura Voronoi 3D:} para reproduzir o aspecto de fraturas e
-	faces internas, utiliza-se uma função de ruído Voronoi tridimensional (Figura \ref{fig:voronoi}). Esse algoritmo
-	distribui pontos de referência em uma grade espacial, aplica um deslocamento aleatório a
-	cada ponto e atribui a qualquer amostra no espaço o valor normalizado (entre $0$ e $1$)
-	associado ao ponto mais próximo. No material dos cristais, duas camadas Voronoi em
-	escalas distintas são sobrepostas para enriquecer os detalhes geométricos, e seus valores
-	são utilizados para interpolar duas tonalidades base.
-	\begin{figure}[H]
-		\centering
-		\begin{subfigure}{0.36\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{voronoi-node}
-			\caption{Nó de uma textura Voronoi 2D.}\label{fig:voronoi:a}
-		\end{subfigure}
-		\begin{subfigure}{0.58\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{voronoi}
-			\caption{Aplicação da textura Voronoi 3D.}\label{fig:voronoi:b}
-		\end{subfigure}
-		\caption{Representações da textura Voronoi.}\label{fig:voronoi}
-	\end{figure}
 
-	\item \textbf{Variação cromática dependente da visão:} a fim de simular propriedades
-	ópticas características de superfícies cristalinas, a cor base é modulada por uma fração
-	da normal da superfície transformada sucessivamente pela matriz de modelo e pela matriz de
-	visão. A transformação pelo modelo orienta cada face no espaço tridimensional, enquanto a
-	projeção para o espaço de visão faz com que a coloração varie dinamicamente conforme o
-	ângulo em que a câmera observa o cristal, como mostrado na Figura \ref{fig:cromatic_variation}.
+\subsubsection*{Textura Voronoi 3D}
+Para reproduzir o aspecto de fraturas e faces internas, utiliza-se uma função de ruído
+Voronoi tridimensional (Figura \ref{fig:voronoi}). Esse algoritmo distribui pontos de
+referência em uma grade espacial, aplica um deslocamento aleatório a cada ponto e atribui
+a qualquer amostra no espaço o valor normalizado (entre $0$ e $1$) associado ao ponto mais
+próximo. No material dos cristais, duas camadas Voronoi em escalas distintas são sobrepostas
+para enriquecer os detalhes geométricos, e seus valores são utilizados para interpolar duas
+tonalidades base.
 
-	\begin{figure}[H]
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.36\textwidth}
 		\centering
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{color-variation-1}
-		\end{subfigure}
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{color-variation-2}
-		\end{subfigure}
-		\caption{Variação cromática em diferentes ângulos de visão.}\label{fig:cromatic_variation}
-	\end{figure}
+		\includegraphics[width=\textwidth]{voronoi-node}
+		\caption{Nó de uma textura Voronoi 2D.}\label{fig:voronoi:a}
+	\end{subfigure}
+	\begin{subfigure}{0.58\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{voronoi}
+		\caption{Aplicação da textura Voronoi 3D.}\label{fig:voronoi:b}
+	\end{subfigure}
+	\caption{Representações da textura Voronoi.}\label{fig:voronoi}
+\end{figure}
 
-	\item \textbf{Reflexos especulares facetados:} para gerar pontos de brilho intenso e
-	alto contraste, calcula-se o produto escalar entre o vetor de direção da câmera e a normal
-	da superfície, destacando regiões voltadas para o observador. A normal é modulada pela
-	própria textura Voronoi para fragmentar o brilho em múltiplas faces (Figura \ref{fig:dot_light}), e um deslocamento
-	é adicionado ao vetor de visão para evitar que o reflexo acompanhe a
-	câmera de modo excessivamente rígido.
-	\begin{figure}[H]
+\subsubsection*{Variação cromática dependente da visão}
+A fim de simular propriedades ópticas características de superfícies cristalinas, a cor
+base é modulada por uma fração da normal da superfície transformada sucessivamente pela
+matriz de modelo e pela matriz de visão. A transformação pelo modelo orienta cada face
+no espaço tridimensional, enquanto a projeção para o espaço de visão faz com que a
+coloração varie dinamicamente conforme o ângulo em que a câmera observa o cristal, como
+mostrado na Figura \ref{fig:cromatic_variation}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{dot-light}
-			\caption{Luz sem textura.}\label{fig:dot_light:a}
-		\end{subfigure}
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{dot-light-textured}
-			\caption{Luz com textura.}\label{fig:dot_light:b}
-		\end{subfigure}
-		\caption{Impacto da textura na iluminação.}\label{fig:dot_light}
-	\end{figure}
-\end{itemize}
+		\includegraphics[width=\textwidth]{color-variation-1}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{color-variation-2}
+	\end{subfigure}
+	\caption{Variação cromática em diferentes ângulos de visão.}\label{fig:cromatic_variation}
+\end{figure}
+
+\subsubsection*{Reflexos especulares facetados}
+Para gerar pontos de brilho intenso e alto contraste, calcula-se o produto escalar entre
+o vetor de direção da câmera e a normal da superfície, destacando regiões voltadas para
+o observador. A normal é modulada pela própria textura Voronoi para fragmentar o brilho
+em múltiplas faces (Figura \ref{fig:dot_light}), e um deslocamento é adicionado ao vetor
+de visão para evitar que o reflexo acompanhe a câmera de modo excessivamente rígido.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{dot-light}
+		\caption{Luz sem textura.}\label{fig:dot_light:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{dot-light-textured}
+		\caption{Luz com textura.}\label{fig:dot_light:b}
+	\end{subfigure}
+	\caption{Impacto da textura na iluminação.}\label{fig:dot_light}
+\end{figure}
 
 Por fim, o parâmetro de metalicidade (\textit{metallic}) do material é elevado para intensificar o
 contraste entre as áreas sombreadas e os realces luminosos, consolidando o aspecto final do
@@ -796,60 +810,63 @@ O \textit{toon phong} desenvolvido para superfícies --- como rochas --- estiliz
 processo a fim de conferir um aspecto mais planificado e delimitado às
 formas. Para isso, altera-se o cálculo tradicional em duas frentes principais:
 
-\begin{description}
-	\item[Componente Difusa:] em vez de empregar diretamente o valor contínuo obtido
-	pelo produto escalar entre a normal da superfície e a direção da luz, o resultado
-	é segmentado em faixas --- como áreas distintas de luz, penumbra e sombra --- a
-	partir de limiares definidos. Para evitar transições abruptas entre essas
-	faixas, aplica-se a função \textbf{\textit{smoothstep}} entre os valores dos intervalos
-	vizinhos, suavizando as bordas de transição, como demonstrado na Figura \ref{fig:toon_phong_difuse}.
 
-	\begin{figure}[H]
+\subsubsection*{Componente Difusa}
+Em vez de empregar diretamente o valor contínuo obtido pelo produto escalar entre
+a normal da superfície e a direção da luz, o resultado é segmentado em faixas ---
+como áreas distintas de luz, penumbra e sombra --- a partir de limiares definidos.
+Para evitar transições abruptas entre essas faixas, aplica-se a função
+\textbf{\textit{smoothstep}} entre os valores dos intervalos vizinhos, suavizando
+as bordas de transição, como demonstrado na Figura \ref{fig:toon_phong_difuse}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0-close-cutoffs}
-			\caption{Limites de luz e penumbra próximos, sem suavização.}\label{fig:toon_phong_difuse:a}
-		\end{subfigure}
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0.03-far-cutoffs}
-			\caption{Limites de luz e penumbra distantes, baixa suavização.}\label{fig:toon_phong_difuse:b}
-		\end{subfigure}
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0.1-close-cutoffs}
-			\caption{Limites de luz e penumbra próximos, suavização máxima.}\label{fig:toon_phong_difuse:c}
-		\end{subfigure}
-		\caption{Luz difusa com diferentes limites e suavização.}\label{fig:toon_phong_difuse}
-	\end{figure}
-
-	\item[Componente Especular:] mantém-se a relação baseada no produto escalar entre a
-	normal e a direção combinada de luz e visão, ascrescentando a suavização e o
-	controle de potência (expoente), que regula a concentração ou a dispersão do
-	brilho especular, conforme ilustrado na Figura \ref{fig:toon_phong_especular}.
-
-	\begin{figure}[H]
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0-close-cutoffs}
+		\caption{Limites de luz e penumbra \\ próximos, sem suavização.}\label{fig:toon_phong_difuse:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0-power-10}
-			\caption{Potência alta, sem suavização.}\label{fig:toon_phong_especular:a}
-		\end{subfigure}
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0-power-2.3}
-			\caption{Potência baixa, sem suavização.}\label{fig:toon_phong_especular:b}
-		\end{subfigure}
-		\begin{subfigure}{0.32\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{blur-0.5-power-8}
-			\caption{Potência média, alta suavização.}\label{fig:toon_phong_especular:c}
-		\end{subfigure}
-		\caption{Luz especular com diferentes potências e suavização.}\label{fig:toon_phong_especular}
-	\end{figure}
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0.03-far-cutoffs}
+		\caption{Limites de luz e penumbra \\ distantes, baixa suavização.}\label{fig:toon_phong_difuse:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0.1-close-cutoffs}
+		\caption{Limites de luz e penumbra \\ próximos, suavização máxima.}\label{fig:toon_phong_difuse:c}
+	\end{subfigure}
+	\caption{Luz difusa com diferentes limites e suavização.}\label{fig:toon_phong_difuse}
+\end{figure}
 
-\end{description}
+\subsubsection*{Componente Especular}
+Mantém-se a relação baseada no produto escalar entre a normal e a direção
+combinada de luz e visão, ascrescentando a suavização e o controle de potência
+(expoente), que regula a concentração ou a dispersão do brilho especular,
+conforme ilustrado na Figura \ref{fig:toon_phong_especular}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0-power-10}
+		\caption{Potência alta, sem suavização.}\label{fig:toon_phong_especular:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0-power-2.3}
+		\caption{Potência baixa, sem suavização.}\label{fig:toon_phong_especular:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0.5-power-8}
+		\caption{Potência média, alta suavização.}\label{fig:toon_phong_especular:c}
+	\end{subfigure}
+	\caption{Luz especular com diferentes potências e suavização.}\label{fig:toon_phong_especular}
+\end{figure}
 
 Por fim, as contribuições difusa e especular são combinadas,
 com ajuste de intensidade para cada faixa de iluminação, obtendo-se o aspecto
@@ -857,7 +874,7 @@ estilizado final do material (Figura \ref{fig:toon_phong_final}).
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.6\textwidth]{toon-phong-final}
+	\includegraphics[width=0.56\textwidth]{toon-phong-final}
 	\caption{Resultado final do \textit{toon phong} aplicado à superfície.}\label{fig:toon_phong_final}
 \end{figure}
 
