@@ -1,0 +1,44 @@
+name: Build and Release Game Executable
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Export Godot project
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com
+          godot_export_templates_download_url: https://github.com
+          relative_project_path: ./
+          archive_output: true
+          cache: true
+
+      - name: Prepare release assets
+        run: |
+          mkdir -p release_assets
+          # Copy standalone Windows .exe with version name
+          cp "${{ steps.export.outputs.build_directory }}/windows-x86_64/project-flowering.exe" \
+             "release_assets/project-flowering-${{ github.ref_name }}-windows-x86_64.exe"
+          # Copy zipped Linux and macOS builds with version names
+          cp "${{ steps.export.outputs.archive_directory }}/linux-x86_64.zip" \
+             "release_assets/project-flowering-${{ github.ref_name }}-linux-x86_64.zip"
+          cp "${{ steps.export.outputs.archive_directory }}/macos.zip" \
+             "release_assets/project-flowering-${{ github.ref_name }}-macos.zip"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_assets/*
+          generate_release_notes: true
