@@ -29,3 +29,24 @@ material. Além disso, devido a natureza do projeto em grupo, os conhecimentos o
 \section{Dificuldades}
 \label{sec:dificuldades}
 
+Uma das principais dificuldades do projeto esteve ligada à organização inicial
+do código. Nas primeiras etapas, a estruturação mais direta acelerou o processo
+de desenvolvimento, mas a medida que novas mecânicas e sistemas foram adicionados
+fez-se necessária uma melhor modularidade na arquitetura da implementação.
+A realização de refatorações ao longo do caminho
+resolveu diversos problemas e tornou a base mais sustentável, evidenciando que
+um planejamento estrutural mais sólido desde o início teria reduzido o tempo
+gasto com ajustes posteriores.
+
+Outro desafio relevante se deu pela forma como o sistema de movimentação do
+jogador foi feito, o que dificultou a aplicação de forças externas, como um
+efeito de `repulsão' ao sofrer impactos. Essa limitação, somada ao caso
+em que o jogador decida permanecer estático em cima de um inimigo, expôs cenários suscetíveis a comportamentos inesperados ou
+potenciais \textit{bugs}, exigindo cuidado especial em como a interação física entre
+essas entidades afetam a jogabilidade --- e apontando uma possível melhoria para evoluções futuras do
+projeto.
+
+
+
+
+
