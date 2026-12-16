@@ -18,13 +18,13 @@ A projeção isométrica é um caso particular da projeção ortogonal que permi
 gráfica tridimensional em superfícies bidimensionais. Matematicamente, a isometria é
 caracterizada pelo alinhamento dos eixos coordenados (\textbf{X}, \textbf{Y} e \textbf{Z}) em relação ao plano de
 projeção, de modo que os ângulos formados entre a projeção de cada par de eixos sejam
-exatamente iguais a 120$\degree$. Essa propriedade garante que a escala de medida permaneça
+exatamente iguais a 120$\degree$ (Figura \ref{fig:isometric-120}). Essa propriedade garante que a escala de medida permaneça
 uniforme ao longo de todos os eixos, eliminando os pontos de fuga característicos da
 perspectiva cônica, que é a forma como o olho humano enxerga a realidade.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.67\textwidth]{isometric-120}
+	\includegraphics[width=0.63\textwidth]{isometric-120}
 	\caption{Eixos X, Y e Z de uma projeção isométrica em relação ao canvas. Fonte: \cite{isometric-120}}\label{fig:isometric-120}
 \end{figure}
 
@@ -40,7 +40,7 @@ perspectiva.
 Todavia, esta proporção 2:1 não é uma projeção isométrica verdadeira. A projeção isométrica é um
 tipo de projeção axonométrica, que é uma categoria mais ampla de projeções ortogonais (paralelas).
 Nessas projeções, os ângulos entre os eixos podem variar, mas por serem projeções paralelas,
-elas eliminam os pontos de fuga característicos da perspectiva cônica. A projeção axonométrica
+elas eliminam os pontos de fuga característicos da perspectiva cônica (Figura \ref{fig:axonometric}). A projeção axonométrica
 é subdividida em três tipos:
 
 \begin{description}
@@ -63,7 +63,7 @@ Ou seja, em uma perspectiva isométrica perfeita ($120^\circ$), a linha diagonal
 de $30^\circ$ ($\tan(30^\circ) \approx 0{,}577$). Na era da \textit{pixel art}, traçar uma linha com inclinação de $30^\circ$ era
 impossível sem gerar \textit{aliasing} (serrilhamento irregular) pesado na tela. Para resolver isso, os desenvolvedores
 criaram a regra prática de ``andar'' 2 \textit{pixels} na horizontal para 1 \textit{pixel} na vertical, resultando em uma inclinação de $26{,}565^\circ$
-($\arctan(0{,}5) = 26{,}565^\circ$), que é a proporção 2:1. Como essa inclinação não é exatamente $30^\circ$, os ângulos entre os
+($\arctan(0{,}5) = 26{,}565^\circ$), que é a proporção 2:1, descrita na Figura \ref{fig:21-proportion}. Como essa inclinação não é exatamente $30^\circ$, os ângulos entre os
 eixos tornam-se aproximadamente $116{,}565^\circ$, $116{,}565^\circ$ e $126{,}87^\circ$, o que caracteriza uma projeção dimétrica, 
 mas que ainda é comumente referida como isométrica na indústria de jogos eletrônicos pois a simula muito bem visualmente.
 
@@ -79,7 +79,7 @@ e \textit{Knight Lore} (1984):
 \begin{description}
 	\item[\textit{Zaxxon} (1982):] É um jogo de tiro espacial onde o jogador pilota uma nave em uma
 	base inimiga com movimento baseado em rolagem diagonal, sendo também um dos primeiros jogos a
-	exibir sombras na tela, para indicar a posição da nave em relação à superfície. Desenvolvido pela
+	exibir sombras na tela, para indicar a posição da nave em relação à superfície (Figuras \ref{fig:zaxxon} e \ref{fig:zaxxon_game}). Desenvolvido pela
 	SEGA em 1982, é amplamente reconhecido como o primeiro jogo eletrônico a empregar a projeção
 	axonométrica, que inclusive dá nome ao jogo (\textit{AXXON} vem de \textit{AXONométrica}).
 	\begin{figure}[H]
@@ -107,7 +107,7 @@ e \textit{Knight Lore} (1984):
 	jogo isométrico para computadores pessoais e também um dos primeiros a permitir que o jogador escolha
 	seu gênero. Desenvolvido em 1983 por Sandy White para o ZX Spectrum, neste jogo o usuário começa
 	escolhendo controlar o garoto ou a garota, então entra na cidade fortificada de Antescher para
-	salvar o outro que foi capturado e imobilizado em algum lugar da cidade. A cidade é habitada por
+	salvar o outro que foi capturado e imobilizado em algum lugar da cidade (Figura \ref{fig:ant_attack}). A cidade é habitada por
 	formigas gigantes que perseguem e mordem o jogador, cuja única forma de se defender é arremessando
 	granadas que também podem machucar outros humanos. O objetivo do jogo é localizar o refém e escapar
 	da cidade.
@@ -119,7 +119,7 @@ e \textit{Knight Lore} (1984):
 	\item[\textit{Knight Lore} (1984):] É um jogo de ação e aventura onde o jogador controla o herói
 	\textit{Sabreman} (da série que começou com \textit{Sabre Wulf}), que foi mordido e amaldiçoado como lobisomem. Ele
 	tem 40 dias para explorar um castelo de 128 salas, resolver quebra-cabeças e preparar um antídoto
-	em um caldeirão. Foi um dos responsáveis por popularizar o gênero de aventura isométrica que por
+	em um caldeirão (Figura \ref{fig:knight_lore}). Foi um dos responsáveis por popularizar o gênero de aventura isométrica que por
 	meio de sua técnica de mascaramento de imagem, chamada de \textit{Filmation} (\cite{filmation}), permitia imagens passarem por
 	baixo e por cima uma das outras sem que seus conteúdos colidissem, criando uma ilusão de profundidade
 	que não era nativa dos computadores da época. O jogo foi publicado em 1984 e é considerado um trabalho
@@ -162,17 +162,17 @@ problemas de isometria de maneiras distintas criativamente e tecnologicamente.
 \begin{description}
 	\item[Efeito Fantasma] Em jogos como Death's Door (2021) e Tunic (2022), quando o personagem passa atrás
 	de uma árvore, parede ou ruína, o jogo utiliza um \textit{shader} de recorte ou transparência que
-	desenha uma silhueta do personagem ``atrás'' do obstáculo. Assim, o jogador continua enxergando
+	desenha uma silhueta do personagem ``atrás'' do obstáculo, como ilustrado na Figura \ref{fig:ghost_effect_examples}. Assim, o jogador continua enxergando
 	exatamente onde seu personagem está, mesmo com a geometria física bloqueando a visão direta.
 	\begin{figure}[htbp]
 		\centering
-		\begin{subfigure}{0.55\textwidth}
+		\begin{subfigure}{0.54\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{deaths-door-ghost}
 			\caption{Death's Door (2021). Fonte: \cite{deaths-door-game}}\label{fig:ghost_effect_examples:deaths-door}
 		\end{subfigure}
 
-		\begin{subfigure}{0.55\textwidth}
+		\begin{subfigure}{0.54\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{tunic-ghost}
 			\caption{Tunic (2022). Fonte: \cite{tunic-game}}\label{fig:ghost_effect_examples:tunic}
@@ -184,11 +184,11 @@ problemas de isometria de maneiras distintas criativamente e tecnologicamente.
 	\item[Transparência Dinâmica] Na presença de muitas paredes altas e masmorras como em Diablo IV (2023),
 	quando o personagem se posiciona atrás de uma parede vertical em relação à câmera, um \textit{shader}
 	de transparência acionado por \textit{raycasting}/linha de visão faz a parede desvanecer ou se dissolver
-	completamente, revelando o espaço oculto.
+	completamente, revelando o espaço oculto (Figura \ref{fig:fade_out_example}).
 
 	\begin{figure}[htbp]
 		\centering
-		\begin{subfigure}{0.55\textwidth}
+		\begin{subfigure}{0.54\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{diablo-inside}
 			\caption{Visão interna da casa.}\label{fig:fade_out_example:a}
@@ -210,7 +210,7 @@ problemas de isometria de maneiras distintas criativamente e tecnologicamente.
 	\item[Sombras de Queda] Os jogos isométricos utilizam da verticalidade para criar profundidade e
 	complexidade espacial. Em jogos como Super Mario RPG (1996), a sombra do personagem não segue
 	rigorosamente o ângulo da luz do sol do cenário. Em vez disso, há uma sombra projetada diretamente
-	no plano do chão abaixo dele. Conforme o personagem pula, a sombra permanece estática no solo, e a
+	no plano do chão abaixo dele (Figura \ref{fig:drop_shadow_example}). Conforme o personagem pula, a sombra permanece estática no solo, e a
 	distância entre o personagem e sua sombra indica visualmente a sua altura atual.
 
 	\begin{figure}[H]
