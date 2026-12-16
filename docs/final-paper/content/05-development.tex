@@ -63,7 +63,7 @@ O sistema de câmera foi estruturado para oferecer uma visão isométrica em
 projeção ortogonal com rotação livre em {\boldmath $360^\circ$} ao redor do personagem. Na
 hierarquia da cena, um nó \textbf{CameraPivot} (\textbf{Node3D}) atua como filho do nó \textbf{Player}
 (\textbf{CharacterBody3D}), iniciando com rotação de {\boldmath $45^\circ$} no eixo \textbf{Y} e {\boldmath $0^\circ$} nos eixos \textbf{X}
-e \textbf{Z}, ilustrado no diagrama \ref{fig:camera_rotation}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
+e \textbf{Z}, ilustrado na Figura \ref{fig:camera_rotation}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
 parâmetro \textbf{\textit{size}} igual a $\mathbf{15}$ metros --- esse valor representa o total de metros
 visíveis de uma borda a outra da tela, e sua propriedade \textbf{\textit{keep\_aspect}} está definida como
 \textbf{\textit{keep\_height}}, o que faz com que esse valor indique especificamente a altura, ajustando
@@ -119,7 +119,7 @@ Para manter a resposta de rotação coerente com a configuração visual e a
 sensibilidade escolhida pelo jogador, ambas as funções escalam o
 deslocamento horizontal pela sensibilidade configurada, pelo nível de pixelização,
 e por constantes de conversão específicas escolhidas por periférico, com sinal negativo para alinhar o sentido
-da rotação ao comando, como mostrado no trecho de código \ref{prog:camera}. Diferentemente do deslocamento suavizado do personagem
+da rotação ao comando, como mostrado no Programa \ref{prog:camera}. Diferentemente do deslocamento suavizado do personagem
 --- que emprega \textbf{\textit{lerpfd}} e será detalhado na próxima seção ---, a rotação do
 pivô responde diretamente aos valores de entrada de cada evento/atualização.
 
@@ -140,7 +140,7 @@ de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do pro
 formulação exponencial popularizada na palestra que pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken} (\cite{lerp}), com
 suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
 padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
-diferentes taxas de quadros --- a figura \ref{fig:lerp} mostra que a função nativa da Godot (\textit{lerp}) converge de forma diferente em diferentes QPS (quadros por segundo),
+diferentes taxas de quadros --- a Figura \ref{fig:lerp} mostra que a função nativa da Godot (\textit{lerp}) converge de forma diferente em diferentes QPS (quadros por segundo),
 enquanto a função implementada no projeto (\textit{lerpfd}) mantém o mesmo comportamento de suavização independentemente da taxa de quadros.
 
 \begin{figure}[H]
@@ -208,7 +208,6 @@ navegação pelo cenário para contornar obstáculos definidos durante a etapa d
 	e a dispara como um projétil na direção do alvo, exigindo que ele desvie ou utilize a mecânica de bloqueio para evitar
 	o dano.
 
-
 	\item[Formiga:]  Possui alcance menor e realiza ataques de mordida a curta distância quando o
 	jogador se aproxima o suficiente da área interna, forçando-o a ser mais cuidadoso ao se aproximar.
 
@@ -228,7 +227,7 @@ estados às respostas do cenário e dos inimigos. Com relação às colisões e 
 mecânicas apoiam-se na separação entre áreas que aplicam dano/efeito --- associadas a
 ataques e ações ativas --- e áreas que recebem dano ou respondem a interações
 específicas, evitando que colisões físicas comuns ou contatos acidentais sejam tratados como
-golpes válidos. A figura \ref{fig:collision_boxes} ilustra as duas caixas de colisão da formiga,
+golpes válidos. A Figura \ref{fig:collision_boxes} ilustra as duas caixas de colisão da formiga,
 onde a caixa amarela representa a área que aplica dano quando o jogador entra em contato durante seu
 ataque; e a cápsula azul representa a área que recebe dano e interage fisicamente com o jogador, sem
 ser considerada uma área de golpe válida.
@@ -241,7 +240,7 @@ ser considerada uma área de golpe válida.
 
 A \textbf{Tampa} é usada para bloquear projéteis disparados por inimigos à distância, como os
 besouros, além de permitir a mecânica de deslize em superfícies inclinadas. Na prática, o ato de
-bloqueio ativa uma área de colisão na direção que o jogador está olhando:
+bloqueio ativa uma área de colisão na direção que o jogador está olhando, como mostrado na Figura \ref{fig:lid_block}:
 
 \begin{figure}[H]
 	\centering
@@ -258,7 +257,7 @@ bloqueio ativa uma área de colisão na direção que o jogador está olhando:
 	\caption{O cilindro na frente do personagem corresponde à área de colisão do bloqueio.}\label{fig:lid_block}
 \end{figure}
 
-Já o deslize combina controle direcional com o ganho de velocidade nas rampas (vide seção \ref{sec:movimentacao_do_jogador}).
+Já o deslize (Figura \ref{fig:lid_slide}) combina controle direcional com o ganho de velocidade nas rampas (vide Seção \ref{sec:movimentacao_do_jogador}).
 Uma superfície inclinada é definida quando a normal entre o personagem e o solo é menor que um limiar com valor $0.98$.:
 
 \begin{figure}[H]
@@ -269,7 +268,7 @@ Uma superfície inclinada é definida quando a normal entre o personagem e o sol
 
 A \textbf{Tesoura} serve como uma espada, permitindo ataques a curta distância contra inimigos,
 e também atua sobre elementos do cenário ao permitir empurrar objetos como pilares e cristais. O
-ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área de dano (\textit{hurtbox}) do inimigo:
+ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área de dano (\textit{hurtbox}) do inimigo (vide Figura \ref{fig:scissors_attack}):
 
 \begin{figure}[htbp]
 	\centering
@@ -290,7 +289,7 @@ ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área d
 Enquanto o empurrão utiliza a mecânica de traçado de raios (\textit{raycast}) para detectar
 objetos empurráveis à frente do jogador. Ao empurrar, o sistema lança um raio a partir da posição do
 personagem no sentido do seu olhar até um alcance definido e verifica se há interseção com
-algum alvo empurrável. Quando o raio atinge um objeto válido, aplica-se uma força de
+algum alvo empurrável (Figura \ref{fig:scissors_push}). Quando o raio atinge um objeto válido, aplica-se uma força de
 impulso na direção do olhar do personagem, transmitida ao objeto para deslocá-lo no cenário:
 
 \begin{figure}[htbp]
@@ -311,7 +310,7 @@ impulso na direção do olhar do personagem, transmitida ao objeto para deslocá
 O \textbf{Vaga-lume} oferece utilidade tanto no combate quanto na exploração de áreas mais
 fechadas ou com baixa visibilidade. Ao ser ativado, o sistema verifica os alvos na área de
 efeito que suportam atordoamento e aplica a transição para o estado atordoado nesses
-alvos. Cada tipo de inimigo lida com essa condição à sua própria maneira, interrompendo
+alvos (Figura \ref{fig:firefly_effect}). Cada tipo de inimigo lida com essa condição à sua própria maneira, interrompendo
 suas ações e exibindo indicação visual e partículas correspondentes:
 
 \begin{figure}[htbp]
@@ -332,8 +331,8 @@ suas ações e exibindo indicação visual e partículas correspondentes:
 \FloatBarrier
 Em particular, o tatu apresenta um tratamento próprio durante o atordoamento em relação
 aos demais inimigos. Ao ser atordoado, o tatu se enrola e começa a piscar com frequência crescente (diminuindo progressivamente
-o intervalo entre cada brilho), indicando que está prestes a explodir. Ao fim dessa sequência, ocorre a explosão, cujos
-efeitos são os mesmos descritos na seção \ref{sec:entidades}.
+o intervalo entre cada brilho), indicando que está prestes a explodir --- como ilustrado na Figura \ref{fig:firefly_effect:tatu}. Ao fim dessa sequência, ocorre a explosão, cujos
+efeitos são os mesmos descritos na Seção \ref{sec:entidades}.
 
 \begin{figure}[htbp]
 	\centering
@@ -352,7 +351,7 @@ efeitos são os mesmos descritos na seção \ref{sec:entidades}.
 
 \FloatBarrier
 \pagebreak
-No cenário, pode ser usado para acender tochas, dissipando névoa do ambiente ou iluminando trechos escuros:
+No cenário, pode ser usado para acender tochas (Figura \ref{fig:firefly_usage}), dissipando névoa do ambiente ou iluminando trechos escuros:
 
 \begin{figure}[htbp]
 	\centering
@@ -385,7 +384,7 @@ partida, o progresso registrado corresponde ao estágio atual, fazendo com que o
 retome a jornada a partir do início daquela fase. Essa decisão simplifica o gerenciamento de
 estado das entidades e quebra-cabeças internos de cada ambiente, mantendo o foco da
 progressão na conclusão de cada etapa. Já a passagem entre diferentes ambientes é demarcada
-por vinhetas de transição desenvolvidas para suavizar a troca de cena e reforçar a continuidade narrativa
+por vinhetas de transição (Figura \ref{fig:vignette}) desenvolvidas para suavizar a troca de cena e reforçar a continuidade narrativa
 do deslocamento pelo mundo.
 
 \begin{figure}[H]
@@ -429,7 +428,7 @@ visibilidade reduzida, áreas com quebra-cabeças de interação e arenas fechad
 O retorno ao vilarejo no encerramento da aventura também cumpre um papel específico de
 \textit{level design} e ambientação: reutiliza-se o espaço inicial com alterações visuais
 que evidenciam a restauração da primavera, oferecendo um contraste direto com o estado
-inicial da vila e reforçando a percepção de progressão ao fim da jornada.
+inicial da vila e reforçando a percepção de progressão ao fim da jornada, como apresentado pela Figura \ref{fig:spring}.
 
 \begin{figure}[H]
 	\centering
@@ -482,7 +481,7 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 	\begin{itemize}
 		\item \textbf{Orientação para a câmera (\textit{billboarding}):} cada lâmina consiste em um
 		plano bidimensional ancorado na base inferior e orientado dinamicamente em direção à câmera
-		por meio de transformações matriciais. Como a silhueta se integra ao fundo, a rotação
+		por meio de transformações matriciais (Figura \ref{fig:billboarding}). Como a silhueta se integra ao fundo, a rotação
 		contínua permanece imperceptível ao jogador, eliminando problemas de visualização lateral
 		comuns em vegetação plana.
 
@@ -503,7 +502,7 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 
 		\item \textbf{Simulação de vento:} uma função de ruído (\textit{noise}) bidimensional,
 		amostrada a partir da posição global do vértice deslocada pelo tempo e pela direção do
-		vento, determina a intensidade do movimento. O deslocamento é ponderado pelas coordenadas
+		vento, determina a intensidade do movimento, cuja representação pode ser vista na Figura \ref{fig:wind_noise}. O deslocamento é ponderado pelas coordenadas
 		de textura (UV) para afetar apenas a extremidade superior das lâminas, mantendo suas bases
 		fixas ao solo e preservando coerência global em toda a vegetação.
 		\begin{figure}[H]
@@ -515,7 +514,7 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 		\item \textbf{Variações florais:} para permitir a inclusão de flores --- especialmente no
 		epílogo ---, o sistema associa conjuntos de texturas a pesos de probabilidade, selecionados
 		por meio de uma função de ruído espacial somada a um fator aleatório de dispersão, gerando
-		agrupamentos naturais em vez de distribuição puramente ruidosa.
+		agrupamentos naturais em vez de distribuição puramente ruidosa. Tal comportamento é apresentado na Figura \ref{fig:flower_variations}.
 		\begin{figure}[H]
 			\centering
 			\begin{subfigure}{0.32\textwidth}
@@ -539,7 +538,7 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 		\item \textbf{Coloração e integração ao terreno:} o material aplicado ao solo combina ruído
 		e rampa de cores para produzir três faixas tonais controladas. Como as lâminas compartilham
 		essa mesma paleta, suas formas fundem-se ao terreno nas regiões homogêneas e revelam-se nas
-		fronteiras de cor.
+		fronteiras de cor, gerando o comportamento mostrado na Figura \ref{fig:grass_albedo}.
 		\begin{figure}[H]
 			\centering
 			\includegraphics[width=0.8\textwidth]{grass_albedo}
@@ -548,8 +547,8 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 
 		\item \textbf{Iluminação uniforme por lâmina:} ao invés de avaliar a iluminação por fragmento
 		ao longo da superfície do plano --- o que poderia dividir uma mesma lâmina entre luz e
-		sombra ---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa
-		forma, cada lâmina recebe luminosidade uniforme, preservando a estética simplificada.
+		sombra (Figura \ref{fig:grass_lighting:a}) ---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa
+		forma, cada lâmina recebe luminosidade uniforme, preservando a estética simplificada (Figura \ref{fig:grass_lighting:b}).
 		\begin{figure}[H]
 			\centering
 			\begin{subfigure}{0.48\textwidth}
@@ -570,7 +569,7 @@ espalhamento geométrico e renderização em lote via \textit{shader}.
 O material das copas das árvores reutiliza a mesma estrutura base do \textit{shader} da grama,
 com duas adaptações principais além da textura específica de folha: a âncora de origem é
 deslocada para o centro do plano bidimensional e o deslocamento do vento passa a atuar sobre
-todos os vértices com coordenadas UV remapeadas do intervalo $[0, 1]$ para $[-1, 1]$. Esse
+todos os vértices com coordenadas UV remapeadas do intervalo $[0, 1]$ para $[-1, 1]$ (Figura \ref{fig:tree_materials}). Esse
 ajuste faz com que as folhas oscilem rotacionalmente em torno de seu próprio centro, produzindo
 movimento orgânico nas copas.
 \begin{figure}[H]
@@ -601,7 +600,7 @@ simplificados. Sua composição divide-se nos seguintes componentes:
 
 \begin{itemize}
 	\item \textbf{Textura Voronoi 3D:} para reproduzir o aspecto de fraturas e
-	faces internas, utiliza-se uma função de ruído Voronoi tridimensional. Esse algoritmo
+	faces internas, utiliza-se uma função de ruído Voronoi tridimensional (Figura \ref{fig:voronoi}). Esse algoritmo
 	distribui pontos de referência em uma grade espacial, aplica um deslocamento aleatório a
 	cada ponto e atribui a qualquer amostra no espaço o valor normalizado (entre $0$ e $1$)
 	associado ao ponto mais próximo. No material dos cristais, duas camadas Voronoi em
@@ -627,7 +626,7 @@ simplificados. Sua composição divide-se nos seguintes componentes:
 	da normal da superfície transformada sucessivamente pela matriz de modelo e pela matriz de
 	visão. A transformação pelo modelo orienta cada face no espaço tridimensional, enquanto a
 	projeção para o espaço de visão faz com que a coloração varie dinamicamente conforme o
-	ângulo em que a câmera observa o cristal.
+	ângulo em que a câmera observa o cristal, como mostrado na Figura \ref{fig:cromatic_variation}.
 
 	\begin{figure}[H]
 		\centering
@@ -645,7 +644,7 @@ simplificados. Sua composição divide-se nos seguintes componentes:
 	\item \textbf{Reflexos especulares facetados:} para gerar pontos de brilho intenso e
 	alto contraste, calcula-se o produto escalar entre o vetor de direção da câmera e a normal
 	da superfície, destacando regiões voltadas para o observador. A normal é modulada pela
-	própria textura Voronoi para fragmentar o brilho em múltiplas faces, e um deslocamento
+	própria textura Voronoi para fragmentar o brilho em múltiplas faces (Figura \ref{fig:dot_light}), e um deslocamento
 	é adicionado ao vetor de visão para evitar que o reflexo acompanhe a
 	câmera de modo excessivamente rígido.
 	\begin{figure}[H]
@@ -666,7 +665,7 @@ simplificados. Sua composição divide-se nos seguintes componentes:
 
 Por fim, o parâmetro de metalicidade (\textit{metallic}) do material é elevado para intensificar o
 contraste entre as áreas sombreadas e os realces luminosos, consolidando o aspecto final do
-cristal no cenário.
+cristal no cenário, exibido na Figura \ref{fig:crystal_final}.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\textwidth]{crystal_final}
