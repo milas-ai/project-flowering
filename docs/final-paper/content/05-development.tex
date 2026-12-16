@@ -766,3 +766,89 @@ estética minimalista do jogo (Figura \ref{fig:water}).
 	\end{subfigure}
 	\caption{Construção do visual estilizado na água.}\label{fig:water}
 \end{figure}
+
+\subsection{\textit{Toon Phong}}
+\label{sec:toon_phong}
+
+O modelo de reflexão de \textit{Phong} é amplamente utilizado em computação
+gráfica para calcular a iluminação de superfícies combinando componentes
+difusa, especular e, em geral, ambiente (Figura \ref{fig:phong-components}). A componente difusa modela o
+espalhamento da luz em múltiplas direções a partir da normal da superfície e da
+direção da luz, característico de superfícies ásperas. Já a componente
+especular considera a posição do observador para produzir brilhos mais
+concentrados conforme o ângulo entre a direção da luz refletida e o vetor de visão.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.92\textwidth]{phong-components}
+	\caption{Modelo convencional de iluminação Phong. Fonte: \href{https://en.wikipedia.org/wiki/Phong_reflection_model}{Wikipedia}}\label{fig:phong-components}
+\end{figure}
+
+O \textit{toon phong} desenvolvido para superfícies --- como rochas --- estiliza esse
+processo a fim de conferir um aspecto mais planificado e delimitado às
+formas. Para isso, altera-se o cálculo tradicional em duas frentes principais:
+
+\begin{description}
+	\item[Componente Difusa:] em vez de empregar diretamente o valor contínuo obtido
+	pelo produto escalar entre a normal da superfície e a direção da luz, o resultado
+	é segmentado em faixas --- como áreas distintas de luz, penumbra e sombra --- a
+	partir de limiares definidos. Para evitar transições abruptas entre essas
+	faixas, aplica-se a função \textbf{\textit{smoothstep}} entre os valores dos intervalos
+	vizinhos, suavizando as bordas de transição, como demonstrado na Figura \ref{fig:toon_phong_difuse}.
+
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.33\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_0_close_cutoffs}
+			\caption{Limites de luz e penumbra próximos, sem suavização.}\label{fig:toon_phong_difuse:a}
+		\end{subfigure}
+		\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_.03_far_cutoffs}
+			\caption{Limites de luz e penumbra distantes, baixa suavização.}\label{fig:toon_phong_difuse:b}
+		\end{subfigure}
+		\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_.1_close_cutoffs}
+			\caption{Limites de luz e penumbra próximos, suavização máxima.}\label{fig:toon_phong_difuse:c}
+		\end{subfigure}
+		\caption{Luz difusa com diferentes limites e suavização.}\label{fig:toon_phong_difuse}
+	\end{figure}
+
+	\item[Componente Especular:] mantém-se a relação baseada no produto escalar entre a
+	normal e a direção combinada de luz e visão, ascrescentando a suavização e o
+	controle de potência (expoente), que regula a concentração ou a dispersão do
+	brilho especular, conforme ilustrado na Figura \ref{fig:toon_phong_especular}.
+
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_0_power_10}
+			\caption{Potência alta, sem suavização.}\label{fig:toon_phong_especular:a}
+		\end{subfigure}
+		\begin{subfigure}{0.32\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_0_power_2.3}
+			\caption{Potência baixa, sem suavização.}\label{fig:toon_phong_especular:b}
+		\end{subfigure}
+		\begin{subfigure}{0.32\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{blur_.5_power_8}
+			\caption{Potência média, alta suavização.}\label{fig:toon_phong_especular:c}
+		\end{subfigure}
+		\caption{Luz especular com diferentes potências e suavização.}\label{fig:toon_phong_especular}
+	\end{figure}
+
+\end{description}
+
+Por fim, as contribuições difusa e especular são combinadas,
+com ajuste de intensidade para cada faixa de iluminação, obtendo-se o aspecto
+estilizado final do material (Figura \ref{fig:toon_phong_final}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\textwidth]{toon_phong_final}
+	\caption{Resultado final do \textit{toon phong} aplicado à superfície.}\label{fig:toon_phong_final}
+\end{figure}
