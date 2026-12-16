@@ -82,6 +82,8 @@ script = ExtResource("1_fg805")
 has_life_hud = false
 player_items_on_spawn = 3
 turntable_camera_size = 35
+camera_rotation = 5.497787143782138
+player_rotation = Vector3(0, 0, 0.1)
 metadata/_custom_type_script = "uid://duu016e02tjwd"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278497640]
@@ -99,7 +101,8 @@ directional_shadow_max_distance = 534.5
 [node name="StageTerrain" type="Node3D" parent="." unique_id=767683550]
 
 [node name="Boat" parent="StageTerrain" unique_id=390327176 instance=ExtResource("22_1g4f3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.59209, -0.27021885, 29.949116)
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.592, -0.27, 54.602)
 
 [node name="PlatformSmall4" parent="StageTerrain" unique_id=2071298694 instance=ExtResource("3_wgajb")]
 transform = Transform3D(0.95120573, 0, -0.30855742, 0, 1, 0, 0.30855742, 0, 0.95120573, 65.147865, -1.4652529, 39.598064)
@@ -351,7 +354,7 @@ shape = SubResource("SphereShape3D_nhhn2")
 [node name="Markers" type="Node3D" parent="." unique_id=1563299946]
 
 [node name="PlayerSpawnPoint" type="Marker3D" parent="Markers" unique_id=2089020071]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 55.64126, 0.012589753, 30.049301)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 55.641, 0.013, 53.62567)
 
 [node name="CameraPosition" type="Marker3D" parent="Markers" unique_id=540265553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.45497, 26.719849, 33.097343)
