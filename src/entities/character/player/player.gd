@@ -13,6 +13,8 @@ var forward_direction := Vector3.ZERO
 @onready var character_model: Node3D = $CharacterModel
 @onready var _bottle_cap_node: BoneAttachment3D = $CharacterModel/Armature/Skeleton3D/Body_002
 @onready var _scissors_node: BoneAttachment3D = $CharacterModel/Armature/Skeleton3D/Body_001
+@onready var _camera_pivot: Node3D = $CameraPivot
+
 
 var health: int = BaseStat.PLAYER.HEALTH:
 	set(value):
@@ -68,6 +70,16 @@ func take_damage(amount: int) -> void:
 		health -= amount
 		if health == 0:
 			emit_signal("dead")
+
+
+func set_camera_rotation(target_rotation: float) -> void:
+	_camera_pivot.rotation.y = target_rotation
+
+
+func set_model_rotation(target_direction: Vector3, is_sliding: bool = false) -> void:
+	input_direction = target_direction
+	process_rotation(is_sliding)
+	input_direction = Vector3.ZERO
 
 
 func _update_items_visuals() -> void:

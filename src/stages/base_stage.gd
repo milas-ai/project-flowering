@@ -11,6 +11,10 @@ extends Node3D
 ) var player_items_on_spawn: int = 0
 @export_range(1, 160) var turntable_camera_size: int = 160
 
+@export_group("Player Spawn")
+@export_range(0.0, 360.0, 0.1, "radians_as_degrees") var camera_rotation: float = deg_to_rad(45.0)
+@export_custom(PROPERTY_HINT_RANGE, "-1,1,0.1") var player_rotation: Vector3 = Vector3.ZERO
+
 @export_group("Debug")
 @export var spawn_on_checkpoint: bool = false
 
@@ -27,6 +31,8 @@ func _ready() -> void:
 	_player_spawn_point = $Markers/PlayerSpawnPoint
 	_camera_position_marker = $Markers/CameraPosition
 	current_checkpoint = _player_spawn_point
+	_main_game.player.set_camera_rotation(camera_rotation)
+	_main_game.player.set_model_rotation(player_rotation)
 
 
 func get_player_spawn_point() -> Vector3:
