@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/entities/npcs"
 _subresources={
 "animations": {
 "Idle": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/npcs/npc_1_idle.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://uq2bhgmpihtp",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "Wave": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/npcs/npc_1_wave.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d07cl6j4m0irk",

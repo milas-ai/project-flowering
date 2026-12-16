@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/terrain"
 _subresources={
 "animations": {
 "RESET": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/props/boat_reset.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cuebec84in5ip",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "dock": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/props/boat_dock.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://jbeuixi537f2",
@@ -4154,7 +4154,7 @@ _subresources={
 "slices/amount": 0
 },
 "row": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/props/boat_row.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cwlxjn3ifr4t",

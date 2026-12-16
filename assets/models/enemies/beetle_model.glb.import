@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/enemies"
 _subresources={
 "animations": {
 "RESET": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_reset.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://45ebamr3yort",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "attack": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_attack.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ye2ogp48enm6",
@@ -4154,7 +4154,7 @@ _subresources={
 "slices/amount": 0
 },
 "dead": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_dead.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bymhh4ak5585g",
@@ -6210,7 +6210,7 @@ _subresources={
 "slices/amount": 0
 },
 "hurt": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_hurt.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dlfavj8ciett",
@@ -8266,7 +8266,7 @@ _subresources={
 "slices/amount": 0
 },
 "idle": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_idle.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ckxycq8cataxj",
@@ -10322,7 +10322,7 @@ _subresources={
 "slices/amount": 0
 },
 "walk": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/beetle/beetle_walk.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://fuc5g2bledex",
