@@ -3,7 +3,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play("Jump")
+	body.animation_player.play("jump")
 	body.vertical_velocity.y = BaseStat.PLAYER.JUMP_VELOCITY
 
 func update(delta: float) -> void:

@@ -8,7 +8,7 @@ signal boss_dead
 
 var _health: int = BaseStat.BOSS.HEALTH
 
-@onready var animation_player: AnimationPlayer = $CharacterModel/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var head_marker: Marker3D = $Markers/HeadMarker
 @onready var web_shot_scene: PackedScene = preload(SceneUID.ENTITIES.WEB_SHOT)
 @onready var state_machine: StateMachine = $StateMachine

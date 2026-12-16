@@ -12,12 +12,12 @@ const WAVE_COOLDOWN: float = 5.0
 var _wave_on_cooldown: bool = false
 
 @onready var _model: Node3D = $Model
-@onready var _animation_player: AnimationPlayer = $Model/AnimationPlayer
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _main_game: MainGame = $/root/MainGame
 
 
 func _ready() -> void:
-	_animation_player.play("Idle")
+	_animation_player.play("idle")
 
 
 func _on_wave_area_body_entered(player: Node) -> void:
@@ -25,8 +25,8 @@ func _on_wave_area_body_entered(player: Node) -> void:
 		_wave_on_cooldown = true
 		_model.look_at(player.global_transform.origin, Vector3.UP, use_model_front)
 		_model.rotation.x = 0.0
-		_animation_player.play("Wave")
-		_animation_player.queue("Idle")
+		_animation_player.play("wave")
+		_animation_player.queue("idle")
 		get_tree().create_timer(WAVE_COOLDOWN).timeout.connect(
 				func(): _wave_on_cooldown = false)
 

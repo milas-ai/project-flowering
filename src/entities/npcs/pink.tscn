@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://v5ufhupi8wd" path="res://src/entities/npcs/npc.gd" id="1_6jilr"]
 [ext_resource type="PackedScene" uid="uid://btlytemld6dva" path="res://assets/models/npcs/npc_2.glb" id="2_a3pt1"]
 [ext_resource type="Script" uid="uid://d0px6yj7h1qdt" path="res://src/stages/util/interactable_area.gd" id="3_xjctl"]
+[ext_resource type="Animation" uid="uid://dtjdux65akcg6" path="res://assets/animations/npcs/npc_2_idle.res" id="4_fsvk8"]
+[ext_resource type="Animation" uid="uid://ckia6pjokaenp" path="res://assets/animations/npcs/npc_2_wave.res" id="5_egbm6"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3ebm0"]
 radius = 0.46
@@ -12,6 +14,12 @@ radius = 5.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mcanb"]
 radius = 3.5
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r32pk"]
+_data = {
+&"idle": ExtResource("4_fsvk8"),
+&"wave": ExtResource("5_egbm6")
+}
 
 [node name="Pink" type="StaticBody3D" unique_id=329246196]
 collision_layer = 16
@@ -42,6 +50,10 @@ metadata/_custom_type_script = "uid://d0px6yj7h1qdt"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DialogArea" unique_id=671410219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 shape = SubResource("SphereShape3D_mcanb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=891536832]
+root_node = NodePath("../Model")
+libraries/ = SubResource("AnimationLibrary_r32pk")
 
 [connection signal="body_entered" from="WaveArea" to="." method="_on_wave_area_body_entered"]
 [connection signal="interacted" from="DialogArea" to="." method="_on_dialog_area_interacted"]

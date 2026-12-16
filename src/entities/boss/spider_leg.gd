@@ -4,7 +4,7 @@ extends Node3D
 
 signal smashed_stone
 
-@onready var _animation_player: AnimationPlayer = $Model/AnimationPlayer
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _material: StandardMaterial3D = $Model/Armature/Skeleton3D/Cylinder_001.get_active_material(0)
 
 

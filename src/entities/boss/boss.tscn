@@ -8,12 +8,26 @@
 [ext_resource type="Script" uid="uid://pwtkerakpwwx" path="res://src/entities/boss/boss_components/state_boss_dead.gd" id="6_4ixus"]
 [ext_resource type="Script" uid="uid://dju2u5mitubdw" path="res://src/entities/boss/boss_components/state_boss_attack.gd" id="6_8steq"]
 [ext_resource type="Script" uid="uid://qhdgkx8d6fw5" path="res://src/entities/boss/boss_components/state_boss_stunned.gd" id="7_o1xea"]
+[ext_resource type="Animation" uid="uid://2fr7lu6wp364" path="res://assets/animations/boss/boss_face_reset.res" id="9_jh033"]
+[ext_resource type="Animation" uid="uid://d2ic85c8pt8cx" path="res://assets/animations/boss/boss_die.res" id="10_we75u"]
+[ext_resource type="Animation" uid="uid://b5hqkgiu8raeu" path="res://assets/animations/boss/boss_fire.res" id="11_tag6p"]
+[ext_resource type="Animation" uid="uid://b8l2h4tju8d8" path="res://assets/animations/boss/boss_hurt.res" id="12_0hs7y"]
+[ext_resource type="Animation" uid="uid://y42h5ocbyct4" path="res://assets/animations/boss/boss_idle.res" id="13_rw513"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nhhn2"]
 radius = 2.5864854
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nhhn2"]
 size = Vector3(3.368164, 3.30542, 3.6629028)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ctxo7"]
+_data = {
+&"RESET": ExtResource("9_jh033"),
+&"die": ExtResource("10_we75u"),
+&"fire": ExtResource("11_tag6p"),
+&"hurt": ExtResource("12_0hs7y"),
+&"idle": ExtResource("13_rw513")
+}
 
 [node name="Boss" type="StaticBody3D" unique_id=344312491]
 collision_layer = 4
@@ -66,3 +80,7 @@ metadata/_custom_type_script = "uid://cqfrn4tljnset"
 [node name="StateBossDead" type="Node" parent="StateMachine" unique_id=1946486279]
 script = ExtResource("6_4ixus")
 metadata/_custom_type_script = "uid://pwtkerakpwwx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=867685714]
+root_node = NodePath("../CharacterModel")
+libraries/ = SubResource("AnimationLibrary_ctxo7")

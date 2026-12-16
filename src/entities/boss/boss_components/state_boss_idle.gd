@@ -3,7 +3,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play_backwards("hit")
+	body.animation_player.play_backwards("hurt")
 	await body.animation_player.animation_finished
 	state_machine.transition_to("StateBossAttack")
 

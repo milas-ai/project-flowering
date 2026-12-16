@@ -9,6 +9,12 @@
 [ext_resource type="Script" uid="uid://cte7ggrq7jija" path="res://src/entities/character/enemies/enemy_components/state_enemy_stunned.gd" id="7_cmt60"]
 [ext_resource type="Script" uid="uid://c34847w1pv5fd" path="res://src/entities/character/enemies/enemy_components/state_enemy_hurt.gd" id="8_yg3ra"]
 [ext_resource type="Script" uid="uid://brw1jfe5clsvm" path="res://src/entities/character/enemies/enemy_components/state_enemy_dead.gd" id="9_bdj5j"]
+[ext_resource type="Animation" uid="uid://45ebamr3yort" path="res://assets/animations/enemies/beetle/beetle_reset.res" id="10_0hv7d"]
+[ext_resource type="Animation" uid="uid://ye2ogp48enm6" path="res://assets/animations/enemies/beetle/beetle_attack.res" id="11_0qv0g"]
+[ext_resource type="Animation" uid="uid://bymhh4ak5585g" path="res://assets/animations/enemies/beetle/beetle_dead.res" id="12_geyhg"]
+[ext_resource type="Animation" uid="uid://dlfavj8ciett" path="res://assets/animations/enemies/beetle/beetle_hurt.res" id="13_k2c4x"]
+[ext_resource type="Animation" uid="uid://ckxycq8cataxj" path="res://assets/animations/enemies/beetle/beetle_idle.res" id="14_2lp5w"]
+[ext_resource type="Animation" uid="uid://fuc5g2bledex" path="res://assets/animations/enemies/beetle/beetle_walk.res" id="15_083ik"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nhhn2"]
 radius = 0.5209961
@@ -19,6 +25,16 @@ radius = 9.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gn4dx"]
 radius = 20.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4xy0p"]
+_data = {
+&"RESET": ExtResource("10_0hv7d"),
+&"attack": ExtResource("11_0qv0g"),
+&"die": ExtResource("12_geyhg"),
+&"hurt": ExtResource("13_k2c4x"),
+&"idle": ExtResource("14_2lp5w"),
+&"walk": ExtResource("15_083ik")
+}
 
 [node name="Beetle" type="CharacterBody3D" unique_id=386571338]
 collision_layer = 4
@@ -79,6 +95,10 @@ metadata/_custom_type_script = "uid://c34847w1pv5fd"
 [node name="StateEnemyDead" type="Node" parent="StateMachine" unique_id=247339223]
 script = ExtResource("9_bdj5j")
 metadata/_custom_type_script = "uid://brw1jfe5clsvm"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=885782633]
+root_node = NodePath("../CharacterModel")
+libraries/ = SubResource("AnimationLibrary_4xy0p")
 
 [connection signal="body_entered" from="NearSight" to="." method="_on_near_sight_body_entered"]
 [connection signal="body_exited" from="NearSight" to="." method="_on_near_sight_body_exited"]

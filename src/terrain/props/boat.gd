@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@onready var _animation_player: AnimationPlayer = $Model/AnimationPlayer
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _invisible_wall: StaticBody3D = $InvisibleWall
 
 

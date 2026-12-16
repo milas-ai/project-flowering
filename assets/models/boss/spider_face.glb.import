@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/entities/boss"
 _subresources={
 "animations": {
 "RESET": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_face_reset.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://2fr7lu6wp364",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "die": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_die.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d2ic85c8pt8cx",
@@ -4154,7 +4154,7 @@ _subresources={
 "slices/amount": 0
 },
 "fire": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_fire.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b5hqkgiu8raeu",
@@ -6210,7 +6210,7 @@ _subresources={
 "slices/amount": 0
 },
 "hit": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_hurt.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b8l2h4tju8d8",
@@ -8266,7 +8266,7 @@ _subresources={
 "slices/amount": 0
 },
 "idle": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_idle.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://y42h5ocbyct4",

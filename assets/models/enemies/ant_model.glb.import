@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/entities/character/enemies"
 _subresources={
 "animations": {
 "RESET": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_reset.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d0psp1x8ne4fl",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "attack": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_attack.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bay7orr2swulj",
@@ -4154,7 +4154,7 @@ _subresources={
 "slices/amount": 0
 },
 "dead": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_dead.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://yee5tfan045n",
@@ -6210,7 +6210,7 @@ _subresources={
 "slices/amount": 0
 },
 "hurt": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_hurt.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b00qseno4n8pr",
@@ -8266,7 +8266,7 @@ _subresources={
 "slices/amount": 0
 },
 "idle": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_idle.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://djf3t6qju8qw6",
@@ -10322,7 +10322,7 @@ _subresources={
 "slices/amount": 0
 },
 "walk": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/enemies/ant/ant_walk.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://s721lvpjf7u1",

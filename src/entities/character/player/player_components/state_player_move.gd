@@ -7,9 +7,9 @@ var _speed: float = BaseStat.PLAYER.SPEED
 
 func enter() -> void:
 	if state_machine.running_pressed:
-		body.animation_player.play("Run")
+		body.animation_player.play("run")
 	else:
-		body.animation_player.play("Walk")
+		body.animation_player.play("walk")
 
 
 func update(delta: float) -> void:

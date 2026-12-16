@@ -42,7 +42,7 @@ materials/extract_path="res://assets/materials/entities/boss"
 _subresources={
 "animations": {
 "RESET": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_leg_reset.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d0j40ben5skqr",
@@ -2098,7 +2098,7 @@ _subresources={
 "slices/amount": 0
 },
 "stomp": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/animations/boss/boss_stomp.res",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://csq2unrn6twk1",

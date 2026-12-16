@@ -6,7 +6,7 @@ extends State
 
 
 func enter() -> void:
-	body.animation_player.play("Block")
+	body.animation_player.play("block")
 	_shield.process_mode = Node.PROCESS_MODE_INHERIT
 
 
@@ -16,5 +16,5 @@ func update(delta: float) -> void:
 
 
 func exit() -> void:
-	body.animation_player.play_backwards("Block")
+	body.animation_player.play_backwards("block")
 	_shield.process_mode = Node.PROCESS_MODE_DISABLED
