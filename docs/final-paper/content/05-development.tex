@@ -671,3 +671,68 @@ cristal no cenário, exibido na Figura \ref{fig:crystal_final}.
 	\includegraphics[width=0.7\textwidth]{crystal_final}
 	\caption{Resultado final.}\label{fig:crystal_final}
 \end{figure}
+
+\subsection{\textit{God-Rays}}
+\label{sec:god_rays}
+
+Nos lugares onde o jogador obtém um novo item aparecem feixes de luz amarelos, chamados de \textit{god-rays}.
+Para simular esse fenômeno volumétrico sem
+recorrer a cálculos de alto custo computacional, adota-se uma
+aproximação baseada em geometria e \textit{shader}.
+
+Inicialmente, pirâmides de base quadrada com altura proporcionalmente muito
+superior à da base são utilizadas como geometria para os feixes. Para que se
+comportem como luz, emprega-se o modo de mistura aditiva na renderização.
+Isoladamente, porém, essa abordagem produz bordas duras, distintas do aspecto
+suave esperado (Figura \ref{fig:godray_hard}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godray_hard}
+	\caption{Resultado inicial com arestas duras.}\label{fig:godray_hard}
+\end{figure}
+
+Para suavizar as bordas, estima-se a espessura atravessada pela linha de visão
+no interior da geometria: quanto maior o percurso dentro do volume, maior a
+densidade aparente, e quanto menor o percurso, menor a visibilidade. Esse cálculo
+é obtido subtraindo-se a distância associada às faces voltadas para a câmera em
+relação àquelas com normal oposta, conforme ilustrado na
+Figura \ref{fig:godray_explanation}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godray_explanation}
+	\caption{Esquema do cálculo de espessura a partir da diferença entre faces do volume.}\label{fig:godray_explanation}
+\end{figure}
+
+Embora esse cálculo produza a suavização desejada, o uso de geometria ainda
+impede que as luzes da cena iluminem superfícies situadas no interior dos
+feixes (Figura \ref{fig:godrays_occluding}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godrays_occluding}
+	\caption{Oclusão da iluminação interna causada pela geometria do feixe.}\label{fig:godrays_occluding}
+\end{figure}
+
+Para contornar esse problema,
+desativa-se o teste de profundidade padrão nesse \textit{shader}, permitindo que
+as luzes do cenário não sejam bloqueadas por ele. Mas, como efeito colateral, os
+feixes passam a ser renderizados sobre toda a geometria, e para corrigir isso,
+realiza-se um teste de profundidade manual no próprio \textit{shader}
+(Figura \ref{fig:godray_depth_test}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{godray_no_depth_test}
+		\caption{Feixes com teste de profundidade padrão desabilitado.}\label{fig:godray_depth_test:with}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{godray_depth_test}
+		\caption{Feixes com teste de profundidade manual no \textit{shader}.}\label{fig:godray_depth_test:without}
+	\end{subfigure}
+	\caption{Correção da ordem de renderização.}\label{fig:godray_depth_test}
+\end{figure}
