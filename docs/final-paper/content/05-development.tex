@@ -8,7 +8,8 @@ arquitetura e direção visual adotadas para transformar a proposta em uma exper
 em seis fases. Ao longo das seções seguintes, são abordados os sistemas de visualização e
 câmera, a física e a dinâmica de movimentação do personagem, a organização das entidades por
 meio de máquinas de estados, controles de colisão e navegação, além das mecânicas associadas
-aos itens, da estruturação das fases e dos recursos visuais que compõem os ambientes.
+aos itens, da estruturação das fases e dos recursos visuais que compõem os ambientes. Todos
+os códigos mencionados neste capítulo se referem à versão $1.0.0$ do projeto.
 
 \section{Pixelização}
 \label{sec:pixelizacao}
@@ -19,7 +20,8 @@ imagem final, mas sim por uma redução direta da resolução de renderização.
 Em vez de renderizar a cena em resolução normal e executar um cálculo
 adicional de pós-processamento apenas para reduzir a qualidade visual,
 renderizar diretamente em uma resolução interna menor evita trabalho
-desnecessário e economiza processamento da GPU.
+desnecessário e economiza processamento da GPU. A \textbf{Cena} descrita nesta seção
+pode ser encontrada em \href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/globals/main\_game/main\_game.tscn}{src/globals/main\_game/main\_game.tscn}.
 
 O projeto adota uma resolução base de referência de $1600 \times 1200$ com o modo
 de `esticar' configurado em \textbf{\textit{keep\_height}} na Godot, mantendo a altura de $1200$ \textit{pixels} como
@@ -61,7 +63,7 @@ câmera, detalhados na próxima seção.
 
 O sistema de câmera foi estruturado para oferecer uma visão isométrica em
 projeção ortogonal com rotação livre em {\boldmath $360^\circ$} ao redor do personagem. Na
-hierarquia da cena, um nó \textbf{CameraPivot} (\textbf{Node3D}) atua como filho do nó \textbf{Player}
+hierarquia da cena (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/entities/character/player/player.tscn}{src/entities/character/player.tscn}), um nó \textbf{CameraPivot} (\textbf{Node3D}) atua como filho do nó \textbf{Player}
 (\textbf{CharacterBody3D}), iniciando com rotação de {\boldmath $45^\circ$} no eixo \textbf{Y} e {\boldmath $0^\circ$} nos eixos \textbf{X}
 e \textbf{Z}, ilustrado na Figura \ref{fig:camera_rotation}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
 parâmetro \textbf{\textit{size}} igual a $\mathbf{15}$ metros --- esse valor representa o total de metros
@@ -119,7 +121,7 @@ Para manter a resposta de rotação coerente com a configuração visual e a
 sensibilidade escolhida pelo jogador, ambas as funções escalam o
 deslocamento horizontal pela sensibilidade configurada, pelo nível de pixelização,
 e por constantes de conversão específicas escolhidas por periférico, com sinal negativo para alinhar o sentido
-da rotação ao comando, como mostrado no Programa \ref{prog:camera}. Diferentemente do deslocamento suavizado do personagem
+da rotação ao comando, como mostrado no Programa \ref{prog:camera} (encontrado em \href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/entities/character/player/player\_components/player\_input.gd}{src/entities/character/player/player\_components/player\_input.gd}). Diferentemente do deslocamento suavizado do personagem
 --- que emprega \textbf{\textit{lerpfd}} e será detalhado na próxima seção ---, a rotação do
 pivô responde diretamente aos valores de entrada de cada evento/atualização.
 
@@ -136,7 +138,7 @@ Para que os comandos acompanhem o ponto de vista isométrico mesmo durante a rot
 câmera em {\boldmath $360^\circ$}, a entrada direcional lida do teclado ou do controle é
 rotacionada de acordo com a orientação atual do pivô da câmera e convertida para a direção no
 mundo. Em seguida, essa direção passa por uma função própria de interpolação ajustada ao tempo
-de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do projeto a partir da
+de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do projeto (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/util/math.gd}{util/math.gd}) a partir da
 formulação exponencial popularizada na palestra que pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken} (\cite{lerp}), com
 suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
 padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
@@ -179,7 +181,8 @@ detalhada na seção a seguir.
 
 Para organizar os diferentes comportamentos do jogador e dos inimigos sem concentrar toda a
 lógica em estruturas condicionais extensas, o projeto adota uma arquitetura baseada em
-\textbf{máquina de estados}. Cada estado encapsula uma ação ou condição específica --- como
+\textbf{máquina de estados} --- encontrada nas pastas \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/player/player\_components/}{player/player\_components/} e \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/enemies/enemy\_components}{enemies/enemy\_components/}
+em \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character}{src/entities/character/}. Cada estado encapsula uma ação ou condição específica --- como
 repouso, andando, correndo, pulando, deslizando ou atordoado, além das rotinas dos
 inimigos ---, definindo o que ocorre ao entrar, durante a atualização e ao sair daquele
 comportamento, o que inclui acionar a animação correspondente a cada ação. As transições, portanto,
@@ -230,11 +233,13 @@ específicas, evitando que colisões físicas comuns ou contatos acidentais seja
 golpes válidos. A Figura \ref{fig:collision_boxes} ilustra as duas caixas de colisão da formiga,
 onde a caixa amarela representa a área que aplica dano quando o jogador entra em contato durante seu
 ataque; e a cápsula azul representa a área que recebe dano e interage fisicamente com o jogador, sem
-ser considerada uma área de golpe válida.
+ser considerada uma área de golpe válida. Todos os estados de interação do jogador descritos nessa
+seção podem ser encontrados em \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/player/player\_components/}{src/entities/character/player/player\_components/}
+conforme descrito na Seção \ref{sec:entidades}.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\textwidth]{collision-boxes}
+	\includegraphics[width=0.63\textwidth]{collision-boxes}
 	\caption{Caixas de colisão utilizadas para detectar interações da formiga.}\label{fig:collision_boxes}
 \end{figure}
 
@@ -385,7 +390,7 @@ retome a jornada a partir do início daquela fase. Essa decisão simplifica o ge
 estado das entidades e quebra-cabeças internos de cada ambiente, mantendo o foco da
 progressão na conclusão de cada etapa. Já a passagem entre diferentes ambientes é demarcada
 por vinhetas de transição (Figura \ref{fig:vignette}) desenvolvidas para suavizar a troca de cena e reforçar a continuidade narrativa
-do deslocamento pelo mundo.
+do deslocamento pelo mundo (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/shaders/vignette.gdshader}{src/shaders/vignette.gdshader}).
 
 \begin{figure}[H]
 	\centering
