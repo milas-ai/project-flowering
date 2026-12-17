@@ -100,7 +100,7 @@ ajustes disponíveis e a entrada nas fases.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{menu-settings}
+	\includegraphics[width=0.8\textwidth]{menu-settings}
 	\caption{O Menu de Configurações segue o comportamento do Principal.}\label{fig:menu_settings}
 \end{figure}
 
@@ -115,12 +115,12 @@ longo das fases.
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{garden-prologue}
 		\caption{Prólogo.}\label{fig:garden:prologue}
 	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.45\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{garden-epilogue}
 		\caption{Epílogo.}\label{fig:garden:epilogue}
@@ -136,31 +136,54 @@ volta a crescer e se desenvolver, refletindo o desfecho da jornada (Figura \ref{
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{\textit{Sr. Cara}. Protagonista da obra, possui onze animações no total.}\label{fig:protagonist}
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{player-fall}
+		\caption{Animação de queda.}\label{fig:protagonist:fall}
+	\end{subfigure}
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{player-push}
+		\caption{Animação de empurrão.}\label{fig:protagonist:push}
+	\end{subfigure}
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{player-stun}
+		\caption{Animação de atordoamento.}\label{fig:protagonist:stun}
+	\end{subfigure}
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{player-slide}
+		\caption{Animação de deslize.}\label{fig:protagonist:slide}
+	\end{subfigure}
+	\begin{subfigure}{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{player}
+		\caption{Modelo em repouso.}\label{fig:protagonist:idle}
+	\end{subfigure}
+	\caption{Protagonista da obra, possui onze animações no total.}\label{fig:protagonist}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{npc-pink}
 		\caption{\textit{Pinky}.}\label{fig:npcs:pinky}
 	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{npc-brown}
 		\caption{\textit{Brown}.}\label{fig:npcs:brown}
 	\end{subfigure}
-
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{npc-orange}
 		\caption{\textit{Orange}.}\label{fig:npcs:orange}
 	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{npc-green}
 		\caption{\textit{Green}.}\label{fig:npcs:green}
 	\end{subfigure}
 	\caption{Todos possuem duas animações diferentes, uma em repouso e uma acenando.}\label{fig:npcs}
@@ -172,35 +195,42 @@ identificação imediata pelo jogador.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
+	\includegraphics[width=0.75\textwidth]{npc-mayor}
 	\caption{\textit{Prefeito}. Também possui animação de repouso e de aceno.}\label{fig:mayor}
 \end{figure}
 
 Já os inimigos são baseados em insetos, mantendo coerência temática com o
 cenário natural do jogo e utilizando comportamentos inspirados em suas
 contrapartes reais para tornar suas ações mais previsíveis durante o combate.
-Entre os tipos presentes, o besouro (Figura \ref{fig:enemies:bettle}) ataca à distância disparando ácido, a
+Entre os tipos presentes, o besouro (Figura \ref{fig:enemies:beetle}) ataca à distância disparando ácido, a
 formiga (Figura \ref{fig:enemies:ant}) realiza ataques corpo a corpo por meio de mordidas e o tatu-bolinha (Figura \ref{fig:enemies:roly})
-utiliza o rolamento como mecânica de ataque e deslocamento.
+utiliza o rolamento como mecânica de ataque e deslocamento. O inimigo final é a aranha gigante (Figura \ref{fig:enemies:spider}),
+que será descrita em maior detalhe na próxima seção.
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.32\textwidth}
+	\begin{subfigure}{0.26\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{Besouro.}\label{fig:enemies:bettle}
+		\includegraphics[width=\textwidth]{beetle}
+		\caption{Besouro.}\label{fig:enemies:beetle}
 	\end{subfigure}
-	\begin{subfigure}{0.32\textwidth}
+	\begin{subfigure}{0.26\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{ant}
 		\caption{Formiga.}\label{fig:enemies:ant}
 	\end{subfigure}
-	\begin{subfigure}{0.32\textwidth}
+	\begin{subfigure}{0.4067\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
+		\includegraphics[width=\textwidth]{roly-poly}
 		\caption{Tatu-bolinha.}\label{fig:enemies:roly}
 	\end{subfigure}
 	\caption{Cada inimigo possui cinco animações que correspondem a seus diferentes estados.}\label{fig:enemies}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{boss-head}
+	\caption{Aranha Gigante. Possui cinco animações diferentes.}\label{fig:enemies:spider}
 \end{figure}
 
 Essa relação entre aparência e comportamento contribui para o entendimento das ameaças sem
@@ -210,254 +240,295 @@ depender de explicações expositivas.
 \label{sec:progressao}
 
 Essa seção apresenta um resumo do que pode ser encontrado nas diferentes etapas da jornada do protagonista --- Prólogo, Montanha,
-Caverna, Floresta, Arena Final, Epílogo. No prólogo, o jogador é apresentado à vila das criaturas e à narrativa do jogo. A atmosfera da vila é degradada,
+Caverna, Floresta, Arena Final, Epílogo.
+
+\subsection{Prólogo}
+
+Nesse ambiente, o jogador é apresentado à vila das criaturas e à narrativa do jogo. A atmosfera da vila é degradada,
 com vegetação murcha e descolorida, além de uma névoa que diminui o contraste de ambiente (Figura \ref{fig:village}).
+Aqui também é possível observar interações com os \textit{NPCs} (Figura \ref{fig:village_npcs}).
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:village:a}
+		\includegraphics[width=\textwidth]{village1}
 	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:village:b}
+		\includegraphics[width=\textwidth]{village2}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:village}
+	\caption{Cenário da vila durante o prólogo.}\label{fig:village}
 \end{figure}
 
-Nela, também temos interações com os \textit{NPCs} (Figura \ref{fig:village_npcs}).
-
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{Lorem Ipsum.}\label{fig:village_npcs}
+	\includegraphics[width=0.8\textwidth]{village3}
+	\caption{Exemplo de interação com NPC na vila.}\label{fig:village_npcs}
 \end{figure}
 
-Na primeira fase do jogo, a montanha, temos uma apresentação mais alegre e ensolarada, com cores vibrantes de
-vegetação e água (Figura \ref{fig:mountain_happy}).
+\pagebreak
+\subsection{Montanha}
+
+Na primeira fase do jogo, a montanha, o jogador encontra uma apresentação mais alegre e ensolarada,
+com cores vibrantes de vegetação e água (Figura \ref{fig:mountain_happy}).
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{Lorem Ipsum.}\label{fig:mountain_happy}
+	\includegraphics[width=0.67\textwidth]{mountain1}
+	\caption{Cenário da montanha durante o início do jogo.}\label{fig:mountain_happy}
 \end{figure}
 
 Nela, o besouro atirador de projéteis destaca a implementação de partículas 3D. Ainda não
-conseguindo se defender, o jogador pode apenas fugir desses inimigos, explorando os desafios com pulos perigosos (Figura \ref{fig:mountain_danger}).
+conseguindo se defender, o jogador pode apenas fugir desses inimigos, explorando os
+desafios com pulos perigosos (Figura \ref{fig:mountain_danger}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{mountain2}
+		\caption{Besouros atirando projéteis no jogador.}\label{fig:mountain_danger:a}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{mountain3}
+		\caption{Jogador escalando a montanha.}\label{fig:mountain_danger:b}
+	\end{subfigure}
+	\caption{Desafios encontrados durante a fase da montanha.}\label{fig:mountain_danger}
+\end{figure}
+
+Após encontrar a tampa, o jogador se torna capaz de bloquear projéteis e explorar
+a mecânica de deslizamento, que se intensifica em desafios mais difíceis com o
+decorrer da fase (Figura \ref{fig:mountain_lid}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{mountain4}
+		\caption{Jogador encontrando a tampa.}\label{fig:mountain_lid:a}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{mountain5}
+		\caption{Personagem se defendendo de projéteis.}\label{fig:mountain_lid:b}
+	\end{subfigure}
+	\caption{O desbloqueio de novas mecânicas transforma a jogabilidade do estágio.}\label{fig:mountain_lid}
+\end{figure}
+
+É possível utilizar a habilidade de deslizamento liberada para conservar velocidade
+e executar pulos antes muito longos para serem feitos apenas com a velocidade de
+corrida (Figura \ref{fig:mountain_fall}). A fase finaliza em uma longa rampa com
+uma entrada para a próxima, a caverna.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{mountain6}
+	\caption{Personagem pulando por cima de um abismo.}\label{fig:mountain_fall}
+\end{figure}
+
+\pagebreak
+\subsection{Caverna}
+
+No ambiente escuro da caverna, há pilares brilhantes de cristal que guiam o
+caminho e servem como plataformas (Figura \ref{fig:cave_crystal}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.62\textwidth]{cave1}
+	\caption{Jogador utilizando os cristais para explorar a caverna.}\label{fig:cave_crystal}
+\end{figure}
+
+Neste lugar é apresentada a formiga (Figura \ref{fig:cave_ant}), que introduz combate corpo a corpo,
+contrastando com o besouro que ataca à distância.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.62\textwidth]{cave2}
+	\caption{Formiga tentando morder o jogador.}\label{fig:cave_ant}
+\end{figure}
+
+Em uma seção da fase, um caminho está sendo bloqueado por um dos pilares de
+cristal, sugerindo que há uma maneira de retirá-lo de lá. Esse enigma é
+solucionado ao desbloquear a tesoura, com a qual o jogador consegue, além
+de golpear inimigos (Figura \ref{fig:cave_ant_attack}), empurrar os pilares para solucionar desafios espalhados
+ao longo do caminho (Figura \ref{fig:cave_challenge}).
 
 \begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:mountain_danger:a}
+		\includegraphics[width=\textwidth]{cave3}
 	\end{subfigure}
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:mountain_danger:b}
+		\includegraphics[width=\textwidth]{cave5}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:mountain_danger}
+	\caption{Cristal sendo empurrado para liberar a passagem.}\label{fig:cave_challenge}
 \end{figure}
-
-Após desbloquear a tampa, perdida numa clareira, o jogador se torna capaz de bloquear projéteis e explorar a
-mecânica de deslizamento, que se intensifica em desafios mais difíceis com o decorrer da fase (Figura \ref{fig:mountain_lid}).
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:mountain_lid:a}
-	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:mountain_lid:b}
-	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:mountain_lid}
+	\includegraphics[width=0.62\textwidth]{cave4}
+	\caption{Jogador atacando a formiga com a tesoura.}\label{fig:cave_ant_attack}
 \end{figure}
 
-É possível utilizar também a habilidade aprendida para conservar velocidade e alcançar pulos antes muito compridos
-para serem atravessáveis com a velocidade de corrida (Figura \ref{fig:mountain_fall}). A fase finaliza em uma longa rampa com uma entrada para a próxima, a caverna.
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{É possível ver o personagem se lançando por cima de um abismo.}\label{fig:mountain_fall}
-\end{figure}
-
-No ambiente escuro da caverna, encontramos pilares brilhantes de cristal que guiam o caminho e servem como
-plataformas (Figura \ref{fig:cave_crystal}).
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{Lorem Ipsum.}\label{fig:cave_crystal}
-\end{figure}
-
-Neste lugar encontramos a formiga, que introduz um combate corpo a corpo, agora em menor distância
-do que o besouro (Figura \ref{fig:cave_ant}).
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{Lorem Ipsum.}\label{fig:cave_ant}
-\end{figure}
-
-Em uma seção da fase, um caminho está sendo bloqueado por um dos pilares de cristal, sugerindo
-que há uma maneira de retirá-lo de lá. Esse enigma é solucionado ao desbloquear a tesoura, com a qual o jogador
-consegue, além de golpear inimigos, empurrar os pilares para solucionar desafios espalhados ao longo do caminho (Figura \ref{fig:cave_challenge}).
+Esses desafios se apresentam de forma simples no começo, e ficam cada vez
+mais complexos. Para concluir a fase, é necessário reunir três pilares que
+farão papel de plataformas para escalar uma parede e sair da caverna (Figura \ref{fig:cave_end}).
 
 \begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_challenge:a}
+		\includegraphics[width=\textwidth]{cave6}
 	\end{subfigure}
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_challenge:b}
+		\includegraphics[width=\textwidth]{cave7}
 	\end{subfigure}
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_challenge:c}
+		\includegraphics[width=\textwidth]{cave8}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:cave_challenge}
+	\caption{Jogador reunindo pilares para escalar a parede.}\label{fig:cave_end}
 \end{figure}
 
-Esses desafios se apresentam de forma simples no começo, e ficam cada vez mais complexos. Para concluir a fase,
-é necessário reunir 3 pilares que farão papel de plataformas para escalar uma parede e sair da caverna (Figura \ref{fig:cave_end}).
+\subsection{Floresta}
 
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_end:a}
-	\end{subfigure}
-	\begin{subfigure}{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_end:b}
-	\end{subfigure}
-	\begin{subfigure}{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:cave_end:c}
-	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:cave_end}
-\end{figure}
-
-Na fase da floresta, o ambiente escuro e chuvoso é contrastado pelas luzes quentes e amarelas. Aqui, o jogador
-é desafiado pelo tatu-bolinha explosivo, que se detona numa explosão de partículas, capaz de destruir rochas e
-liberar caminhos obstruídos (Figura \ref{fig:forest_roly}).
+Na fase da floresta, o ambiente escuro e chuvoso é contrastado pelas
+luzes quentes e amarelas (Figura \ref{fig:forest_beggining:a}). Aqui,
+o jogador é desafiado pelo tatu-bolinha explosivo, que se detona numa
+explosão de partículas, capaz de destruir rochas e liberar caminhos
+obstruídos (Figura \ref{fig:forest_beggining:b}).
 
 \begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_roly:a}
+		\includegraphics[width=\textwidth]{forest1}
+		\caption{Poste de luz na floresta.}\label{fig:forest_beggining:a}
 	\end{subfigure}
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_roly:b}
+		\includegraphics[width=\textwidth]{forest2}
+		\caption{Jogador sendo atacado por tatus-bolinha.}\label{fig:forest_beggining:b}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:forest_roly}
+	\caption{Introdução ao ambiente da floresta.}\label{fig:forest_beggining}
 \end{figure}
 
-No meio dessa fase há um labirinto que une todas suas seções. Para que o jogador percorra as seções na sequência
-planejada, partes do labirinto são cobertas por uma neblina densa pela qual não é possível enxergar através (Figura \ref{fig:forest_maze}).
+No meio do estágio, há um labirinto que une todas suas seções. Para que
+o jogador percorra na sequência planejada, partes do labirinto são
+cobertas por uma neblina densa pela qual não é possível enxergar
+através (Figura \ref{fig:forest_maze}).
 
 \begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_maze:a}
+		\includegraphics[width=\textwidth]{forest3}
 	\end{subfigure}
 	\begin{subfigure}{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_maze:b}
+		\includegraphics[width=\textwidth]{forest4}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:forest_maze}
+	\caption{Labirinto da floresta com neblina roxa densa.}\label{fig:forest_maze}
 \end{figure}
 
-Esse problema é solucionado após encontrar o vaga-lume, item que permite interagir com as luzes do cenário e
-acendê-las, além de dissipar a neblina que antes ofuscava parte do cenário e também atordoar inimigos (Figura \ref{fig:forest_firefly}).
-
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_firefly:a}
-	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_firefly:b}
-	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:forest_firefly}
-\end{figure}
-
-A floresta também conta com uma seção com neblina mais densa, não dissipável com o
-vaga-lume, onde a luz apenas consegue iluminar a área ao seu redor (Figura \ref{fig:forest_dark}).
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{placeholder}
-	\caption{Lorem Ipsum.}\label{fig:forest_dark}
-\end{figure}
-
-Na última seção é preciso utilizar o tatu-bolinha
-para explodir uma rocha bloqueando o caminho e prosseguir para a árvore, onde se encontra o chefe final (Figura \ref{fig:forest_end}).
-
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_end:a}
-	\end{subfigure}
-	\begin{subfigure}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:forest_end:b}
-	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:forest_end}
-\end{figure}
-
-Dentro da árvore, a \textbf{Aranha Gigante} é desafiada. Ela atira bolas de teia pela boca e tenta pisotear o jogador com suas patas.
-Para derrotá-la é preciso
-reunir todos os conhecimentos e mecânicas aprendidos: bloqueamos seus projéteis de teia com o escudo (Figura \ref{fig:boss_fight:a}); empurramos
-pedras destrutíveis para danificar suas pernas duante o pisoteio (Figura \ref{fig:boss_fight:b}); e a atordoamos com o vaga-lume para poder golpeá-la (Figura \ref{fig:boss_fight:c}).
+Esse problema é solucionado após encontrar o vaga-lume, item que
+permite interagir com as luzes do cenário e acendê-las, além de
+dissipar a neblina que antes ofuscava parte do cenário e também
+atordoar inimigos (Figura \ref{fig:forest_firefly}).
 
 \begin{figure}[H]
 	\centering
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:boss_fight:a}
+		\includegraphics[width=\textwidth]{forest5}
 	\end{subfigure}
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:boss_fight:b}
+		\includegraphics[width=\textwidth]{forest6}
 	\end{subfigure}
 	\begin{subfigure}{0.32\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{placeholder}
-		\caption{}\label{fig:boss_fight:c}
+		\includegraphics[width=\textwidth]{forest7}
 	\end{subfigure}
-	\caption{Lorem ipsum.}\label{fig:boss_fight}
+	\caption{Obtenção e interações do vaga-lume.}\label{fig:forest_firefly}
+\end{figure}
+
+A floresta também conta com uma seção com neblina mais densa,
+não dissipável com o vaga-lume, onde a luz apenas consegue iluminar
+a área ao seu redor (Figura \ref{fig:forest_dark}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.64\textwidth]{forest8}
+	\caption{Neblina densa acinzentada.}\label{fig:forest_dark}
+\end{figure}
+
+Na última seção é preciso utilizar o tatu-bolinha para explodir uma
+rocha bloqueando o caminho e prosseguir para a árvore, onde se
+encontra o chefe final (Figura \ref{fig:forest_end}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{forest9}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{forest10}
+	\end{subfigure}
+	\caption{Jogador atordoando o tatu-bolinha ao lado da rocha que bloqueia o caminho.}\label{fig:forest_end}
+\end{figure}
+
+\subsection{Arena Final}
+
+Dentro da árvore, a \textbf{Aranha Gigante} é desafiada. Ela atira
+bolas de teia pela boca e tenta pisotear o jogador com suas patas.
+Para derrotá-la é preciso reunir todos os conhecimentos e mecânicas
+aprendidos: bloquear seus projéteis de teia com o escudo
+(Figura \ref{fig:boss_fight:a}); empurrar pedras destrutíveis para
+danificar suas pernas duante o pisoteio (Figura \ref{fig:boss_fight:b});
+e atordar com o vaga-lume para poder golpeá-la (Figura \ref{fig:boss_fight:c}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{spider1}
+		\caption{Bloqueando projéteis de teia.}\label{fig:boss_fight:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{spider2}
+		\caption{Empurrando pedras destrutíveis.}\label{fig:boss_fight:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{spider3}
+		\caption{Atordoando a aranha.}\label{fig:boss_fight:c}
+	\end{subfigure}
+	\caption{Ciclo de combate contra a Aranha Gigante.}\label{fig:boss_fight}
+\end{figure}
+
+\subsection{Epílogo}
+
+Após derrotar a aranha, o jogador retorna à vila, agora colorida e florida,
+com os \textit{NPCs} celebrando a vitória do herói (Figura \ref{fig:epilogue}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{epilogue1}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{epilogue2}
+	\end{subfigure}
+	\caption{Cenário da vila durante o epílogo.}\label{fig:epilogue}
 \end{figure}
