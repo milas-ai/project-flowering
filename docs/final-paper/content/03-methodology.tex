@@ -1,0 +1,240 @@
+%!TeX root=../main.tex
+
+\chapter{Metodologia}
+\label{cap:metodologia}
+
+Devido a natureza do projeto em grupo, foram adotadas diversas convenções
+de documentação, controle de versão e sistemas de gerenciamento para
+conservar o fluxo de desenvolvimento.
+
+\section{Projeto}
+\label{sec:projeto}
+
+O jogo foi desenvolvido utilizando o software Godot (\cite{godot}), que é uma ferramenta
+de desenvolvimento de jogos. Foi utilizada sua própria linguagem (GDScript),
+que é uma linguagem de alto-nível e orientada a objetos, com uma sintaxe
+similar a python. O objetivo dessa linguagem é ser otimizada e fortemente
+integrada à Godot Engine, permitindo maior flexibilidade de criação e integração.
+Para manter o código-fonte organizado, e legível para todos os integrantes, foi
+adotada a convenção de estilo oficial do GDScript, que pode ser encontrada em sua
+documentação (\cite{gdscript}).
+
+Para gerenciar as versões do projeto, foi criado um repositório no Github,
+onde foram adotadas e adaptadas as convenções semânticas estabelecidas em
+\textbf{padroes-de-commit} (\url{https://github.com/iuricode/padroes-de-commits}), um repositório
+brasileiro com quase 10 mil estrelas. O padrão descrito por esse grupo descreve um
+\textit{commit} como:
+\begin{verbatim}
+	:emoji: tipo(escopo opcional): descrição
+\end{verbatim}
+
+\begin{description}
+	\item[emoji:] Representa o \textit{commit} visualmente de acordo com a tabela de emojis
+	estabelecida. É recomendado, porém não é obrigatório.
+	\item[tipo:] Representa o tipo do \textit{commit}, como \textit{feat} ou \textit{fix}.
+	\item[escopo:] Representa o escopo do \textit{commit}, como \textit{ui} ou \textit{gameplay}. 
+	\item[!:]  Opcional. Indica que o \textit{commit} é uma mudança que quebra a compatibilidade
+	com versões anteriores. Como em \textit{feat(ui)!: change button style}.
+	\item[descrição:] Resumo curto do que foi alterado no \textit{commit}. Deve ser escrito no
+	imperativo.
+\end{description}
+
+Para este projeto não foram utilizados os fatores opcionais, portanto os \textit{commits}
+seguiram os seguintes exemplos de formatação:
+
+\begin{verbatim}
+	fix: update fallback paths for player animations 
+	feat: add navmeshes to stage platforms 
+	refactor: move animation_player initialization to Character class 
+\end{verbatim}
+
+Mantendo desta forma os \textit{commits} concisos, sem necessidade de descrições detalhadas para cada um.
+
+Quanto ao fluxo de desenvolvimento, foi adotado o modelo \textit{GitHub Flow} (\cite{github-flow}),
+que é similar ao modelo \textit{trunk-based} por manter uma linha principal contínua e
+organizar as alterações em \textit{branches} próprias integradas via \textit{Pull Request}.
+A \textit{branch main} foi estabelecida como uma \textit{branch} protegida, então não é possível realizar \textit{commits}
+ou \textit{merge} nela sem permissão do dono do repositório. Desta forma, a \textit{branch} principal do projeto
+recebe apenas códigos completos e funcionais.
+
+
+\section{Gestão}
+\label{sec:desenvolvimento}
+
+Para o fluxo de desenvolvimento foi aplicado o método ágil \textit{Kanban}, onde
+cada tarefa foi separada em \textbf{Planejado}, \textbf{Desenvolvimento}, \textbf{Testes}, \textbf{Completo} (Figura \ref{fig:obsidian:a}).
+Quando no estado \textbf{Completo} a tarefa era avaliada por outro integrante para uma
+segunda opinião e só depois de ser aceita na branch main que era removida da
+lista de tarefas. As tarefas eram definidas em reuniões online esporádicas,
+troca de mensagens ou encontros presenciais onde os integrantes do grupo se
+ajudavam em alguma área complexa ou que estavam tendo dificuldades, por meio
+de \textit{pair programming} ou \textit{brainstorm}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{\textwidth}
+		\centering
+		\includegraphics[width=0.82\textwidth]{obsidian}
+		\caption{Aplicação do \textit{Kanban}.}\label{fig:obsidian:a}
+	\end{subfigure}
+	\caption{Templates criados pelo grupo para o software Obsidian (\cite{obsidian}).}\label{fig:obsidian}
+\end{figure}
+
+Para manter esse controle foi utilizado o \textit{software} Obsidian, uma ferramenta de
+organização e anotação de projetos. Foram criados dois templates neste \textit{software}:
+\textbf{Devlogs} e \textbf{Tasks}. Os \textbf{Devlogs} contêm anotações rápidas sobre o que foi feito, quando
+e por quem, referências utilizadas como tutoriais, documentações e artigos, e a
+opção de atrelar uma \textbf{Task} (tarefa) ao \textit{devlog} daquele dia (Figura \ref{fig:obsidian:b}). Cada \textbf{Task} contém uma
+descrição simples e concisa que pode ser subdividida em várias etapas que compõem a
+tarefa. Cada tarefa pode ser atribuída a uma ou mais pessoas.
+
+\begin{figure}[htbp]
+	\ContinuedFloat
+	\centering
+	\begin{subfigure}{\textwidth}
+		\centering
+		\includegraphics[width=0.82\textwidth]{devlog}
+		\caption{Exemplo de \textit{devlog}.}\label{fig:obsidian:b}
+	\end{subfigure}
+	\caption[]{Templates criados pelo grupo para o software Obsidian (\cite{obsidian}) (conclusão).}
+\end{figure}
+
+
+\section{Organização}
+\label{sec:organization}
+
+O código-fonte, os recursos artísticos e a documentação do projeto foram estruturados
+de forma modular, visando a separação de responsabilidades e a manutenibilidade do
+\textit{software}. A arquitetura de diretórios do repositório está dividida em quatro pastas
+principais: \textbf{docs}, \textbf{assets}, \textbf{src} e \textbf{util}, conforme descrito a seguir:
+
+\begin{description}
+	\item[docs/:] Concentra toda a documentação gerada ao longo do projeto, incluindo o
+	\textit{site}, a monografia acadêmica e os arquivos de apresentação.
+	\item[assets/:] Agrega todos os arquivos de recursos estáticos consumidos pela
+	\textit{engine} e pelos \textit{scripts}. É subdividido em elementos como modelos tridimensionais,
+	malhas poligonais, texturas, animações, fontes tipográficas, partículas, diálogos
+	estruturados, arquivos de imagem e componentes gráficos de HUD.
+	\item[util/:] Contém funções auxiliares de propósito geral e ferramentas de suporte
+	reutilizáveis por diferentes módulos do sistema, promovendo a reutilização de código
+	e a redução de acoplamento.
+	\item[src/:] Representa o núcleo lógico do sistema, contendo o código-fonte responsável
+	pelo comportamento do jogo. A estrutura interna divide-se em subdomínios como:
+
+	\begin{itemize}
+		\item \textbf{Áudio}: Implementação e reprodução de efeitos sonoros e música.
+		\item \textbf{Entidades}: Dividido em \textit{scripts} de lógica de controle do jogador,
+		interações físicas, implementação de objetos instanciáveis e máquina de
+		estados dos inimigos e do jogador.
+		\item \textbf{GUI}: Gerenciamento de recursos de interface.
+		\item \textbf{Globais}: \textit{Scripts} de gerenciamento do jogo, estado global e constantes do sistema.
+		\item \textbf{Shaders}: Programas executados na GPU para efeitos visuais e pós-processamento.
+		\item \textbf{Estágios}: Cenas, \textit{scripts} de \textit{level design} e lógica de carregamento dos mapas.
+		\item \textbf{Terrenos}: Cenas que compõem as cenas dos estágios.
+	\end{itemize}
+
+\end{description}
+
+
+\section{Modelagem}
+\label{sec:modelagem}
+
+A criação dos modelos tridimensionais do projeto --- incluindo
+personagens, cenários, itens e entidades interativas --- foi feita utilizando
+os softwares Blender (\cite{blender}) e Blockbench (\cite{blockbench}). A escolha de múltiplas ferramentas permitiu
+alocar cada \textit{software} à sua respectiva especialidade técnica dentro da estética
+\textit{low-poly} pixelizada.
+
+O Blender foi empregado na construção de geometrias mais complexas,
+modelagem orgânica e ajustes estruturais avançados de malhas poligonais, como mostrado na Figura \ref{fig:modeling:b}. Em
+contrapartida, o \mbox{Blockbench} foi adotado como a principal ferramenta para a
+criação dos modelos low-poly baseados em formas simples e
+modelagem modular (Figura \ref{fig:modeling:a}). O Blockbench destaca-se por sua compatibilidade nativa
+com a estética estilizada de baixa poligonia e alinhamento de \textit{pixel art},
+facilitando o mapeamento de texturas por pixel (\textit{texture
+mapping}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.69\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{block-beetle-model}
+		\caption{Modelagem em Blockbench.}\label{fig:modeling:a}
+	\end{subfigure}
+	\par\medskip
+	\begin{subfigure}{0.69\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{blender-model}
+		\caption{Modelagem em Blender.}\label{fig:modeling:b}
+	\end{subfigure}
+	\caption{Exemplos de processo de modelagem nos softwares escolhidos.}\label{fig:modeling}
+\end{figure}
+
+As animações dos personagens e entidades foram desenvolvidas diretamente
+no ambiente de animação dos softwares respectivos. Para transformá-los em corpos articulados,
+foi utilizado um sistema de hierarquia óssea (\textit{rigging e skeletal
+animation}). Nesse sistema, as malhas poligonais são vinculadas a nós de articulação
+(\textit{bones}), que podem então ser controlados durante a animação para fazer
+os personagens se moverem.
+
+O fluxo de animação consistiu na definição de sequências baseadas em
+\textit{keyframes} (quadros-chave) para transições de estados, tais como locomoção,
+deslize (\textit{slide}), ataque e morte (Figura \ref{fig:animation}). Como o estilo visual prioriza a legibilidade de
+silhuetas e o dinamismo \textit{fast-paced}, as animações foram projetadas com
+quadros de antecipação e recuperação curtos, assegurando que o \textit{feedback}
+visual acompanhasse a resposta imediata dos comandos do jogador.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{block-ant-anim}
+		\caption{Animação em Blockbench.}\label{fig:animation:a}
+	\end{subfigure}
+	\par\bigskip
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{blender-anim}
+		\caption{Animação em Blender.}\label{fig:animation:b}
+	\end{subfigure}
+	\caption{Exemplos de processo de animação nos respectivos softwares.}\label{fig:animation}
+\end{figure}
+
+Para integrar os modelos e animações gerados no Blender e no Blockbench à engine de
+desenvolvimento, utilizou-se o formato aberto glTF (\textit{GL Transmission Format}) em sua extensão
+binária, o arquivo \texttt{.glb}.
+
+O formato \texttt{.glb} foi escolhido por sua eficiência como um contêiner autocontido. Diferente de
+formatos antigos que exigem múltiplos arquivos separados para malhas, materiais, texturas e
+esqueletos de animação, o arquivo binário \texttt{.glb} compacta toda essa estrutura em um único pacote
+otimizado. Isso garantiu que, no momento da importação para o motor do jogo, as malhas
+tridimensionais, os dados de esqueleto, as curvas de animação e as informações de mapeamento
+estivessem unificados e prontos para renderização, preservando a integridade visual e reduzindo
+o tempo de carregamento dos recursos do jogo.
+
+
+\section{Subsistema de \textit{Shaders}}
+\label{sec:subsistema_de_shaders}
+
+Os efeitos de renderização gráfica, estilização visual e tratamento de
+materiais do projeto foram implementados utilizando o subsistema de
+\textit{shaders} do motor gráfico Godot, que conta com duas formas de manipulação de programas para GPU.
+Para garantir os requisitos de desempenho e flexibilidade do \textit{design visual}, o projeto
+adotou uma abordagem híbrida, fazendo uso tanto da \textit{Godot Shading Language} quanto do \textit{Visual Shaders}:
+
+\begin{description}
+	\item[Código:] A Godot possui sua própria linguagem de \textit{shader} baseada em \textit{GLSL}
+	(\textit{OpenGL Shading Language}) --- uma linguagem de alto-nível utilizada para escrever
+	programas de \textit{shaders} que interagem diretamente com a GPU do computador. Foram empregados
+	em rotinas que demandam alto desempenho computacional e controle matemático preciso a nível de
+	vértices e fragmentos.
+	\item[\textit{Visual Shaders:}] Construídos através de uma interface baseada em grafos de nós --- como mostrado na Figura \ref{fig:visual_shaders} ---,
+	foram utilizados para a prototipagem e composição modular de materiais, além de tarefas
+	que demandam menos esforço computacional.
+\end{description}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{visual-shaders}
+	\caption{Exemplo de desenvolvimento com Visual Shaders.}\label{fig:visual_shaders}
+\end{figure}

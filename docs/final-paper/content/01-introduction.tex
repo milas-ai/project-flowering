@@ -1,0 +1,160 @@
+%!TeX root=../main.tex
+
+\chapter{Introdução}
+\label{cap:introducao}
+
+Em 20 de Abril de 1951 começa oficialmente a operação do \textit{Whirlwind I}, o primeiro computador
+a conseguir exibir imagens gráficas em um monitor de tubo de raios catódicos em tempo real,
+permitindo interação com o usuário (\cite{whirlwind}). Desenvolvido por Jay Forrester e Robert Everett no
+MIT (\textit{Massachusetts Institute of Technology}) e financiado pelas Forças Armadas dos Estados
+Unidos, este computador tinha como objetivo inicial ser um simulador de voo analógico, mas
+que eventualmente evoluiu para um sistema eletrônico digital. Embora desenvolvido para este
+propósito, este computador já contava com um dos primeiros jogos eletrônicos da história, o
+\textit{bouncing ball game}, feito para demonstrar a simulação física de movimento de uma bola quicando.
+
+Desde então, a computação gráfica e os jogos evoluíram lado a lado, impulsionados por uma
+busca contínua pelo fotorrealismo e por uma simulação fiel do mundo real. Essa corrida
+tecnológica existe até os dias de hoje, com o exemplo recente mais famoso sendo a
+implementação do DLSS5 em placas de vídeo modernas, uma tecnologia que utiliza redes neurais
+e algoritmos de aceleração baseados em Inteligência Artificial para renderizar iluminação em
+tempo real e cenas geometricamente complexas (\cite{dlss5}).
+
+No entanto, para atingir este nível de processamento, a computação gráfica foi limitada pelas
+restrições de hardware ao decorrer da história. Nas décadas de 1980 e 1990, a incapacidade de
+processar grandes volumes de dados em tempo real exigia soluções criativas de otimização,
+sendo então consolidadas técnicas como a modelagem de baixa poligonização (\textit{low-poly}), para
+uma renderização mais eficiente, e a projeção isométrica, utilizada para simular profundidade e
+exibir grandes cenários tridimensionais em ambientes 2D com baixo custo de processamento (\cite{low-poly-history}).
+
+Com o avanço tecnológico, técnicas como essas deixaram de ser requisitos técnicos e se
+tornaram uma linguagem de expressão visual. Enquanto jogos de alto orçamento (\textit{AAA})
+continuam perseguindo a complexidade gráfica, desenvolvedores independentes conseguem
+usar desta linguagem para liberar recursos de hardware e focar em outros aspectos de seus
+jogos, como um desempenho mais acessível para o público e em como os aspectos visuais
+podem afetar o \textit{game design} e o \textit{level design} do projeto.
+
+Nesse quesito, o estilo do jogo influencia diretamente o \textit{game design} --- conjunto de regras,
+mecânicas e dinâmicas de interação --- e o \textit{level design}, responsável pelo planejamento
+espacial, arquitetura dos ambientes e pela curva de desafio oferecida ao jogador. Para este
+projeto, destaca-se em particular jogos das categorias de aventura e \textit{fast-paced}. Enquanto
+jogos de aventura exigem cenários visualmente desenvolvidos que estimulem a exploração, a
+navegação e a resolução de quebra-cabeças, jogos \textit{fast-paced} demandam uma movimentação
+dinâmica e precisa, com respostas imediatas aos comandos do jogador.
+
+Portanto, com a redução de detalhes em modelos \textit{low-poly} e a projeção isométrica da câmera
+do jogo, é possível manipular como o jogador identifica obstáculos, trajetórias e diferentes
+geometrias de cenário enquanto executa comandos, navega e enfrenta diferentes desafios.
+
+Então, sob a perspectiva deste trabalho, a escolha destas técnicas permite a exploração das
+etapas do \textit{pipeline} gráfico para aprofundar o conhecimento em \textbf{Aplicações de Computação Gráfica
+na construção de visuais estilizados, \textit{level design} e jogabilidade para um jogo 3D}, por
+meio da implementação de diferentes interações entre objetos e métodos de renderização de
+modelos, pixels e iluminação.
+
+\section**{Objetivos}
+\label{sec:objetivos}
+
+O objetivo deste trabalho é projetar, desenvolver e documentar um jogo eletrônico de aventura
+e ação \textit{fast-paced} em perspectiva isométrica 3D, utilizando estética \textit{low-poly} pixelizada, com
+foco na integração entre mecânicas de física, computação gráfica, \textit{game design} e \textit{level design}.
+
+Para atingir este objetivo, foram estabelecidas as seguintes metas:
+
+\begin{description}
+	\item[Desenvolver a arquitetura básica de movimentação e colisão:] Implementar um sistema
+	de movimentação dinâmico e responsivo (\textit{fast-paced}) focado em física, incluindo
+	mecânicas de aceleração, deslize em superfícies e navegação fluida em rampas e
+	obstáculos;
+	\item[Estruturar o primeiro cenário (Movimentação):] Projetar desafios de \textit{level design}
+	baseados em navegação avançada e mecânicas de mobilidade (\textit{parkour});
+	\item[Estruturar o segundo cenário (Interação):] Implementar sistemas de manipulação
+	de objetos tridimensionais do cenário, permitindo a abertura de novas rotas e
+	resolução de obstáculos;
+	\item[Estruturar o terceiro cenário (Iluminação):] Desenvolver quebra-cabeças e dinâmicas de
+	ambiente fundamentados em técnicas de iluminação e reatividade de materiais à luz;
+	\item[Implementar o confronto final e integração de mecânicas:] Projetar um combate contra
+	um chefe final que exija a aplicação combinada de todas as ferramentas e mecânicas
+	adquiridas ao longo dos cenários anteriores;
+	\item[Aplicar técnicas de estilização no \textit{pipeline} gráfico:] Integrar os modelos \textit{low-poly}, a
+	renderização pixelizada e a projeção ortográfica isométrica, mantendo a legibilidade
+	espacial e o desempenho do jogo.
+
+\end{description}
+
+\section**{Estrutura do Texto}
+\label{sec:estrutura_do_texto}
+
+Além desta introdução, este documento está organizado em outros 6 capítulos, estruturados da seguinte forma:
+
+\begin{description}
+	\item [Conceitos:] Apresenta os conceitos de computação gráfica, \textit{game design} e \textit{level design} que
+	são utilizados como base para o desenvolvimento do projeto, incluindo referências de outros jogos
+	que influenciam o estilo visual e a jogabilidade do trabalho.
+		\begin{itemize}
+			\item \textbf{Isometria:} Explica a projeção ortográfica isométrica utilizada para exibir o mundo
+			tridimensional do jogo em um plano bidimensional, incluindo a forma como a perspectiva afeta a percepção do jogador.
+			\item \textbf{\textit{Low Poly}:} Descreve a estética de modelos tridimensionais com baixa contagem de polígonos, incluindo a
+			forma como a simplicidade geométrica influencia a legibilidade do cenário e a performance do jogo.
+			\item \textbf{\textit{Fast-Paced}:} Explica a mecânica de movimentação rápida e responsiva, incluindo a forma como o jogador
+			interage com o cenário e os inimigos.
+			\item \textbf{\textit{Shaders}:} Introduz os tipos de programas de sombreamento e como interagem com a \textit{GPU} para gerar imagens.
+		\end{itemize}
+	\item [Metodologia:] Descreve a forma como o trabalho foi desenvolvido, incluindo a organização do projeto, o
+		planejamento das etapas de desenvolvimento, a forma como o código foi documentado e as
+		estratégias de controle de versão utilizadas.
+		\begin{itemize}
+			\item \textbf{Projeto:} Explica a escolha do \textit{software} de desenvolvimento, a forma como o código foi
+			documentado, e o \textit{software} de controle de versão utilizado para organizar o desenvolvimento do projeto em um grupo.
+			\item \textbf{Gestão:} Apresenta a forma como o projeto foi gerido, incluindo a alocação de tarefas, a comunicação entre os
+			membros da equipe e o acompanhamento do progresso.
+			\item \textbf{Organização:} Explica a forma como o projeto foi estruturado, incluindo a organização dos arquivos e pastas.
+			\item \textbf{Modelagem:} Descreve a forma como os modelos tridimensionais foram criados, incluindo a escolha do \textit{software}
+			de modelagem e a forma como os modelos foram exportados para a \textit{engine} de desenvolvimento.
+			\item \textbf{Subsistema de \textit{Shaders}:} Menciona as diferentes formas de manipulações de \textit{shaders} possíveis no motor gráfico do projeto. 
+		\end{itemize}
+	\item [Proposta:] Apresenta a proposta do jogo desenvolvido, incluindo a história, os personagens, os cenários e as mecânicas de jogo.
+		\begin{itemize}
+			\item \textbf{Câmera:} Explica a visualização de mundo adotada e os desafios de manter a legibilidade do cenário
+			e a percepção de profundidade.
+			\item \textbf{Movimentação:} Apresenta a proposta de movimentação do personagem principal mantendo sensação de fluidez, controle e
+			velocidade.
+			\item \textbf{Progressão e Mecânicas do Jogo:} Descreve a forma como o jogador progride, incluindo a forma como as mecânicas
+			de jogo são introduzidas e combinadas para criar desafios.
+			\item \textbf{Estética e Efeitos Visuais:} Apresenta a estética visual do jogo, incluindo a forma como os modelos \textit{low-poly}, a renderização pixelizada e a iluminação
+			são combinados para criar uma experiência visual coesa para o jogador.
+			\item \textbf{Interface do Usuário e Configurações:} Introduz a forma como a interface do usuário foi projetada, incluindo caixas de diálogo, menus e HUD
+			(\textit{Heads-Up Display}), e a forma como as configurações do jogo podem ser ajustadas pelo jogador.
+		\end{itemize}
+	\item [Desenvolvimento:] Descreve o desenvolvimento do jogo em detalhes, explicando os desafios enfrentados
+	e as técnicas utilizadas para superá-los, incluindo a implementação de mecânicas de movimentação, colisão,
+	iluminação e interação com o cenário.
+		\begin{itemize}
+			\item \textbf{Pixelização:} Explica a forma como a renderização pixelizada foi implementada, e como os elementos de interface
+			são exibidos de forma legível para o jogador.
+			\item \textbf{Sistema de Câmera:} Descreve a forma como a câmera foi implementada, incluindo a forma como a perspectiva isométrica é mantida e como o jogador
+			pode controlar a visualização do cenário.
+			\item \textbf{Movimentação do Jogador:} Explica a forma como a movimentação do personagem principal foi implementada, incluindo a forma como
+			o movimento é interpolado e a física é aplicada.
+			\item \textbf{Entidades:} Apresenta a forma como as entidades do jogo foram implementadas, incluindo a lógica de comportamento e a interação com o ambiente.
+			\item \textbf{Mecânicas:} Detalha a divisão das mecânicas de jogo em diferentes items e como elas foram implementadas, incluindo a forma como o jogador interage
+			com o cenário e os inimigos.
+			\item \textbf{Progressão e \textit{Level Design}:} Aborda como é transmitida a ideia de progressão e como o jogador é guiado de forma imersiva pelos estágios.
+			\item \textbf{Recursos Visuais e \textit{Shaders}:} Menciona os shaders customizados e efeitos visuais aplicados à cena, como \textit{Toon Phong}, posterização e \textit{noise}.
+		\end{itemize}
+	\item[Resultados:] Mostra os resultados obtidos com o desenvolvimento do jogo, incluindo imagens, testes com pessoas reais
+	e decisões de design e implementação que afetam a experiência do jogador.
+		\begin{itemize}
+			\item \textbf{Escopo:} Explica as alterações de escopo ao decorrer do projeto, exemplificando implementações que foram descartadas.
+			\item \textbf{Menu:} Mostra os menus interativos que foram implementados no jogo.
+			\item \textbf{Personagens:} Exibe todos os personagens que compõe o universo narrativo do jogo.
+			\item \textbf{Progressão:} Narra o processo de progressão do jogo, ilustrando cada etapa dos estágios.
+		\end{itemize}
+	\item[Conclusão:] Avalia os conceitos aprendidos pelo grupo, as dificuldades durante o desenvolvimento e apresenta
+	considerações finais sobre o trabalho.
+		\begin{itemize}
+			\item \textbf{Dificuldades:} Apresenta algumas dificuldades encontradas pelo grupo durante a confecção.
+			\item \textbf{Aprendizados:} Menciona diferentes técnicas que foram aprendidas e aprofundadas na construção do jogo.
+			\item \textbf{Planos Futuros:} Aborda as possíveis melhorias e implementações que podem agregar futuramente no projeto.
+			\item \textbf{Considerações Finais:} Encerra o texto com uma reflexão sobre o processo de desenvolvimento ao decorrer do ano.
+		\end{itemize}
+\end{description}

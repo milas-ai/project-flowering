@@ -1,0 +1,1109 @@
+%!TeX root=../main.tex
+
+\chapter{Desenvolvimento}
+\label{cap:desenvolvimento}
+
+Este capítulo apresenta a implementação prática do jogo, detalhando as decisões de engenharia,
+arquitetura e direção visual adotadas para transformar a proposta em uma experiência jogável
+em seis fases. Ao longo das seções seguintes, são abordados os sistemas de visualização e
+câmera, a física e a dinâmica de movimentação do personagem, a organização das entidades por
+meio de máquinas de estados, controles de colisão e navegação, além das mecânicas associadas
+aos itens, da estruturação das fases e dos recursos visuais que compõem os ambientes. Todos
+os códigos mencionados neste capítulo se referem à versão $1.0.0$ do projeto.
+
+\section{Pixelização}
+\label{sec:pixelizacao}
+
+Para alcançar a estética desejada, a pixelização do mundo não foi
+implementada por meio de um efeito de pós-processamento aplicado sobre a
+imagem final, mas sim por uma redução direta da resolução de renderização.
+Em vez de renderizar a cena em resolução normal e executar um cálculo
+adicional de pós-processamento apenas para reduzir a qualidade visual,
+renderizar diretamente em uma resolução interna menor evita trabalho
+desnecessário e economiza processamento da GPU. A \textbf{Cena} descrita nesta seção
+pode ser encontrada em \href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/globals/main\_game/main\_game.tscn}{src/globals/main\_game/main\_game.tscn}.
+
+O projeto adota uma resolução base de referência de $1600 \times 1200$ com o modo
+de `esticar' configurado em \textbf{\textit{keep\_height}} na Godot, mantendo a altura de $1200$ \textit{pixels} como
+referência vertical e ajustando a largura proporcionalmente à razão de aspecto da janela. O sistema de renderização foi estruturado a
+partir do nó \textbf{MainGame} com a separação do fluxo visual em diferentes \textit{viewports}.
+Essa divisão permite aplicar o efeito de pixelização exclusivamente ao espaço
+do mundo, preservando a nitidez da interface e das instruções na cena.
+
+O primeiro \textit{viewport} corresponde ao \textbf{GameViewport} --- que é um nó \textit{ViewportContainer} e seu respectivo
+\textit{SubViewport} que abriga o mundo do jogo --- e executa a redução de escala
+(\textit{downscale}) por meio do parâmetro `taxa de pixelização', que controla o
+\textbf{\textit{stretch\_shrink}} do \textit{viewport}. Com a taxa padrão igual a \textbf{4}, o \textbf{\textit{stretch\_shrink}}
+assume o valor 4 e a renderização interna do mundo é reduzida
+proporcionalmente (de $1600 \times 1200$ para $400 \times 300$ na resolução base), sendo
+reescalonada para a tela com aspecto pixelado.
+
+Esse reescalonamento é feito com o filtro \textit{nearest} (vizinho mais próximo), que
+preserva a definição marcada dos blocos de \textit{pixel}, tendo em vista que a filtragem
+\textit{linear} interpola valores entre \textit{pixels} vizinhos e suaviza a imagem,
+produzindo um efeito de borrão (\textit{blur}) que comprometeria a estética pixelada.
+
+O segundo \textit{subviewport} é dedicado a elementos auxiliares de HUD que
+aparecem na cena --- como indicadores flutuantes sobre itens interativos
+(por exemplo, quando o jogador se aproxima do item \textbf{Tampa} para coletá-lo,
+é exibida a tecla \textit{E} se ele estiver jogando no teclado.) ---, permanecendo fora do
+downscale do \textbf{GameViewport}.
+
+Telas como o menu principal ou menu de pause são compostas em camadas de interface desenhadas
+depois e no topo de elementos e efeitos 3D, não sendo afetadas pelo \textit{downscale} do \textit{viewport} e nem pelos efeitos
+de pós-processamento.
+
+Essa arquitetura garante que a estética pixelizada do mundo não atrapalhe
+a legibilidade das interfaces e permite que sejam ajustáveis. Porém, essa abordagem
+acaba gerando circunstâncias que influenciam o cálculo de entradas e a rotação da
+câmera, detalhados na próxima seção.
+
+\section{Sistema de Câmera}
+\label{sec:sistema_de_visualizacao}
+
+O sistema de câmera foi estruturado para oferecer uma visão isométrica em
+projeção ortogonal com rotação livre em {\boldmath $360^\circ$} ao redor do personagem. Na
+hierarquia da cena (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/entities/character/player/player.tscn}{src/entities/character/player.tscn}), um nó \textbf{CameraPivot} (\textbf{Node3D}) atua como filho do nó \textbf{Player}
+(\textbf{CharacterBody3D}), iniciando com rotação de {\boldmath $45^\circ$} no eixo \textbf{Y} e {\boldmath $0^\circ$} nos eixos \textbf{X}
+e \textbf{Z}, ilustrado na Figura \ref{fig:camera_rotation}. A \textbf{Camera3D} é filha de CameraPivot, configurada em modo ortogonal com
+parâmetro \textbf{\textit{size}} igual a $\mathbf{15}$ metros --- esse valor representa o total de metros
+visíveis de uma borda a outra da tela, e sua propriedade \textbf{\textit{keep\_aspect}} está definida como
+\textbf{\textit{keep\_height}}, o que faz com que esse valor indique especificamente a altura, ajustando
+a largura conforme a proporção da janela ---, posicionada em \textbf{(0, 50, 50)} em relação ao pivô e inclinada em
+{\boldmath $-45^\circ$} no eixo \textbf{X} para compor o enquadramento isométrico.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{camera-rotation-2}
+	\caption{Diagrama do ponto de vista da câmera e seu movimento.}\label{fig:camera_rotation}
+\end{figure}
+
+A rotação horizontal do ponto de vista ocorre girando o pivô da câmera em torno do eixo \textbf{Y}
+a partir de duas fontes de entrada, tratadas por métodos dedicados: o método responsável pelo mouse
+lê o movimento horizontal do cursor, já o método responsável pelo controle lê o deslocamento do eixo analógico.
+
+No caso do mouse, o deslocamento relativo captado é diretamente impactado pela redução da resolução
+de renderização. Isso exige que o evento seja transformado pela
+matriz final do \textit{viewport}, normalizando o movimento
+em relação à transformação final da tela antes de calcular a rotação. O efeito de pixelização é compensado em seguida para que a
+resposta permaneça precisa mesmo quando a resolução interna é reduzida.
+
+\begin{programruledcaption}{Transformação do vetor de movimento da câmera.\label{prog:camera}}
+  \begin{lstlisting}[
+    language={Python},
+    style=wider,
+    functions={_mouse_rotate, _joystick_rotate, get_tree, get_final_transform, xformed_by, rotate_y},
+    specialidentifiers={MOUSE_DEGREES_PER_UNIT, JOYSTICK_DEGREES_PER_UNIT},
+	morekeywords={func, var, void, Vector2, InputEventMouseMotion, Transform2D},
+  ]
+    func _mouse_rotate(event: InputEventMouseMotion) -> void:
+		var viewport_transform: Transform2D = get_tree().root.get_final_transform()
+		var mouse_motion: Vector2 = event.xformed_by(viewport_transform).relative
+		
+		_camera_pivot.rotate_y(
+				-mouse_motion.x *
+				_main_game.options.camera_sensitivity *
+				_main_game.options.pixelization_level *
+				MOUSE_DEGREES_PER_UNIT)
+
+
+	func _joystick_rotate(axis_value: float) -> void:
+		_camera_pivot.rotate_y(
+				-axis_value *
+				_main_game.options.camera_sensitivity *
+				_main_game.options.pixelization_level *
+				JOYSTICK_DEGREES_PER_UNIT)
+
+  \end{lstlisting}
+\end{programruledcaption}
+
+Para manter a resposta de rotação coerente com a configuração visual e a
+sensibilidade escolhida pelo jogador, ambas as funções escalam o
+deslocamento horizontal pela sensibilidade configurada, pelo nível de pixelização,
+e por constantes de conversão específicas escolhidas por periférico, com sinal negativo para alinhar o sentido
+da rotação ao comando, como mostrado no Programa \ref{prog:camera} (encontrado em \href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/entities/character/player/player\_components/player\_input.gd}{src/entities/character/player/player\_components/player\_input.gd}). Diferentemente do deslocamento suavizado do personagem
+--- que emprega \textbf{\textit{lerpfd}} e será detalhado na próxima seção ---, a rotação do
+pivô responde diretamente aos valores de entrada de cada evento/atualização.
+
+\section{Movimentação do Jogador}
+\label{sec:movimentacao_do_jogador}
+
+A movimentação do jogador foi estruturada a partir de uma classe base compartilhada para
+personagens chamada \textbf{Character}, que separa o deslocamento horizontal do deslocamento vertical (responsável pela
+gravidade e pela execução do movimento no espaço). Essa divisão permite tratar separadamente a
+resposta aos comandos no plano, a conservação de impulso, o atrito e os efeitos de terreno sem
+misturar lógicas concorrentes.
+
+Para que os comandos acompanhem o ponto de vista isométrico mesmo durante a rotação livre da
+câmera em {\boldmath $360^\circ$}, a entrada direcional lida do teclado ou do controle é
+rotacionada de acordo com a orientação atual do pivô da câmera e convertida para a direção no
+mundo. Em seguida, essa direção passa por uma função própria de interpolação ajustada ao tempo
+de quadro (\textbf{\textit{lerpfd}}), implementada no módulo utilitário do projeto (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/util/math.gd}{util/math.gd}) a partir da
+formulação exponencial popularizada na palestra que pode ser acessada em \href{https://www.youtube.com/watch?v=LSNQuFEDOyQ}{Lerp smoothing is broken} (\cite{lerp}), com
+suporte a diferentes tipos numéricos e vetoriais. Essa implementação foi adotada porque o uso direto da interpolação linear
+padrão da \textit{engine} em atualizações contínuas não garante taxa de convergência uniforme entre
+diferentes taxas de quadros --- a Figura \ref{fig:lerp} mostra que a função nativa da Godot (\textit{lerp}) converge de forma diferente em diferentes QPS (quadros por segundo),
+enquanto a função implementada no projeto (\textit{lerpfd}) mantém o mesmo comportamento de suavização independentemente da taxa de quadros.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{lerp-vs-lerpfd-pt}
+	\caption{Comparação entre a função nativa da Godot e a implementada no projeto.}\label{fig:lerp}
+\end{figure}
+
+Diferente do \textit{lerp} (interpolação linear multiplicada pela variação de tempo a cada quadro),
+a \textit{lerpfd} é definida por $b + (a - b)e^{-k\,\Delta t}$. Com essa formulação exponencial dependente do intervalo de tempo,
+a suavização da trajetória permanece consistente em diferentes aparelhos ou condições.
+
+No deslocamento horizontal, o comportamento varia conforme os comandos do jogador e a velocidade
+atual do personagem. Quando o usuário pressiona uma tecla referente a alguma direção,
+o jogador desloca-se na velocidade base ou em velocidade dobrada quando está correndo, e quando nenhuma tecla
+está sendo pressionada, se o jogador estava em movimento é aplicado um atrito correspondente, parando-o de forma suave.
+Caso o personagem esteja acima do dobro da velocidade de referência do movimento atual, como ocorre em um
+`lançamento' ou deslize, então aplica-se uma desaceleração gradual mais fraca do que o atrito comum ao andar/correr ---
+preservando o momento por mais tempo ao invés de cortá-lo instantâneamente --- enquanto a orientação
+visual do modelo acompanha a direção de movimento (e a normal da superfície durante o deslize).
+
+Além de \textbf{andar} e \textbf{correr}, é possível também \textbf{pular} --- que aplica um impulso vertical
+inicial mantendo o controle horizontal durante a trajetória --- e \textbf{deslizar} em superfícies
+inclinadas. No deslize, o personagem ganha velocidade ao longo da direção de descida da rampa até
+um limite máximo, pode ajustar lateralmente sua trajetória conforme o comando direcional e conta
+com uma pequena janela de tolerância ao sair da inclinação para evitar quedas ou transições
+indevidas entre a rampa e o piso plano.
+
+Para preservar a dinamicidade do deslocamento, as componentes de velocidade do personagem são
+mantidas durante as transições entre ações, evitando paradas bruscas ou inconsistência de
+movimentação. A organização dos comportamentos e das transições por meio de uma máquina de estados será
+detalhada na seção a seguir.
+
+\section{Entidades}
+\label{sec:entidades}
+
+Para organizar os diferentes comportamentos do jogador e dos inimigos sem concentrar toda a
+lógica em estruturas condicionais extensas, o projeto adota uma arquitetura baseada em
+\textbf{máquina de estados} --- encontrada nas pastas \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/player/player\_components/}{player/player\_components/} e \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/enemies/enemy\_components}{enemies/enemy\_components/}
+em \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character}{src/entities/character/}. Cada estado encapsula uma ação ou condição específica --- como
+repouso, andando, correndo, pulando, deslizando ou atordoado, além das rotinas dos
+inimigos ---, definindo o que ocorre ao entrar, durante a atualização e ao sair daquele
+comportamento, o que inclui acionar a animação correspondente a cada ação. As transições, portanto,
+ocorrem conforme as entidades interagem entre si ou de acordo com o comando do jogador, e preservam
+as componentes de velocidade do personagem principal, mantendo a continuidade do deslocamento e
+evitando paradas bruscas entre ações.
+
+No controle de colisões e interações, as camadas da \textit{engine} operam como máscaras de
+bits (\textbf{\textit{bitmask}}), permitindo associar cada entidade ou área a um conjunto
+específico de camadas e determinar exatamente com quais outras ela colide ou interage. Essa
+abordagem reduz o acoplamento entre os sistemas e evita interações indesejadas entre grupos
+distintos, como jogador, inimigos, cenários e objetos empurráveis. Dentro dessa mesma lógica,
+o sistema separa os corpos físicos dos modelos; as áreas responsáveis por aplicar dano ou
+efeito e as áreas destinadas a receber dano, tornando o tratamento de ataques, defesas e
+colisões mais claro e modular.
+
+Para o deslocamento e a tomada de decisão dos inimigos, a máquina de estados trabalha em
+conjunto com o sistema de navegação da \textit{engine} e com duas áreas de detecção
+associadas a cada inimigo: uma área externa de perseguição e uma área interna de ataque. Quando
+o jogador entra na área externa, o inimigo passa a se deslocar em sua direção utilizando a
+navegação pelo cenário para contornar obstáculos definidos durante a etapa do \textit{level design}; ao alcançar a
+área interna, muda para o estado de ataque próprio de sua classe:
+
+\begin{description}
+	\item[Besouro:]  Ao detectar o jogador na área de ataque, carrega partículas de ácido em formato de esfera em sua boca
+	e a dispara como um projétil na direção do alvo, exigindo que ele desvie ou utilize a mecânica de bloqueio para evitar
+	o dano.
+
+	\item[Formiga:]  Possui alcance menor e realiza ataques de mordida a curta distância quando o
+	jogador se aproxima o suficiente da área interna, forçando-o a ser mais cuidadoso ao se aproximar.
+
+	\item[Tatu:]  Começa a rolar em direção ao ponto onde o jogador se encontrava
+	no momento em que entrou na área de ataque, de modo que, se o jogador se mover durante o avanço, o tatu tende
+	a passar direto pela trajetória inicial. Enquanto no estado `rolando' o tatu explode ao entrar em contato com algo, causando
+	dano em área e empurrando objetos próximos com a propriedade \textit{empurrável} e destruindo objetos próximos com a propriedade \textit{destrutível},
+	que são propriedades definidas usando máscara de bits.
+\end{description}
+
+\section{Mecânicas}
+\label{sec:mecanicas}
+
+Ao longo da aventura, o jogador obtém itens que expandem suas possibilidades de combate,
+mobilidade e interação com o ambiente, conectando diretamente o deslocamento e a máquina de
+estados às respostas do cenário e dos inimigos. Com relação às colisões e interações, essas
+mecânicas apoiam-se na separação entre áreas que aplicam dano/efeito --- associadas a
+ataques e ações ativas --- e áreas que recebem dano ou respondem a interações
+específicas, evitando que colisões físicas comuns ou contatos acidentais sejam tratados como
+golpes válidos. A Figura \ref{fig:collision_boxes} ilustra as duas caixas de colisão da formiga,
+onde a caixa amarela representa a área que aplica dano quando o jogador entra em contato durante seu
+ataque; e a cápsula azul representa a área que recebe dano e interage fisicamente com o jogador, sem
+ser considerada uma área de golpe válida. Todos os estados de interação do jogador descritos nessa
+seção podem ser encontrados em \href{https://github.com/milas-ai/project-flowering/tree/v1.0.0/src/entities/character/player/player\_components/}{src/entities/character/player/player\_components/}
+conforme descrito na Seção \ref{sec:entidades}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.63\textwidth]{collision-boxes}
+	\caption{Caixas de colisão utilizadas para detectar interações da formiga.}\label{fig:collision_boxes}
+\end{figure}
+
+A \textbf{Tampa} é usada para bloquear projéteis disparados por inimigos à distância, como os
+besouros, além de permitir a mecânica de deslize em superfícies inclinadas. Na prática, o ato de
+bloqueio ativa uma área de colisão na direção que o jogador está olhando, como mostrado na Figura \ref{fig:lid_block}:
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{block-example-before}
+		\caption{Área de colisão está inativa.}\label{fig:lid_block:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{block-example-after}
+		\caption{Área de colisão está ativa.}\label{fig:lid_block:active}
+	\end{subfigure}
+	\caption{O cilindro na frente do personagem corresponde à área de colisão do bloqueio.}\label{fig:lid_block}
+\end{figure}
+
+Já o deslize (Figura \ref{fig:lid_slide}) combina controle direcional com o ganho de velocidade nas rampas (vide Seção \ref{sec:movimentacao_do_jogador}).
+Uma superfície inclinada é definida quando a normal entre o personagem e o solo é menor que um limiar com valor $0.98$.:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.67\textwidth]{slide-example}
+	\caption{Personagem deslizando sobre uma superfície inclinada.}\label{fig:lid_slide}
+\end{figure}
+
+A \textbf{Tesoura} serve como uma espada, permitindo ataques a curta distância contra inimigos,
+e também atua sobre elementos do cenário ao permitir empurrar objetos como pilares e cristais. O
+ataque funciona aplicando uma área de efeito (\textit{hitbox}) contra a área de dano (\textit{hurtbox}) do inimigo (vide Figura \ref{fig:scissors_attack}):
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{attack-example-before}
+		\caption{Área de efeito está inativa.}\label{fig:scissors_attack:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{attack-example-after}
+		\caption{Área de efeito está ativa.}\label{fig:scissors_attack:active}
+	\end{subfigure}
+	\caption{O paralelepípedo na frente do personagem corresponde à área de efeito do ataque.}\label{fig:scissors_attack}
+\end{figure}
+
+\FloatBarrier
+Enquanto o empurrão utiliza a mecânica de traçado de raios (\textit{raycast}) para detectar
+objetos empurráveis à frente do jogador. Ao empurrar, o sistema lança um raio a partir da posição do
+personagem no sentido do seu olhar até um alcance definido e verifica se há interseção com
+algum alvo empurrável (Figura \ref{fig:scissors_push}). Quando o raio atinge um objeto válido, aplica-se uma força de
+impulso na direção do olhar do personagem, transmitida ao objeto para deslocá-lo no cenário:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{push-example-before}
+		\caption{Antes de empurrar.}\label{fig:scissors_push:before}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{push-example-after}
+		\caption{Após empurrar.}\label{fig:scissors_push:after}
+	\end{subfigure}
+	\caption{O raio azul representa o \textit{Raycast}.}\label{fig:scissors_push}
+\end{figure}
+
+O \textbf{Vaga-lume} oferece utilidade tanto no combate quanto na exploração de áreas mais
+fechadas ou com baixa visibilidade. Ao ser ativado, o sistema verifica os alvos na área de
+efeito que suportam atordoamento e aplica a transição para o estado atordoado nesses
+alvos (Figura \ref{fig:firefly_effect}). Cada tipo de inimigo lida com essa condição à sua própria maneira, interrompendo
+suas ações e exibindo indicação visual e partículas correspondentes:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{stun-example-inactive}
+		\caption{Área de efeito está inativa.}\label{fig:firefly_effect:inactive}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{stun-example-active}
+		\caption{Formiga afetada pelo atordoamento.}\label{fig:firefly_effect:active}
+	\end{subfigure}
+	\caption{A esfera envolvendo o personagem corresponde à área de efeito do Vaga-lume.}\label{fig:firefly_effect}
+\end{figure}
+
+\FloatBarrier
+Em particular, o tatu apresenta um tratamento próprio durante o atordoamento em relação
+aos demais inimigos. Ao ser atordoado, o tatu se enrola e começa a piscar com frequência crescente (diminuindo progressivamente
+o intervalo entre cada brilho), indicando que está prestes a explodir --- como ilustrado na Figura \ref{fig:firefly_effect:tatu}. Ao fim dessa sequência, ocorre a explosão, cujos
+efeitos são os mesmos descritos na Seção \ref{sec:entidades}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{roly-poly-explosion-off}
+		\caption{Apagado.}\label{fig:firefly_effect:tatu:off}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{roly-poly-explosion-on}
+		\caption{Brilhando.}\label{fig:firefly_effect:tatu:on}
+	\end{subfigure}
+	\caption{Sequência de brilhos do tatu antes da explosão.}\label{fig:firefly_effect:tatu}
+\end{figure}
+
+\FloatBarrier
+\pagebreak
+No cenário, pode ser usado para acender tochas (Figura \ref{fig:firefly_usage}), dissipando névoa do ambiente ou iluminando trechos escuros:
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.96\textwidth]{firefly-usage}
+	\caption{Ao acender a tocha, a névoa é dissipada.}\label{fig:firefly_usage}
+\end{figure}
+
+\subsection{Desacoplamento de Componentes}
+\label{sec:desacoplamento_de_componentes}
+
+Na Seção \ref{sec:modelagem}, foi estabelecido o uso de arquivos \texttt{.glb} para os
+modelos de personagens, uma vez que esse formato empacota diferentes dados do
+modelo, como malhas, animações e materiais. Ainda assim, existem situações em
+que é vantajoso desacoplar determinados componentes para permitir ajustes e
+manipulações específicas --- em especial, no gerenciamento e no ajuste das caixas
+de colisão associadas às entidades durante suas animações.
+
+No editor da Godot, é possível abrir o arquivo \texttt{.glb} e reimportar ou
+expor seus elementos de forma modular, permitindo manipular animações e
+propriedades vinculadas sem depender exclusivamente do pacote fechado original.
+Isso se mostra útil em momentos que exigem caixas de colisão dinâmicas, que se movem
+durante animações --- como no ataque do chefe final, em que a caixa de colisão de sua
+pata precisa seguir o movimento da animação para terminar na posição correta.
+
+\section{Progressão e \textit{Level Design}}
+\label{sec:progressao_e_level_design}
+
+A organização das fases foi feita de modo a equilibrar exploração, resolução de quebra-cabeças e
+combate ao longo de uma progressão linear em seis etapas, introduzindo cada mecânica em um
+ambiente adequado ao seu aprendizado. Para sustentar o fluxo entre os estágios e manter uma fluidez
+durante o percurso, a estrutura de \textit{level design} usa mecanismos
+de controle de progresso, posicionamento de entidades e direcionamento imersivo.
+
+\subsection{Progresso}
+\label{sec:progresso}
+
+Durante a travessia das fases, o sistema utiliza pontos de controle (\textit{checkpoints})
+distribuídos estrategicamente antes de trechos de maior desafio. Quando o jogador cai pra fora do mapa,
+o personagem retorna ao último ponto ativado, preservando o
+ritmo da experiência sem exigir o reinício integral da fase. Quando o jogador é derrotado, ele é
+enviado de volta ao ínicio da fase, servindo como punição e fator de dificuldade. De modo complementar, os
+inimigos são associados a pontos de surgimento (\textit{spawnpoints}) que definem suas
+posições iniciais e orientam o reestabelecimento dos encontros quando a fase é reiniciada.
+
+Entre sessões de jogo, a persistência ocorre apenas por fase: ao salvar e encerrar a
+partida, o progresso registrado corresponde ao estágio atual, fazendo com que o carregamento
+retome a jornada a partir do início daquela fase. Essa decisão simplifica o gerenciamento de
+estado das entidades e quebra-cabeças internos de cada ambiente, mantendo o foco da
+progressão na conclusão de cada etapa. Já a passagem entre diferentes ambientes é demarcada
+por vinhetas de transição (Figura \ref{fig:vignette}) desenvolvidas para suavizar a troca de cena e reforçar a continuidade narrativa
+do deslocamento pelo mundo (\href{https://github.com/milas-ai/project-flowering/blob/v1.0.0/src/shaders/vignette.gdshader}{src/shaders/vignette.gdshader}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{vignette-1}
+		\caption{Início.}\label{fig:vignette:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{vignette-2}
+		\caption{Fim.}\label{fig:vignette:b}
+	\end{subfigure}
+	\caption{A animação da vinheta cobre a tela de modo a referenciar desenhos animados antigos.}\label{fig:vignette}
+\end{figure}
+
+\subsection{Decisões de \textit{Design}}
+\label{sec:decisoes_de_design}
+
+Para conduzir o jogador sem depender de diálogos excessivamente expositivos e orientações que quebrem a imersão do mundo, as fases possuem
+mecanismos de sinalização integrada ao cenário --- com o exemplo das placas indicativas (Figura \ref{fig:signs}) --- e na variação
+estrutural dos espaços entre percursos abertos, corredores ramificados, trechos de
+visibilidade reduzida, áreas com quebra-cabeças de interação e arenas fechadas.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{sign-sign}
+		\caption{Placa de sinalização.}\label{fig:signs:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{tutorial-sign}
+		\caption{Placa de tutorial.}\label{fig:signs:b}
+	\end{subfigure}
+	\caption{Elementos que se fundem ao cenário servem de guia para o jogador.}\label{fig:signs}
+\end{figure}
+
+O retorno ao vilarejo no encerramento da aventura também cumpre um papel específico de
+\textit{level design} e ambientação: reutiliza-se o espaço inicial com alterações visuais
+que evidenciam a restauração da primavera, oferecendo um contraste direto com o estado
+inicial da vila e reforçando a percepção de progressão ao fim da jornada, como apresentado pela Figura \ref{fig:spring}.
+
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{prologue}
+		\caption{Prólogo.}\label{fig:spring:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{epilogue}
+		\caption{Epílogo.}\label{fig:spring:b}
+	\end{subfigure}
+	\caption{Com o retorno da primavera no vilarejo é possível ver flores no chão, \\ brotos nascendo na horta e colorações mais vivas.}\label{fig:spring}
+\end{figure}
+
+\section{Recursos Visuais e \textit{Shaders}}
+\label{sec:recursos_visuais_e_shaders}
+
+Para estruturar a apresentação dos ambientes e dos elementos interativos sem sobrecarregar a
+renderização, o projeto combina materiais customizados, \textit{shaders} e recursos visuais
+aplicados ao cenário, aos objetos e aos efeitos de cena. Essa seção apresenta a construção
+dos componentes visuais desenvolvidos.
+
+\subsection{Vegetação Estilizada e Folhagens}
+\label{sec:vegetacao_shaders}
+
+Em concordância com a estética cartunesca e \textit{low poly} do projeto, o sistema de vegetação
+foi construído de modo a evitar ruído visual e manter leitura limpa do cenário. Para isso, a grama
+utiliza uma paleta reduzida a três tonalidades principais, de modo que as lâminas individuais
+permaneçam visualmente integradas ao terreno e se destaquem sobretudo nas transições entre
+tons ou ao longo das bordas das plataformas. A construção desse efeito divide-se em duas etapas:
+espalhamento geométrico e renderização em lote via \textit{shader}.
+
+
+\subsubsection*{Espalhamento}
+As superfícies de grama constituem malhas distintas da base das plataformas. Para
+distribuir as lâminas, define-se uma densidade proporcional ao número de faces da malha e,
+para cada instância, sorteia-se uma face aleatória, calculando-se pesos aleatórios normalizados
+para seus vértices a fim de interpolar a posição final. Embora a
+\textit{engine} disponha de ferramentas nativas similares para distribuição em superfície, a abordagem
+própria adotada favorece naturalmente as bordas das plataformas: como essas regiões possuem faces
+menores e o sorteio ocorre de maneira uniforme entre as faces, há maior concentração de
+lâminas justamente nos contornos onde a silhueta da grama fica mais visível.
+
+\subsubsection*{Renderização e \textit{Shader} de Grama}
+Para evitar o custo de desenhar milhares de lâminas individualmente e reduzir gargalos de
+comunicação entre CPU e GPU, todas as instâncias de uma mesma plataforma são agrupadas em um
+único lote de renderização (\textit{instanced rendering}) com material compartilhado, sendo
+processadas em uma única chamada de desenho (\textit{draw call}). O comportamento visual das
+lâminas é controlado por um \textit{shader} composto pelas seguintes etapas:
+
+\paragraph{1. Orientação para a câmera (\textit{billboarding}):}
+cada lâmina consiste em um plano bidimensional ancorado na base inferior e orientado
+dinamicamente em direção à câmera por meio de transformações matriciais (Figura
+\ref{fig:billboarding}). Como a silhueta se integra ao fundo, a rotação contínua permanece
+imperceptível ao jogador, eliminando problemas de visualização lateral comuns em vegetação plana.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.38\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{scattered-planes}
+		\caption{Lâminas sem orientação.}\label{fig:billboarding:a}
+	\end{subfigure}
+	\begin{subfigure}{0.38\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{billboard}
+		\caption{Lâminas orientadas para a câmera.}\label{fig:billboarding:b}
+	\end{subfigure}
+	\caption{Orientação das lâminas em relação à câmera.}\label{fig:billboarding}
+\end{figure}
+
+\paragraph{2. Simulação de vento:}
+uma função de ruído (\textit{noise}) bidimensional, amostrada a partir da posição global
+do vértice deslocada pelo tempo e pela direção do vento, determina a intensidade do
+movimento, cuja representação pode ser vista na Figura \ref{fig:wind_noise}. O deslocamento
+é ponderado pelas coordenadas de textura (UV) para afetar apenas a extremidade superior
+das lâminas, mantendo suas bases fixas ao solo e preservando coerência global em toda a vegetação.
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\includegraphics[width=0.5\textwidth]{wind-noise}
+	\caption{Valores globais de vento derivados da função de ruído.\\ As partes brancas representam 1 e as pretas representam 0.}\label{fig:wind_noise}
+\end{figure}
+
+\paragraph{3. Variações florais:}
+para permitir a inclusão de flores --- especialmente no epílogo ---, o sistema associa
+conjuntos de texturas a pesos de probabilidade, selecionados por meio de uma função de
+ruído espacial somada a um fator aleatório de dispersão, gerando agrupamentos naturais
+em vez de distribuição puramente ruidosa. Tal comportamento é apresentado na Figura
+\ref{fig:flower_variations}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-0}
+		\caption{Fator 0}\label{fig:flower_variations:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-5}
+		\caption{Fator 5}\label{fig:flower_variations:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{variations-noise-100}
+		\caption{Fator 100}\label{fig:flower_variations:c}
+	\end{subfigure}
+	\caption{Seção de grama com diferentes fatores de dispersão.}\label{fig:flower_variations}
+\end{figure}
+
+\paragraph{4. Coloração e integração ao terreno:}
+o material aplicado ao solo combina ruído e rampa de cores para produzir três faixas
+tonais controladas. Como as lâminas compartilham essa mesma paleta, suas formas fundem-se
+ao terreno nas regiões homogêneas e revelam-se nas fronteiras de cor, gerando o
+comportamento mostrado na Figura \ref{fig:grass_albedo}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{grass-albedo}
+	\caption{Coloração final das lâminas e chão.}\label{fig:grass_albedo}
+\end{figure}
+
+\paragraph{5. Iluminação uniforme por lâmina:}
+ao invés de avaliar a iluminação por fragmento ao longo da superfície do plano --- o que
+poderia dividir uma mesma lâmina entre luz e sombra (Figura \ref{fig:grass_lighting:a})
+---, o cálculo luminoso é realizado com base na posição de origem da instância. Dessa forma,
+cada lâmina recebe luminosidade uniforme, preservando a estética simplificada (Figura
+\ref{fig:grass_lighting:b}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{grass-lighting-no-light-vertex}
+		\caption{Iluminação por fragmento.}\label{fig:grass_lighting:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{grass-lighting}
+		\caption{Iluminação por instância.}\label{fig:grass_lighting:b}
+	\end{subfigure}
+	\caption{Iluminação das lâminas de grama.}\label{fig:grass_lighting}
+\end{figure}
+
+O material das copas das árvores reutiliza a mesma estrutura base do \textit{shader} da grama,
+com duas adaptações principais além da textura específica de folha: a âncora de origem é
+deslocada para o centro do plano bidimensional e o deslocamento do vento passa a atuar sobre
+todos os vértices com coordenadas UV remapeadas do intervalo $[0, 1]$ para $[-1, 1]$ (Figura \ref{fig:tree_materials}). Esse
+ajuste faz com que as folhas oscilem rotacionalmente em torno de seu próprio centro, produzindo
+movimento orgânico nas copas.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{leave-uv}
+		\caption{Visualização das coordenadas UV da folha.}\label{fig:tree_materials:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{tree}
+		\caption{Resultado final}\label{fig:tree_materials:b}
+	\end{subfigure}
+	\caption{Construção do material das árvores.}\label{fig:tree_materials}
+\end{figure}
+
+\subsection{Material dos Cristais}
+\label{sec:material_dos_cristais}
+
+Como mencionado na Seção \ref{sec:mecanicas} durante a descrição da tesoura, os cristais aparecem nas áreas
+da caverna como objetos empurráveis em quebra-cabeças, mas também servem como elementos decorativos, recebendo
+um destaque visual.
+Para dar aos cristais uma aparência facetada e reativa ao ângulo de observação sem
+recorrer a técnicas custosas de refração ou reflexão em tempo real, o material combina
+texturas tridimensionais, transformações de normais e realces especulares
+simplificados. Sua composição divide-se nos seguintes componentes:
+
+
+\subsubsection*{Textura Voronoi 3D}
+Para reproduzir o aspecto de fraturas e faces internas, utiliza-se uma função de ruído
+Voronoi tridimensional (Figura \ref{fig:voronoi}). Esse algoritmo distribui pontos de
+referência em uma grade espacial, aplica um deslocamento aleatório a cada ponto e atribui
+a qualquer amostra no espaço o valor normalizado (entre $0$ e $1$) associado ao ponto mais
+próximo. No material dos cristais, duas camadas Voronoi em escalas distintas são sobrepostas
+para enriquecer os detalhes geométricos, e seus valores são utilizados para interpolar duas
+tonalidades base.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.36\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{voronoi-node}
+		\caption{Nó de uma textura Voronoi 2D.}\label{fig:voronoi:a}
+	\end{subfigure}
+	\begin{subfigure}{0.58\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{voronoi}
+		\caption{Aplicação da textura Voronoi 3D.}\label{fig:voronoi:b}
+	\end{subfigure}
+	\caption{Representações da textura Voronoi.}\label{fig:voronoi}
+\end{figure}
+
+\subsubsection*{Variação cromática dependente da visão}
+A fim de simular propriedades ópticas características de superfícies cristalinas, a cor
+base é modulada por uma fração da normal da superfície transformada sucessivamente pela
+matriz de modelo e pela matriz de visão. A transformação pelo modelo orienta cada face
+no espaço tridimensional, enquanto a projeção para o espaço de visão faz com que a
+coloração varie dinamicamente conforme o ângulo em que a câmera observa o cristal, como
+mostrado na Figura \ref{fig:cromatic_variation}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{color-variation-1}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{color-variation-2}
+	\end{subfigure}
+	\caption{Variação cromática em diferentes ângulos de visão.}\label{fig:cromatic_variation}
+\end{figure}
+
+\subsubsection*{Reflexos especulares facetados}
+Para gerar pontos de brilho intenso e alto contraste, calcula-se o produto escalar entre
+o vetor de direção da câmera e a normal da superfície, destacando regiões voltadas para
+o observador. A normal é modulada pela própria textura Voronoi para fragmentar o brilho
+em múltiplas faces (Figura \ref{fig:dot_light}), e um deslocamento é adicionado ao vetor
+de visão para evitar que o reflexo acompanhe a câmera de modo excessivamente rígido.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{dot-light}
+		\caption{Luz sem textura.}\label{fig:dot_light:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{dot-light-textured}
+		\caption{Luz com textura.}\label{fig:dot_light:b}
+	\end{subfigure}
+	\caption{Impacto da textura na iluminação.}\label{fig:dot_light}
+\end{figure}
+
+Por fim, o parâmetro de metalicidade (\textit{metallic}) do material é elevado para intensificar o
+contraste entre as áreas sombreadas e os realces luminosos, consolidando o aspecto final do
+cristal no cenário, exibido na Figura \ref{fig:crystal_final}.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{crystal-final}
+	\caption{Resultado final.}\label{fig:crystal_final}
+\end{figure}
+
+\subsection{\textit{God-Rays}}
+\label{sec:god_rays}
+
+Nos lugares onde o jogador obtém um novo item aparecem feixes de luz amarelos, chamados de \textit{god-rays}.
+Para simular esse fenômeno volumétrico sem
+recorrer a cálculos de alto custo computacional, adota-se uma
+aproximação baseada em geometria e \textit{shader}.
+
+Inicialmente, pirâmides de base quadrada com altura proporcionalmente muito
+superior à da base são utilizadas como geometria para os feixes. Para que se
+comportem como luz, emprega-se o modo de mistura aditiva na renderização.
+Isoladamente, porém, essa abordagem produz bordas duras, distintas do aspecto
+suave esperado (Figura \ref{fig:godray_hard}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godray-hard}
+	\caption{Resultado inicial com arestas duras.}\label{fig:godray_hard}
+\end{figure}
+
+Para suavizar as bordas, estima-se a espessura atravessada pela linha de visão
+no interior da geometria: quanto maior o percurso dentro do volume, maior a
+densidade aparente, e quanto menor o percurso, menor a visibilidade. Esse cálculo
+é obtido subtraindo-se a distância associada às faces voltadas para a câmera em
+relação àquelas com normal oposta, conforme ilustrado na
+Figura \ref{fig:godray_explanation}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godray-explanation}
+	\caption{Esquema do cálculo de espessura a partir da diferença entre faces do volume.}\label{fig:godray_explanation}
+\end{figure}
+
+Embora esse cálculo produza a suavização desejada, o uso de geometria ainda
+impede que as luzes da cena iluminem superfícies situadas no interior dos
+feixes (Figura \ref{fig:godrays_occluding}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{godrays-occluding}
+	\caption{Oclusão da iluminação interna causada pela geometria do feixe.}\label{fig:godrays_occluding}
+\end{figure}
+
+Para contornar esse problema,
+desativa-se o teste de profundidade padrão nesse \textit{shader}, permitindo que
+as luzes do cenário não sejam bloqueadas por ele. Mas, como efeito colateral, os
+feixes passam a ser renderizados sobre toda a geometria, e para corrigir isso,
+realiza-se um teste de profundidade manual no próprio \textit{shader}
+(Figura \ref{fig:godray_depth_test}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\textwidth]{godray-no-depth-test}
+		\caption{Feixes com teste de \\ profundidade padrão desabilitado.}\label{fig:godray_depth_test:with}
+	\end{subfigure}
+	\begin{subfigure}{0.4\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\textwidth]{godray-depth-test}
+		\caption{Feixes com teste de \\ profundidade manual no \textit{shader}.}\label{fig:godray_depth_test:without}
+	\end{subfigure}
+	\caption{Correção da ordem de renderização.}\label{fig:godray_depth_test}
+\end{figure}
+
+\subsection{Água}
+\label{sec:agua}
+
+A superfície da água é construída a partir da sobreposição de duas camadas de
+\textit{Perlin noise} --- uma função de ruído de gradiente que produz variações
+contínuas e orgânicas no espaço --- em escalas distintas. Cada camada desloca-se segundo uma
+direção linear comum combinada a oscilações senoidais em diferentes velocidades,
+gerando movimento contínuo e não repetitivo.
+
+Os valores resultantes de ruído, normalizados no intervalo $[0, 1]$, controlam a
+interpolação entre duas cores de entrada. Esse processo produz inicialmente uma
+transição suave com múltiplos tons intermediários, e em seguida, aplica-se a
+posterização para restringir o resultado a três tons distintos, alinhados à
+estética minimalista do jogo (Figura \ref{fig:water}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{water-in-editor}
+		\caption{Visualização do material da água no editor.}\label{fig:water:editor}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{water-in-game}
+		\caption{Aspecto final da água em execução no jogo.}\label{fig:water:game}
+	\end{subfigure}
+	\caption{Construção do visual estilizado na água.}\label{fig:water}
+\end{figure}
+
+\subsection{Posterização}
+\label{sec:posterizacao}
+
+A posterização é um efeito visual que reduz a quantidade de cores exibidas na tela, criando
+uma aparência mais estilizada e simplificada para remeter a estética de jogos antigos ---
+que possuíam paletas de cores limitadas --- (vide Figura \ref{fig:posterization-example}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-original}
+		\caption{Imagem original.}\label{fig:posterization-example:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-5-levels}
+		\caption{Nível 5 de posterização.}\label{fig:posterization-example:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-3-levels}
+		\caption{Nível 3 de posterização.}\label{fig:posterization-example:c}
+	\end{subfigure}
+	\caption{Exemplo do efeito de posterização. Fonte: \cite{posterization-example}.}\label{fig:posterization-example}
+\end{figure}
+
+No projeto, esse efeito é aplicado como um \textit{canvas shader} (\textit{shader} 2D) de
+pós-processamento, que atua sobre a imagem final renderizada antes de ser exibida na tela. Para
+alcançar esse efeito, esse programa foi implementado com as seguintes etapas:
+
+\subsubsection*{Quantização da Escala de Cor}
+
+A quantização da escala de cor é o processo de reduzir o alcance de cada canal de cor disponível em uma
+imagem, resultando em uma aparência mais estilizada e simplificada. No contexto da posterização, essa
+etapa é crucial para criar o efeito desejado e envolve mapear os valores contínuos de cada canal de cor
+(vermelho, verde e azul) para um conjunto discreto de níveis. Por exemplo, se uma imagem originalmente
+possui 256 níveis de intensidade para cada canal, a quantização pode reduzir isso para apenas 16 níveis,
+criando áreas de cor mais uniformes e menos gradientes suaves.
+
+No jogo, a quantização padrão aplicada reduz a escala de cor para 10 níveis --- esse efeito pode ser
+observado na Figura \ref{fig:posterization-levels}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-2-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 2 de posterização.}\label{fig:posterization-levels:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-10-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 10 de posterização.}\label{fig:posterization-levels:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 16 de posterização.}\label{fig:posterization-levels:c}
+	\end{subfigure}
+	\caption{Efeitos da posterização em diferentes níveis.}\label{fig:posterization-levels}
+\end{figure}
+
+\subsubsection*{Correção de Gama}
+
+A correção de gama é um processo aplicado antes e depois da quantização para ajustar a intensidade
+das cores e garantir que a posterização seja aplicada de maneira consistente, sem clarear ou escurecer
+excessivamente a imagem final.
+
+A correção de gama prévia é responsável por ajustar a claridade da imagem antes da quantização,
+enquanto a correção de gama posterior é aplicada após a quantização para escurece-la, restaurando a
+intensidade das cores.
+
+Para um efeito mais natural, a correção de gama prévia foi ajustada para 1.167 e a correção de gama
+posterior para 1.067. A influência dessas correções pode ser observada na Figura \ref{fig:gamma_correction}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-4.2-post-gamma-1.0}
+		\caption{Prévia = 4.2 \\ Pós = 1.067}\label{fig:gamma_correction:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Prévia = 1.167 \\ Pós = 1.067}\label{fig:gamma_correction:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-2.2}
+		\caption{Prévia = 1.167 \\ Pós = 2.2}\label{fig:gamma_correction:c}
+	\end{subfigure}
+	\caption{Efeitos da correção de gama em diferentes níveis.}\label{fig:gamma_correction}
+\end{figure}
+
+\subsection{\textit{Toon Phong}}
+\label{sec:toon_phong}
+
+O modelo de reflexão de \textit{Phong} é amplamente utilizado em computação
+gráfica para calcular a iluminação de superfícies combinando componentes
+difusa, especular e, em geral, ambiente (Figura \ref{fig:phong-components}). A componente difusa modela o
+espalhamento da luz em múltiplas direções a partir da normal da superfície e da
+direção da luz, característico de superfícies ásperas. Já a componente
+especular considera a posição do observador para produzir brilhos mais
+concentrados conforme o ângulo entre a direção da luz refletida e o vetor de visão.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.92\textwidth]{phong-components}
+	\caption{Modelo convencional de iluminação Phong. Fonte: \href{https://en.wikipedia.org/wiki/Phong_reflection_model}{Wikipedia}}\label{fig:phong-components}
+\end{figure}
+
+O \textit{toon phong} desenvolvido para superfícies --- como rochas --- estiliza esse
+processo a fim de conferir um aspecto mais planificado e delimitado às
+formas. Para isso, altera-se o cálculo tradicional em duas frentes principais:
+
+
+\subsubsection*{Componente Difusa}
+Em vez de empregar diretamente o valor contínuo obtido pelo produto escalar entre
+a normal da superfície e a direção da luz, o resultado é segmentado em faixas ---
+como áreas distintas de luz, penumbra e sombra --- a partir de limiares definidos.
+Para evitar transições abruptas entre essas faixas, aplica-se a função
+\textbf{\textit{smoothstep}} entre os valores dos intervalos vizinhos, suavizando
+as bordas de transição, como demonstrado na Figura \ref{fig:toon_phong_difuse}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0-close-cutoffs}
+		\caption{Limites de luz e penumbra \\ próximos, sem suavização.}\label{fig:toon_phong_difuse:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0.03-far-cutoffs}
+		\caption{Limites de luz e penumbra \\ distantes, baixa suavização.}\label{fig:toon_phong_difuse:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{blur-0.1-close-cutoffs}
+		\caption{Limites de luz e penumbra \\ próximos, suavização máxima.}\label{fig:toon_phong_difuse:c}
+	\end{subfigure}
+	\caption{Luz difusa com diferentes limites e suavização.}\label{fig:toon_phong_difuse}
+\end{figure}
+
+\subsubsection*{Componente Especular}
+Mantém-se a relação baseada no produto escalar entre a normal e a direção
+combinada de luz e visão, ascrescentando a suavização e o controle de potência
+(expoente), que regula a concentração ou a dispersão do brilho especular,
+conforme ilustrado na Figura \ref{fig:toon_phong_especular}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0-power-10}
+		\caption{Potência alta, sem suavização.}\label{fig:toon_phong_especular:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0-power-2.3}
+		\caption{Potência baixa, sem suavização.}\label{fig:toon_phong_especular:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{blur-0.5-power-8}
+		\caption{Potência média, alta suavização.}\label{fig:toon_phong_especular:c}
+	\end{subfigure}
+	\caption{Luz especular com diferentes potências e suavização.}\label{fig:toon_phong_especular}
+\end{figure}
+
+Por fim, as contribuições difusa e especular são combinadas,
+com ajuste de intensidade para cada faixa de iluminação, obtendo-se o aspecto
+estilizado final do material (Figura \ref{fig:toon_phong_final}).
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.56\textwidth]{toon-phong-final}
+	\caption{Resultado final do \textit{toon phong} aplicado à superfície.}\label{fig:toon_phong_final}
+\end{figure}
+
+\subsection{Efeitos Especiais}
+\label{sec:special_effects}
+
+O sistema de partículas é utilizado para representar efeitos visuais dinâmicos, como poeira, chuva,
+fumaça e outros elementos que enriquecem a ambientação do jogo, como os exemplificados na Figura
+\ref{fig:particle_effects}. Para criar esses efeitos, foram utilizados emissores de partículas 3D
+nativos da \textit{engine}, configurados com parâmetros específicos para cada tipo de efeito.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-explosion}
+		\caption{Efeito de explosão.}\label{fig:particle_effects:explosion}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-dust}
+		\caption{Efeito de poeira.}\label{fig:particle_effects:dust}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-firefly}
+		\caption{Efeito de vaga-lumes.}\label{fig:particle_effects:firefly}
+	\end{subfigure}
+	\caption{Diferentes efeitos especiais formados por partículas.}\label{fig:particle_effects}
+\end{figure}
+
+Visando controlar essas emissões de partículas de forma eficiente, foi desenvolvido um sistema de partículas
+que permite gerenciar a criação, manipulação e destruição dos emissores. Esse sistema permite que os efeitos
+sejam ativados e desativados conforme necessário, evitando o desperdício de recursos computacionais e
+melhorando a performance do jogo.
+
+Os emissores temporários --- como os utilizados no efeito de explosão do tatu-bolinha
+(Figura \ref{fig:particle_effects:explosion}) --- são instanciado apenas uma vez, emitindo seu efeito,
+e então são apagados depois de um tempo definido. Já os persistentes são emissores que estão sempre
+presentes no cenário, com sua emissão controlada por chamadas de função definidas no sistema de partículas.
+São exemplos de emissores persistentes os efeitos de poeira --- visível durante a corrida do jogador --- e
+dos pequenos vaga-lumes em volta do local onde o item Vaga-lume é coletado (Figura \ref{fig:particle_effects:firefly}).
+
+\subsubsection*{Efeito \textit{Billboard}}
+
+Algumas particulas ou imagens são malhas quadradas (planos). Para que essas malhas sejam sempre visíveis para o
+jogador no espaço 3D, elas precisam estar voltadas para a câmera. Essa transformação que direciona a malha
+quadrada à camera a todo momento é chamada de efeito \textit{billboard}.
+
+Certos casos precisam de apenas uma transformação básica para serem sempre visíveis na tela --- como o ícone
+que indica possível interação com objetos, representado na Figura \ref{fig:interaction_prompt} ---, porém,
+há casos em que a rotação e direção das malhas precisam ser preservadas independentemente da rotação da câmera.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.56\textwidth]{interaction-prompt}
+	\caption{\textit{Prompt} de interação.}\label{fig:interaction_prompt}
+\end{figure}
+
+Um caso especial tratado é o da chuva. As gotas caem com uma angulação específica no mundo, mas para vê-las
+corretamente é necessário que sua inclinação permaneça consistente em relação ao cenário. Desta forma, as
+partículas devem ser representadas com uma inclinação quando vistas de frente e retas quando vistas de lado.
+Porém, no \textit{billboard} normal as gotas aparecem sempre anguladas, pois rotacionam junto com a câmera.
+Para atingir então a independência desejada, é necessário um efeito de \textit{billboard} que preserve o eixo
+Y local da malha. Como a \textit{engine} não fornece tal efeito nativamente, foi implementado o
+Código \ref{prog:local_y_billboard}, apresentado em
+\href{https://www.youtube.com/watch?v=CLPzrqWsbWE}{Godot 4 Local Y Billboard} (\cite{godot-4-local-y-billboard}).
+
+\begin{programruledcaption}{Efeito de orientação para a câmera com Y local.\label{prog:local_y_billboard}}
+  \begin{lstlisting}[
+    language={Python},
+    style=wider,
+    functions={normalize, cross},
+    specialidentifiers={NODE_POSITION_WORLD, CAMERA_POSITION_WORLD, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX},
+	morekeywords={vec3, vec4},
+  ]
+	vec3 camera_to_vertex = NODE_POSITION_WORLD - CAMERA_POSITION_WORLD;
+	vec3 local_y_axis = MODEL_MATRIX[1].xyz;
+	vec4 model_matrix_x = vec4(normalize(cross(local_y_axis, camera_to_vertex)), 0.0);
+	vec4 model_matrix_y = -vec4(normalize(local_y_axis), 0.0);
+	vec4 model_matrix_z = vec4(normalize(cross(model_matrix_x.xyz, model_matrix_y.xyz)), 0.0);
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+			model_matrix_x,
+			model_matrix_y,
+			model_matrix_z,
+			MODEL_MATRIX[3]); // Scale
+  \end{lstlisting}
+\end{programruledcaption}
+
+Assim, a implementação de \textit{shader} no material da particula de chuva permitiu obter o efeito que pode ser visto
+na Figura \ref{fig:rain_billboard}, onde a inclinação das gotas é preservada em relação ao cenário,
+independentemente da rotação da câmera.
+
+\begin{figure}[htbp]
+	\centering
+	\captionsetup{justification=centering}
+	\begin{subfigure}{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{particle-rain-front}
+		\caption{Chuva vista de frente.}\label{fig:rain_billboard:a}
+	\end{subfigure}
+
+	\vspace{0.5cm}
+	
+	\begin{subfigure}{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{particle-rain-side}
+		\caption{Chuva vista de lado.}\label{fig:rain_billboard:b}
+	\end{subfigure}
+	\caption{Efeito da chuva em diferentes perspectivas \\ (figuras com contraste aumentado para melhor visualização).}\label{fig:rain_billboard}
+\end{figure}

@@ -1,0 +1,231 @@
+%!TeX root=../main.tex
+
+\chapter{Proposta}
+\label{cap:proposta}
+
+Este trabalho propõe o desenvolvimento de um jogo digital de aventura tridimensional em
+perspectiva isométrica, combinando estética \textit{low poly} estilizada com uma jogabilidade
+dinâmica focada em exploração, resolução de quebra-cabeças e combate. Na narrativa, o jogador
+controla um aventureiro que sai de sua vila para embarcar em uma jornada para restaurar a primavera,
+percorrendo diferentes regiões --- como montanhas, cavernas e florestas --- até confrontar a
+aranha que roubou a estação. Ao longo do percurso, a progressão apoia-se na obtenção de itens
+específicos que ampliam as capacidades de combeate, movimentação e interação com o ambiente,
+exigindo adaptação diante de inimigos com padrões variados de ataque. Os principais aspectos
+do projeto são abordados nas seções a seguir.
+
+\section{Câmera}
+\label{sec:camera}
+
+A visualização do ambiente de jogo adota uma perspectiva tridimensional com
+projeção ortográfica, configurada sob uma inclinação espacial de estilo
+isométrico, focando na legibilidade espacial dos cenários.
+
+Para auxiliar nesta legibilidade, diferente de abordagens tradicionais com ângulos estáticos de visualização,
+o sistema de câmera do projeto implementa um grau de liberdade de rotação
+horizontal contínua em $360^\circ$ ao redor do personagem principal. Essa rotação
+permite ao jogador girar o ponto de vista livremente para examinar cantos
+ocultos do mapa, antecipar ameaças e navegar por rotas complexas sem
+alterar a inclinação vertical fixa da projeção. Esta técnica é comumente
+encontrada em CRPGs (\textit{Computer Role-Playing Games}) isométricos modernos, como \textit{Divinity: Original Sin 2} (\cite{original-sin}).
+
+Por fim, o comportamento da câmera foi especificado para lidar com os
+desafios de oclusão inerentes à perspectiva isométrica. Ao posicionar o
+jogador atrás de estruturas altas ou elementos volumosos do cenário, a
+câmera e os sistemas visuais integrados devem garantir a manutenção do
+\textit{feedback} de localização do personagem, preservando a orientação espacial e
+a fluidez dos comandos em qualquer direção do mapa.
+
+\section{Movimentação}
+\label{sec:movimentacao}
+
+O sistema de locomoção do personagem principal foi estruturado para
+atender aos requisitos de alta velocidade e resposta imediata inerentes ao
+gênero \textit{fast-paced}. O controle de deslocamento ocorre de maneira
+omnidirecional no plano horizontal do cenário, permitindo ao jogador mover-se
+fluidamente em qualquer direção independentemente da rotação atual da
+câmera, como ilustrado na Figura \ref{fig:directions}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{wasd-1}
+		\label{fig:directions:a}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{wasd-2}
+		\label{fig:directions:b}
+	\end{subfigure}
+	\caption{O movimento segue a perspectiva, independente da orientação do personagem.}\label{fig:directions}
+\end{figure}
+
+Para garantir o dinamismo exigido pelo projeto, o conjunto de ações
+fundamentais de movimento é composto em:
+
+\begin{description}
+	\item[Deslocamento:] O personagem responde de forma
+	contínua aos comandos direcionais.
+	\item[Corrida:] O jogador dispõe de um estado de corrida
+	que aumenta a sua velocidade de locomoção pelo mapa.
+	\item[Pulo:] Mecânica de salto para permitir a navegação vertical
+	sobre as plataformas sem quebrar o fluxo contínuo de movimento.
+\end{description}
+
+Do ponto de vista de \textit{game design}, as transições entre estados de movimento
+(como a entrada e saída da corrida ou a execução de saltos) foram desenvolvidas
+com foco na conservação de momento. Em vez de travamentos ou freadas abruptas,
+o sistema de movimento preserva a energia cinética acumulada pelo jogador. Isto
+permite, por exemplo, que a velocidade obtida durante uma corrida ou um deslize
+seja transferida para o pulo. Essa continuidade física assegura que o jogador
+mantenha total controle e fluidez ao se locomover pelo ambiente.
+
+
+\section{Progressão e Mecânicas de Jogo}
+\label{sec:progressao_e_mecanicas}
+
+O jogo estrutura-se em uma progressão linear de seis fases --- um prólogo, um epílogo e quatro fases
+principais. Cada fase é composta por um ambiente diferente, e nos três primeiros estágios principais
+são introduzidos novos desafios espaciais e um item que concede ao jogador duas novas habilidades,
+expandindo tanto suas opções de exploração quanto suas opções de combate.
+
+\subsection{Fase 1 - Vilarejo (Prólogo)}
+
+Ponto inicial da jornada, onde é possível explorar o vilarejo e interagir com os habitantes.
+Não há inimigos nesta fase, permitindo que o jogador se concentre apenas em se familiarizar com
+os controles iniciais, a perspectiva e o visual do jogo. A narrativa é apresentada por meio de diálogos
+com os personagens do vilarejo, que fornecem informações sobre a história e o objetivo da aventura.
+O enredo é estabelecido de forma semelhante aos desenhos animados, com um aspecto cômico e cartunesco.
+A vila possui um visual melancólico, `sem vida', refletindo a ausência da primavera.
+
+\subsection{Fase 2 - Montanha (Mobilidade e Defesa)}
+
+Ambiente externo de alta inclinação, nesta fase é possível obter o primeiro item,
+a \textbf{Tampa}. Também é introduzido o primeiro inimigo --- o \textbf{Besouro}, que atira projéteis
+ácidos em direção ao jogador. Utilizando a tampa é possível ter acesso a duas mecânicas
+do jogo:
+
+\begin{description}
+	\item[Deslizar:] O protagonista utiliza a tampa como prancha para deslizar em superfícies
+	inclinadas, podendo se mover mais rápido ou gerar velocidade para alcançar áreas que não
+	são alcançadas normalmente.
+	\item[Bloquear:] É possível utilizar a tampa de escudo para se defender dos projéteis
+	conjurados pelos besouros a distância.
+\end{description}
+
+\subsection{Fase 3 - Caverna (Interação Física e Ataque)}
+
+Um ambiente fechado e complexo que testa a capacidade de exploração do jogador. Nele, é obtido
+o segundo item, a \textbf{Tesoura}. O inimigo apresentado nesta região é a \textbf{Formiga}, que persegue o jogador
+para mordê-lo. Com a tesoura, são aprendidas duas novas mecânicas:
+
+\begin{description}
+	\item[Empurrar:] Realizando um movimento de estocada com a tesoura, o personagem consegue
+	interagir com elementos do cenário (como empurrar pilares) para abrir novos caminhos ou
+	criar meios de se atingir um local.
+	\item[Bater:] Usando a tesoura de espada, o protagonista consegue bater nos besouros e
+	nas formigas para tentar eliminá-los e facilitar sua jornada.
+\end{description}
+
+\subsection{Fase 4 - Floresta (Controle Tático e Quebra-cabeças)}
+
+Ambiente escuro e misterioso que desafia o raciocínio lógico do jogador. Explorando esse ambiente,
+o jogador encontra o terceiro item, o \textbf{Vaga-lume}. Nesta região é introduzido o terceiro inimigo --- o
+\textbf{Tatu-bolinha}, que, ao ver o jogador, começa a rolar em sua direção, e quando entra em contato com
+alguma superfície enquanto neste estado, ele explode. Com a ajuda do vaga-lume, é possível utilizar
+agora também as duas últimas mecânicas:
+
+\begin{description}
+	\item[Iluminar:] Com seu companheiro vaga-lume, o jogador consegue iluminar áreas escuras da floresta, revelando caminhos e
+	interagindo com elementos do cenário que só podem ser ativados quando iluminados --- acendendo tochas, por exemplo.
+	\item[Paralizar:] Os inimigos não reagem bem à luz do vaga-lume, e ao serem atingidos por ela, ficam paralisados por
+	alguns segundos, permitindo que o jogador os ataque ou atravesse a área sem ser atacado. Ao paralisar o tatu-bolinha,
+	ele entra em estado de detonação sem ir em direção ao jogador, explodindo após alguns segundos, o que pode ser usado para
+	abrir caminhos.
+\end{description}
+
+\subsection{Fase 5 - Chefe (Desafio Final)}
+
+Uma arena de combate dentro de uma árvore gigante na floresta, onde o jogador enfrenta a aranha que roubou a primavera.
+A aranha possui ataques variados e exige que o jogador utilize todas as habilidades adquiridas ao longo do jogo para derrotá-la.
+O ciclo de combate é dividido em duas etapas. Na primeira é possível ver apenas suas patas enquanto a aranha tenta pisotear o
+jogador, sendo necessário utilizar o ambiente para machucá-la. Ao conseguir atingí-la duas vezes, ela passa para a segunda etapa,
+em que começa a disparar teias e é finalmente possível bater diretamente em sua cabeça. Esse ciclo se repete três vezes até que a
+aranha seja derrotada, enfim restaurando a primavera.
+
+\subsection{Fase 6 - Vilarejo (Epílogo)}
+
+Ponto final da jornada, onde o jogador retorna ao vilarejo para celebrar a restauração da primavera. A vila agora está cheia de
+vida, com cores vibrantes e flores desabrochando, refletindo o sucesso do jogador em sua missão. A narrativa é concluída com
+diálogos finais com os habitantes, que expressam sua gratidão e alegria pela volta da estação. O epílogo serve como uma recompensa
+emocional para o jogador, encerrando a história de forma satisfatória e reforçando o impacto de suas ações ao longo do jogo.
+
+\section{Estética e Efeitos Visuais}
+\label{sec:estetica_e_efeitos}
+
+O jogo possui uma identidade visual que replica a estética retrô
+baseada em \textit{pixel art} com a tridimensionalidade em estrutura \textit{low-poly},
+priorizando a limpeza geométrica, a legibilidade espacial e facilitando a
+dinâmica \textit{fast-paced}. Para alcançar esse objetivo, o projeto emprega um
+conjunto integrado de tratamentos estéticos, efeitos de superfície e pós-processamento,
+incluindo:
+
+\begin{itemize}
+	\item \textbf{Estilização de Superfícies e Materiais:} As estruturas das fases
+	(como as paredes de montanhas e cavernas) utilizam sombreamento estilizado --- como uma versão
+	cartunesca do modelo de iluminação \textit{Phong}, e posterização --- para simplificar a paleta
+	de cores e acentuar o contraste visual. Elementos de interface e ambientação contam com deslocamentos
+	de textura (\textit{texture displacement}) para prover um dinamismo gráfico na cena.
+
+	\item \textbf{Feedback Visual:} Para mitigar os desafios de visibilidade
+	inerentes à projeção isométrica, o jogo emprega recursos como áreas de transparência e
+	silhueta visível pelas paredes, garantindo que o personagem nunca fique oculto do campo de visão do jogador.
+	Além disso, sistemas de partículas integrados atuam como indicadores visuais em tempo real, fornecendo
+	\textit{feedback} claro sobre os resultados da ação do jogador ou dos inimigos (como rastros de poeira
+	enquanto corre e efeitos de atordoamento ao paralizar).
+
+	\item \textbf{Iluminação Ambiental:} Recursos de iluminação volumétrica e efeitos
+	atmosféricos direcionais como o \textit{spatial fog} são aplicados em pontos específicos dos cenários
+	para guiar a exploração e sinalizar a localização de itens ou objetivos de forma intuitiva. Além do uso
+	de técnicas de manipulação de vértices para controlar a forma como objetos são iluminados no cenário, como
+	a edição de normais de vértice na grama para garantir que a iluminação permaneça suave e consistente
+	independente do ângulo de visualização.
+
+	\item \textbf{Transições:} O uso de efeitos de pós-processamento --- como
+	a aplicação de vinhetas --- permite manipular o foco visual do jogador e induzir recursos narrativos que
+	corroborem com a imersão durante a aventura do personagem. Sendo utilizados, por exemplo, para indicar
+	passagem de tempo ou uma transição de fase sem quebra de fluxo do jogo, além de forcener uma linguagem visual
+	característica (como telas de morte inspiradas em encerramentos de desenhos animados antigos).
+\end{itemize}
+
+\section{Interface do Usuário e Configurações}
+\label{sec:interface_e_configuracoes}
+
+A interface do usuário e os sistemas de navegação foram estruturados para
+garantir acessibilidade, fluidez e controle sobre a experiência de jogo,
+mantendo a área de visualização livre de poluição visual excessiva. Para
+isso, foram implementados os seguites sistemas:
+
+\begin{itemize}
+	\item \textbf{Comunicação:} O jogo emprega janelas de
+	diálogo e caixas de texto para estruturar a interação com personagens
+	espalhados pelo vilarejo. Além disso, placas informativas integradas ao
+	ambiente exercem o papel de tutoriais, orientando o jogador
+	sobre mecânicas e comandos de forma orgânica à medida que avança em sua
+	aventura.
+	\item \textbf{Interação:} O jogo usa elementos
+	visuais dinâmicos no espaço tridimensional para orientar a exploração
+	(como avisos indicando a proximidade de itens interativos). O sistema
+	identifica automaticamente o dispositivo de entrada utilizado (teclado e
+	mouse ou controle/\textit{gamepad}), adaptando os ícones de comando exibidos na
+	tela em tempo real.
+	\item \textbf{Menu interativo:} Acessível por meio da tela de
+	pausa ou do menu principal, a interface permite ao usuário gerenciar
+	parâmetros como o volume global de áudio e o nível de pixelização
+	estética, possibilitando customizar a experiência visual conforme sua preferência.
+	\item \textbf{Dados salvos:} Integrado à arquitetura de menus, o sistema
+	de salvamento de progresso gerencia a persistência de dados, registrando marcos
+	de avanço do jogador entre as sessões de jogo, enquanto
+	o sistema de salvamento de configurações garante que o jogador não
+	precise reajustar suas preferências sempre que sair e reabrir o jogo.
+\end{itemize}

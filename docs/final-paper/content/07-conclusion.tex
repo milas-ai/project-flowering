@@ -1,0 +1,130 @@
+%!TeX root=../main.tex
+
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+Este trabalho apresentou o desenvolvimento de um jogo 3D com estética
+estilizada e perspectiva isométrica, estruturado com o objetivo de estudar
+técnicas de Computação Gráfica, \textit{level design} e jogabilidade de forma
+coesa e com bom desempenho. Ao longo do processo, o grupo acumulou aprendizados
+técnicos e organizacionais relevantes, que permitem refletir sobre a trajetória do projeto.
+
+Inicialmente, a escolha de uma perspectiva isométrica para a visão do jogo se deu pela ideia de omitir
+estruturas do horizonte, de modo a tornar os níveis mais leves refletindo o aspecto de ``desempenho eficiente''
+planejado para o jogo. Porém, essa escolha não só trouxe desafios de jogabilidade como também trouxe desafios
+para a montagem dos estágios. Para solucionar essas dificuldades, a integração dos \textit{shaders}
+foram essenciais no estabelecimento do \textit{level design} --- servindo não apenas como estilização e ambientação, mas
+também como um aprimoramento de visualização. Desta forma, percebe-se que em relação ao objetivo
+do projeto (\textbf{Aplicações de Computação Gráfica na construção de visuais estilizados, level
+design e jogabilidade para um jogo 3D}), pôde-se estabelecer uma enorme conexão entre os visuais estilizados, o
+level design e a jogabilidade, de modo que um fator não poderia existir propriamente sem a ajuda dos outros.
+
+Na confecção destes elementos, foi possível aplicar diversos conceitos adquiridos ao longo da graduação e
+aprofundar conhecimentos em temas que foram explorados apenas de maneira introdutória no curso de Ciência da Computação.
+O fundamento matemático estabelecido com álgebra linear e matrizes de transformação foi crucial para o entendimento
+da representação de elementos no espaço e como manipulá-los para alterar suas propriedades a nível de vértice e nível de
+material. Além disso, devido a natureza do projeto em grupo, os conhecimentos organizacionais e de engenharia de
+\textit{software} obtidos --- como metodologias ágeis e orientação a objetos --- foram essenciais para o desenvolvimento.
+
+\section{Dificuldades}
+\label{sec:dificuldades}
+
+Uma das principais dificuldades do projeto esteve ligada à organização inicial
+do código. Nas primeiras etapas, a estruturação mais direta acelerou o processo
+de desenvolvimento, mas a medida que novas mecânicas e sistemas foram adicionados
+fez-se necessária uma melhor modularidade na arquitetura da implementação.
+A realização de refatorações ao longo do caminho
+resolveu diversos problemas e tornou a base mais sustentável, evidenciando que
+um planejamento estrutural mais sólido desde o início teria reduzido o tempo
+gasto com ajustes posteriores.
+
+Por exemplo, a conservação de momento do deslize não funcionava
+de maneira adequada, apresentando paradas abruptas após determinado tempo e um
+comportamento inconsistente de lançamento aéreo. Esse tipo de falha foi
+difícil de resolver e só pôde ser devidamente corrigida após reorganizar melhor a estrutura do código do jogador (tarefa realizada no \href{https://github.com/milas-ai/project-flowering/pull/43}{\textit{Pull Request} \#43}).
+
+Outro desafio relevante se deu pela forma como o sistema de movimentação do
+jogador foi feito, o que dificultou a aplicação de forças externas, como um
+efeito de `repulsão' ao sofrer impactos. Essa limitação, somada ao caso
+em que o jogador decidisse permanecer estático em cima de um inimigo, expôs cenários suscetíveis a comportamentos inesperados ou
+potenciais \textit{bugs}, exigindo cuidado especial em como a interação física entre
+essas entidades afetam a jogabilidade --- e apontando uma possível melhoria para evoluções futuras do
+projeto. Um cenário encontrado ocorre quando o jogador tenta atacar um inimigo enquanto está parado em cima dele, a interação
+entre as caixas de colisão pode arremessá-lo em uma direção aleatória. Para contornar esse problema, o ataque do inimigo
+foi ajustado para alcançar a região superior do seu corpo, desestimulando o jogador a permanecer nessa posição.
+
+\section{Aprendizados}
+\label{sec:aprendizados}
+
+Ao longo do desenvolvimento, aprendemos e aplicamos diferentes técnicas 
+de computação gráfica, física, modelagem e \textit{level design} no projeto. Na área de Computação Gráfica e
+visualização, destacam-se o desenvolvimento e a adaptação de \textit{shaders} 3D e 2D --- operando
+na construção e representação geométrica (\textit{vertex shaders}), e na confecção e apresentação visual (\textit{fragment shaders});
+o uso de funções de ruído --- incluindo \textit{Perlin noise} ---, a aplicação
+de posterização e diferença entre filtros de resolução, além de conceitos de iluminação --- como ao manipular o modelo \textit{Phong} ---,
+renderização em lote e transformações matriciais --- utilizadas principalmente para ajustar comportamento de partículas.
+
+No âmbito da jogabilidade e da estruturação das fases, o trabalho envolveu
+desafios de física e movimentação de personagens, tratamento de colisões e
+decisões de \textit{level design}, como a organização de progressão pelo
+sistema chave e fechadura e a leitura espacial dos ambientes --- que junto ao aspecto isométrico integra diretamente a projeção
+da cena, a construção dos estágios e as representações de \textit{feedback} visual. Por fim, no
+quesito operacional e organizacional, o uso de controle de versão com \textit{GitHub} e a
+organização de tarefas por meio do método ágil \textit{Kanban} contribuíram para coordenar
+as entregas da equipe e manter o histórico de alterações mais rastreável.
+
+\section{Planos Futuros}
+\label{sec:planos_futuros}
+
+Como principal extensão do projeto, pretende-se incluir música e efeitos
+sonoros ao jogo. O uso de trilhas temáticas e efeitos
+associados às ações do jogador, às interações com o cenário e aos confrontos
+com inimigos tende a ampliar a imersão, o retorno sensorial e a identidade das
+fases, enriquecendo a experiência narrativa e a ambientação dos estágios.
+
+O refinamento de mecânicas e interações também é um ponto de atenção para trabalhos futuros.
+Ajustes na resposta a impactos e na interação física entre entidades --- como movimentos
+de repulsão e colisões no jogador e inimigos --- podem aprimorar a sensação de choque
+e tornar as interações mais naturais, porém exigem uma reformulação do sistema de movimentação
+dos personagens, que atualmente não permite a aplicação de forças externas de forma consistente.
+
+Algumas melhorias visuais também podem ser exploradas, como a correção e aprimoramento de
+sombreamento e iteração da luz com materiais para prevenir efeitos de iluminação indesejados --
+conforme retrados na Figura \ref{fig:shadow_artifacts}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{shadow-artifacts}
+	\caption{Os feixes escuros na parede são exemplos de inconsistências de sombra.}\label{fig:shadow_artifacts}
+\end{figure}
+
+Por fim, testes mais amplos com jogadores podem fornecer feedback valioso sobre a dificuldade,
+a curva de aprendizado e a experiência geral do jogo, permitindo ajustes minucios nos níveis,
+refinando a jogabilidade e a experiência do usuário.
+
+
+\section{Considerações Finais}
+\label{sec:consideracoes_finais}
+
+De modo geral, o resultado alcançado foi satisfatório: foi possível replicar
+a estética e a estrutura de jogos retrô com o uso das técnicas apresentadas,
+produzindo um jogo cartunesco que, tanto no aspecto visual quanto na
+narrativa, remete a desenhos animados.
+
+Durante os testes com jogadores, observou-se que o tempo de jogo foi
+consideravelmente maior do que o estimado inicialmente. Isso ocorre porque durante o processo de
+desenvolvimento, todo o cenário, a solução dos quebra-cabeças e os padrões de combate são memorizados
+por repetição, enquanto novos jogadores precisam interpretar o ambiente e descobrir as mecânicas por conta própria.
+
+Essa experiência também exemplificou um conceito conhecido em desenvolvimento de software:
+ao buscar integrar vários estilos em um só jogo, torna-se necessário
+medir prioridades e aceitar sacrifícios. Conforme discutido nos resultados,
+a presença de desafios de quebra-cabeça e combate levou a um ritmo mais
+controlado do que uma proposta puramente \textit{fast-paced}, evidenciando que
+ampliar o escopo de mecânicas exige controlar o quanto cada aspecto pode ser
+explorado sem comprometer a diversão na jogabilidade.
+
+Por fim, trabalhar em grupo permitiu que os integrantes se ajudassem ao encontrar
+dificuldades técnicas, pois cada pessoa traz uma diferente perspectiva não só para
+resolver problemas e propor abordagens de implementação, mas também para contribuir com a 
+construção da narrativa e das mecânicas que compõem o jogo. 
