@@ -81,5 +81,31 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        async function loadLatestRelease() {
+            const apiUrl = 'https://api.github.com/repos/milas-ai/project-flowering/releases/latest';
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) return;
+
+                const release = await response.json();
+                release.assets.forEach(asset => {
+                    if (asset.name.includes('windows')) {
+                        document.getElementById('dl-windows').href = asset.browser_download_url;
+                    } else if (asset.name.includes('linux')) {
+                        document.getElementById('dl-linux').href = asset.browser_download_url;
+                    } else if (asset.name.includes('macos')) {
+                        document.getElementById('dl-macos').href = asset.browser_download_url;
+                    }
+                });
+            } catch (error) {
+                console.warn('Getting latest release failed:', error);
+            }
+        }
+
+        loadLatestRelease();
+    </script>
 </body>
 </html>
