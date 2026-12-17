@@ -745,13 +745,15 @@ realiza-se um teste de profundidade manual no próprio \textit{shader}
 	\centering
 	\begin{subfigure}{0.4\textwidth}
 		\centering
+		\captionsetup{justification=centering}
 		\includegraphics[width=\textwidth]{godray-no-depth-test}
-		\caption{Feixes com teste de profundidade padrão desabilitado.}\label{fig:godray_depth_test:with}
+		\caption{Feixes com teste de \\ profundidade padrão desabilitado.}\label{fig:godray_depth_test:with}
 	\end{subfigure}
 	\begin{subfigure}{0.4\textwidth}
 		\centering
+		\captionsetup{justification=centering}
 		\includegraphics[width=\textwidth]{godray-depth-test}
-		\caption{Feixes com teste de profundidade manual no \textit{shader}.}\label{fig:godray_depth_test:without}
+		\caption{Feixes com teste de \\ profundidade manual no \textit{shader}.}\label{fig:godray_depth_test:without}
 	\end{subfigure}
 	\caption{Correção da ordem de renderização.}\label{fig:godray_depth_test}
 \end{figure}
@@ -788,6 +790,108 @@ estética minimalista do jogo (Figura \ref{fig:water}).
 
 \subsection{Posterização}
 \label{sec:posterizacao}
+
+A posterização é um efeito visual que reduz a quantidade de cores exibidas na tela, criando
+uma aparência mais estilizada e simplificada para remeter a estética de jogos antigos ---
+que possuíam paletas de cores limitadas --- (vide Figura \ref{fig:posterization-example}).
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-original}
+		\caption{Imagem original.}\label{fig:posterization-example:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-5-levels}
+		\caption{Nível 5 de posterização.}\label{fig:posterization-example:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-example-3-levels}
+		\caption{Nível 3 de posterização.}\label{fig:posterization-example:c}
+	\end{subfigure}
+	\caption{Exemplo do efeito de posterização. Fonte: \cite{posterization-example}.}\label{fig:posterization-example}
+\end{figure}
+
+No projeto, esse efeito é aplicado como um \textit{canvas shader} (\textit{shader} 2D) de
+pós-processamento, que atua sobre a imagem final renderizada antes de ser exibida na tela. Para
+alcançar esse efeito, esse programa foi implementado com as seguintes etapas:
+
+\subsubsection*{Quantização da Escala de Cor}
+
+A quantização da escala de cor é o processo de reduzir o alcance de cada canal de cor disponível em uma
+imagem, resultando em uma aparência mais estilizada e simplificada. No contexto da posterização, essa
+etapa é crucial para criar o efeito desejado e envolve mapear os valores contínuos de cada canal de cor
+(vermelho, verde e azul) para um conjunto discreto de níveis. Por exemplo, se uma imagem originalmente
+possui 256 níveis de intensidade para cada canal, a quantização pode reduzir isso para apenas 16 níveis,
+criando áreas de cor mais uniformes e menos gradientes suaves.
+
+No jogo, a quantização padrão aplicada reduz a escala de cor para 10 níveis --- esse efeito pode ser
+observado na Figura \ref{fig:posterization-levels}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-2-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 2 de posterização.}\label{fig:posterization-levels:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-10-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 10 de posterização.}\label{fig:posterization-levels:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Nível 16 de posterização.}\label{fig:posterization-levels:c}
+	\end{subfigure}
+	\caption{Efeitos da posterização em diferentes níveis.}\label{fig:posterization-levels}
+\end{figure}
+
+\subsubsection*{Correção de Gama}
+
+A correção de gama é um processo aplicado antes e depois da quantização para ajustar a intensidade
+das cores e garantir que a posterização seja aplicada de maneira consistente, sem clarear ou escurecer
+excessivamente a imagem final.
+
+A correção de gama prévia é responsável por ajustar a claridade da imagem antes da quantização,
+enquanto a correção de gama posterior é aplicada após a quantização para escurece-la, restaurando a
+intensidade das cores.
+
+Para um efeito mais natural, a correção de gama prévia foi ajustada para 1.167 e a correção de gama
+posterior para 1.067. A influência dessas correções pode ser observada na Figura \ref{fig:gamma_correction}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-4.2-post-gamma-1.0}
+		\caption{Prévia = 4.2 \\ Pós = 1.067}\label{fig:gamma_correction:a}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-1.0}
+		\caption{Prévia = 1.167 \\ Pós = 1.067}\label{fig:gamma_correction:b}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\captionsetup{justification=centering}
+		\includegraphics[width=\linewidth]{posterization-level-16-pre-gamma-1.1-post-gamma-2.2}
+		\caption{Prévia = 1.167 \\ Pós = 2.2}\label{fig:gamma_correction:c}
+	\end{subfigure}
+	\caption{Efeitos da correção de gama em diferentes níveis.}\label{fig:gamma_correction}
+\end{figure}
 
 \subsection{\textit{Toon Phong}}
 \label{sec:toon_phong}
