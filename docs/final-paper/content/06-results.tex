@@ -60,6 +60,51 @@ projeto:
 	eventuais irregularidades geométricas na própria construção dos cenários.
 \end{description}
 
+
+\section{Menu}
+\label{sec:menu}
+
+O menu principal é o ponto de entrada da aplicação. Nele você tem acesso ao início do jogo e
+às opções de configuração, ao mesmo tempo em que estabelece a identidade visual da obra.
+
+Como elemento de destaque da tela inicial, o plano de fundo exibe uma visão
+ampla e elevada do cenário renderizado em tempo real, com movimento de
+rotação contínuo (Figura \ref{fig:main_menu}). Essa apresentação dinâmica respeita a progressão do jogador:
+em vez de antecipar o próximo estágio, o menu exibe sempre a fase anterior
+concluída --- por exemplo, é exibido o prólogo ao estar na montanha, a montanha na
+caverna, a caverna na floresta e a floresta no confronto final ---, com
+exceção do prólogo e do epílogo, nos quais o próprio cenário é exibido. Dessa
+forma, o fundo reforça o senso de jornada percorrida sem revelar áreas futuras,
+aproveitando a renderização da cena para manter a interface inicial viva e
+interessante.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{menu-mountain}
+		\caption{Exibição da Montanha.}\label{fig:main_menu:mountain}
+	\end{subfigure}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{menu-epilogue}
+		\caption{Exibição do Epílogo.}\label{fig:main_menu:epilogue}
+	\end{subfigure}
+	\caption{O Menu Principal exibe estágios diferentes conforme seu progresso.}\label{fig:main_menu}
+\end{figure}
+
+A partir do menu, o jogador também pode acessar a tela de configurações (Figura \ref{fig:menu_settings}) para
+ajustar parâmetros da experiência conforme suas preferências ou condições de
+execução, mantendo a navegação organizada entre a apresentação do jogo, os
+ajustes disponíveis e a entrada nas fases.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{menu-settings}
+	\caption{O Menu de Configurações segue o comportamento do Principal.}\label{fig:menu_settings}
+\end{figure}
+
+
 \section{Jogador}
 \label{sec:jogador}
 
@@ -82,8 +127,3 @@ projeto:
 
 \section{Objetos de Cena}
 \label{sec:objetos_de_cena}
-
-
-
-\section{Menu}
-\label{sec:menu}
