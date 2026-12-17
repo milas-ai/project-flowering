@@ -982,5 +982,108 @@ estilizado final do material (Figura \ref{fig:toon_phong_final}).
 	\caption{Resultado final do \textit{toon phong} aplicado à superfície.}\label{fig:toon_phong_final}
 \end{figure}
 
-\subsection{Partículas}
-\label{sec:particulas}
+\subsection{Efeitos Especiais}
+\label{sec:special_effects}
+
+O sistema de partículas é utilizado para representar efeitos visuais dinâmicos, como poeira, chuva,
+fumaça e outros elementos que enriquecem a ambientação do jogo, como os exemplificados na Figura
+\ref{fig:particle_effects}. Para criar esses efeitos, foram utilizados emissores de partículas 3D
+nativos da \textit{engine}, configurados com parâmetros específicos para cada tipo de efeito.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-explosion}
+		\caption{Efeito de explosão.}\label{fig:particle_effects:explosion}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-dust}
+		\caption{Efeito de poeira.}\label{fig:particle_effects:dust}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{particle-firefly}
+		\caption{Efeito de vaga-lumes.}\label{fig:particle_effects:firefly}
+	\end{subfigure}
+	\caption{Diferentes efeitos especiais formados por partículas.}\label{fig:particle_effects}
+\end{figure}
+
+Visando controlar essas emissões de partículas de forma eficiente, foi desenvolvido um sistema de partículas
+que permite gerenciar a criação, manipulação e destruição dos emissores. Esse sistema permite que os efeitos
+sejam ativados e desativados conforme necessário, evitando o desperdício de recursos computacionais e
+melhorando a performance do jogo.
+
+Os emissores temporários --- como os utilizados no efeito de explosão do tatu-bolinha
+(Figura \ref{fig:particle_effects:explosion}) --- são instanciado apenas uma vez, emitindo seu efeito,
+e então são apagados depois de um tempo definido. Já os persistentes são emissores que estão sempre
+presentes no cenário, com sua emissão controlada por chamadas de função definidas no sistema de partículas.
+São exemplos de emissores persistentes os efeitos de poeira --- visível durante a corrida do jogador --- e
+dos pequenos vaga-lumes em volta do local onde o item Vaga-lume é coletado (Figura \ref{fig:particle_effects:firefly}).
+
+\subsubsection*{Efeito \textit{Billboard}}
+
+Algumas particulas ou imagens são malhas quadradas (planos). Para que essas malhas sejam sempre visíveis para o
+jogador no espaço 3D, elas precisam estar voltadas para a câmera. Essa transformação que direciona a malha
+quadrada à camera a todo momento é chamada de efeito \textit{billboard}.
+
+Certos casos precisam de apenas uma transformação básica para serem sempre visíveis na tela --- como o ícone
+que indica possível interação com objetos, representado na Figura \ref{fig:interaction_prompt} ---, porém,
+há casos em que a rotação e direção das malhas precisam ser preservadas independentemente da rotação da câmera.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.56\textwidth]{interaction-prompt}
+	\caption{\textit{Prompt} de interação.}\label{fig:interaction_prompt}
+\end{figure}
+
+Um caso especial tratado é o da chuva. As gotas caem com uma angulação específica no mundo, mas para vê-las
+corretamente é necessário que sua inclinação permaneça consistente em relação ao cenário. Desta forma, as
+partículas devem ser representadas com uma inclinação quando vistas de frente e retas quando vistas de lado.
+Porém, no \textit{billboard} normal as gotas aparecem sempre anguladas, pois rotacionam junto com a câmera.
+Para atingir então a independência desejada, é necessário um efeito de \textit{billboard} que preserve o eixo
+Y local da malha. Como a \textit{engine} não fornece tal efeito nativamente, foi implementado o
+Código \ref{prog:local_y_billboard}, apresentado em
+\href{https://www.youtube.com/watch?v=CLPzrqWsbWE}{Godot 4 Local Y Billboard} (\cite{godot-4-local-y-billboard}).
+
+\begin{programruledcaption}{Efeito de orientação para a câmera com Y local.\label{prog:local_y_billboard}}
+  \begin{lstlisting}[
+    language={Python},
+    style=wider,
+    functions={normalize, cross},
+    specialidentifiers={NODE_POSITION_WORLD, CAMERA_POSITION_WORLD, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX},
+	morekeywords={vec3, vec4},
+  ]
+	vec3 camera_to_vertex = NODE_POSITION_WORLD - CAMERA_POSITION_WORLD;
+	vec3 local_y_axis = MODEL_MATRIX[1].xyz;
+	vec4 model_matrix_x = vec4(normalize(cross(local_y_axis, camera_to_vertex)), 0.0);
+	vec4 model_matrix_y = -vec4(normalize(local_y_axis), 0.0);
+	vec4 model_matrix_z = vec4(normalize(cross(model_matrix_x.xyz, model_matrix_y.xyz)), 0.0);
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+			model_matrix_x,
+			model_matrix_y,
+			model_matrix_z,
+			MODEL_MATRIX[3]); // Scale
+  \end{lstlisting}
+\end{programruledcaption}
+
+Assim, a implementação de \textit{shader} no material da particula de chuva permitiu obter o efeito que pode ser visto
+na Figura \ref{fig:rain_billboard}, onde a inclinação das gotas é preservada em relação ao cenário,
+independentemente da rotação da câmera.
+
+\begin{figure}[htbp]
+	\centering
+	\captionsetup{justification=centering}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{particle-rain-front}
+		\caption{Chuva vista de frente.}\label{fig:rain_billboard:a}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{particle-rain-side}
+		\caption{Chuva vista de lado.}\label{fig:rain_billboard:b}
+	\end{subfigure}
+	\caption{Efeito da chuva em diferentes perspectivas \\ (figuras com contraste aumentado para melhor visualização).}\label{fig:rain_billboard}
+\end{figure}
