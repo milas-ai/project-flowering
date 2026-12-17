@@ -364,6 +364,23 @@ No cenário, pode ser usado para acender tochas (Figura \ref{fig:firefly_usage})
 	\caption{Ao acender a tocha, a névoa é dissipada.}\label{fig:firefly_usage}
 \end{figure}
 
+\subsection{Desacoplamento de Componentes}
+\label{sec:desacoplamento_de_componentes}
+
+Na Seção \ref{sec:modelagem}, foi estabelecido o uso de arquivos \texttt{.glb} para os
+modelos de personagens, uma vez que esse formato empacota diferentes dados do
+modelo, como malhas, animações e materiais. Ainda assim, existem situações em
+que é vantajoso desacoplar determinados componentes para permitir ajustes e
+manipulações específicas --- em especial, no gerenciamento e no ajuste das caixas
+de colisão associadas às entidades durante suas animações.
+
+No editor da Godot, é possível abrir o arquivo \texttt{.glb} e reimportar ou
+expor seus elementos de forma modular, permitindo manipular animações e
+propriedades vinculadas sem depender exclusivamente do pacote fechado original.
+Isso se mostra útil em momentos que exigem caixas de colisão dinâmicas, que se movem
+durante animações --- como no ataque do chefe final, em que a caixa de colisão de sua
+pata precisa seguir o movimento da animação para terminar na posição correta.
+
 \section{Progressão e \textit{Level Design}}
 \label{sec:progressao_e_level_design}
 
@@ -495,12 +512,12 @@ imperceptível ao jogador, eliminando problemas de visualização lateral comuns
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{0.45\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{scattered-planes}
 		\caption{Lâminas sem orientação.}\label{fig:billboarding:a}
 	\end{subfigure}
-	\begin{subfigure}{0.45\textwidth}
+	\begin{subfigure}{0.38\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{billboard}
 		\caption{Lâminas orientadas para a câmera.}\label{fig:billboarding:b}
@@ -517,7 +534,7 @@ das lâminas, mantendo suas bases fixas ao solo e preservando coerência global 
 \begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	\includegraphics[width=0.6\textwidth]{wind-noise}
+	\includegraphics[width=0.5\textwidth]{wind-noise}
 	\caption{Valores globais de vento derivados da função de ruído.\\ As partes brancas representam 1 e as pretas representam 0.}\label{fig:wind_noise}
 \end{figure}
 
@@ -1075,12 +1092,15 @@ independentemente da rotação da câmera.
 \begin{figure}[htbp]
 	\centering
 	\captionsetup{justification=centering}
-	\begin{subfigure}{0.45\textwidth}
+	\begin{subfigure}{0.9\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{particle-rain-front}
 		\caption{Chuva vista de frente.}\label{fig:rain_billboard:a}
 	\end{subfigure}
-	\begin{subfigure}{0.45\textwidth}
+
+	\vspace{0.5cm}
+	
+	\begin{subfigure}{0.9\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{particle-rain-side}
 		\caption{Chuva vista de lado.}\label{fig:rain_billboard:b}
