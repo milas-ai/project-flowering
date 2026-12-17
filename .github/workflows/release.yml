@@ -27,18 +27,21 @@ jobs:
 
       - name: Prepare release assets
         run: |
+          VERSION="${{ github.ref_name }}"
+          VERSION="${VERSION#v}"
           mkdir -p release_assets
           # Copy standalone Windows .exe with version name
           cp "${{ steps.export.outputs.build_directory }}/windows-x86_64/project-flowering.exe" \
-             "release_assets/project-flowering-${{ github.ref_name }}-windows-x86_64.exe"
+             "release_assets/project-flowering-${VERSION}-windows.exe"
           # Copy zipped Linux and macOS builds with version names
           cp "${{ steps.export.outputs.archive_directory }}/linux-x86_64.zip" \
-             "release_assets/project-flowering-${{ github.ref_name }}-linux-x86_64.zip"
+             "release_assets/project-flowering-${VERSION}-linux.zip"
           cp "${{ steps.export.outputs.archive_directory }}/macos.zip" \
-             "release_assets/project-flowering-${{ github.ref_name }}-macos.zip"
+             "release_assets/project-flowering-${VERSION}-macos.zip"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: Project Flowering ${{ github.ref_name }}
           files: release_assets/*
           generate_release_notes: true

@@ -136,52 +136,146 @@ h1, h2, h3 {
 
 /* Hero */
 .hero {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(circle, var(--bg-panel) 0%, var(--bg) 100%);
-  position: relative;
-  overflow: hidden;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle, var(--bg-panel) 0%, var(--bg) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 140px 20px 40px;
 }
 
 .hero::before {
-  content: '';
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--primary), transparent 90%) 0%, transparent 50%);
-  top: -50%;
-  left: -50%;
-  animation: sway 10s infinite ease-in-out;
+		content: '';
+		position: absolute;
+		width: 200%;
+		height: 200%;
+		background: radial-gradient(circle, color-mix(in srgb, var(--primary), transparent 90%) 0%, transparent 50%);
+		top: -50%;
+		left: -50%;
+		animation: sway 10s infinite ease-in-out;
 }
 
 @keyframes sway {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(50px, 50px); }
+		0%, 100% { transform: translate(0, 0); }
+		50% { transform: translate(50px, 50px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-content h1 {
-  font-size: 4rem;
-  color: var(--text);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+		font-size: 4rem;
+		color: var(--text);
+		text-transform: uppercase;
+		margin-bottom: 10px;
+		text-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
 .hero-content p {
-  color: var(--text-muted);
-  font-size: 1.2rem;
-  width: 90%;
-  max-width: 1000px;
-  margin: 0 auto 30px;
+		color: var(--text-muted);
+		font-size: 1.2rem;
+		width: 90%;
+		max-width: 1000px;
+		margin: 0 auto 30px;
 }
 
 .hero-content ul {
-  list-style: none;
-  margin-left: 20px;
-  font-size: 1.1rem;
+		list-style: none;
+		margin-left: 20px;
+		font-size: 1.1rem;
+}
+
+.hero-credits {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.hero-credits .authors {
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.hero-credits .authors span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.hero-banner {
+    width: 100%;
+    max-width: clamp(580px, 42vw, 950px);
+    max-height: 24vh;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 24px;
+}
+
+.download-section {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.download-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.download-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-game {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    background: var(--primary);
+    color: #1a1e15;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 160px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-game svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.btn-game:hover {
+    color: #1a1e15;
+    background: var(--accent-2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(242, 201, 76, 0.25);
+}
+
+#dl-macos svg {
+    transform: scale(1.2) translateY(-1px);
 }
 
 /* Proposal */
@@ -492,12 +586,28 @@ h1, h2, h3 {
     }
 
     .hero {
-        height: calc(100vh - 160px); 
-        min-height: 400px;
+        height: auto;
+        min-height: 0;
+        padding: 40px 20px;
+    }
+
+    .hero-banner {
+        max-width: 95%;
+        margin-bottom: 20px;
     }
     
     .hero-content h1 {
         font-size: 2.5rem;
+    }
+
+		.download-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .btn-game {
+        width: 100%;
     }
 
     .proposal-row, .proposal-row.reverse {
@@ -549,5 +659,28 @@ h1, h2, h3 {
 
     .main-footer {
         position: static;
+    }
+}
+
+/* Small screens tweaks */
+@media (max-height: 780px) and (min-width: 769px) {
+    .hero {
+        padding-top: 160px;
+        padding-bottom: 20px;
+    }
+
+    .hero-banner {
+        max-height: 20vh;
+        margin-bottom: 16px;
+    }
+
+    .hero-content p {
+        margin-bottom: 16px;
+        font-size: 1.05rem;
+    }
+
+    .hero-credits {
+        margin-top: 12px;
+        padding-top: 12px;
     }
 }
