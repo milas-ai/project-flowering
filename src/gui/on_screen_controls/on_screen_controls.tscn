@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c54avvfs2ce12"]
+
+[ext_resource type="Theme" uid="uid://chwg4ghnq04ed" path="res://assets/gui/base_theme.tres" id="1_1f1yv"]
+
+[node name="OnScreenControls" type="Control" unique_id=377785170]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1f1yv")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774472145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="MarginContainer" unique_id=1798739002]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+joystick_size = 300.0
+tip_size = 125.0
+clampzone_ratio = 0.67
+
+[node name="VirtualJoystick2" type="VirtualJoystick" parent="MarginContainer" unique_id=1264507953]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+joystick_size = 300.0
+tip_size = 125.0
+clampzone_ratio = 0.67
