@@ -60,6 +60,11 @@ func _process(delta: float) -> void:
 	if Input.get_connected_joypads().size() > 0:
 		_joystick_rotate(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X))
 
+	if Input.is_action_pressed("camera_left"):
+		_joystick_rotate(-0.67)
+	elif Input.is_action_pressed("camera_right"):
+		_joystick_rotate(0.67)
+
 
 func _mouse_rotate(event: InputEventMouseMotion) -> void:
 	var viewport_transform: Transform2D = get_tree().root.get_final_transform()
