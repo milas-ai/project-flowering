@@ -28,7 +28,6 @@ anti_aliasing = false
 
 [node name="MainGame" type="Node" unique_id=1025930605]
 script = ExtResource("1_tt0k7")
-debug_stage = 1
 
 [node name="GameViewport" type="SubViewportContainer" parent="." unique_id=422820909]
 unique_name_in_owner = true
@@ -96,6 +95,7 @@ size = 15.0
 
 [node name="OnScreenControls" parent="HudLayer" unique_id=377785170 instance=ExtResource("7_kumjr")]
 unique_name_in_owner = true
+process_mode = 4
 visible = false
 
 [node name="HudRoot" type="Control" parent="HudLayer" unique_id=1616494610]

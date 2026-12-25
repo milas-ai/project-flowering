@@ -33,7 +33,7 @@ func _ready() -> void:
 
 	_load_save_data()
 	_init_player()
-	
+
 	if debug_stage:
 		_current_stage_uid = stage_id_to_uid(debug_stage)
 		init_game()
@@ -284,12 +284,15 @@ func _init_controls() -> void:
 	if OS.has_feature("mobile"):
 		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
 		_on_screen_controls.show()
+		_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
 
 
 func _on_controller_layout_changed() -> void:
 	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
 		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
 		_on_screen_controls.show()
+		_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
 	else:
+		_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
 		_on_screen_controls.hide()
 		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_IGNORE
