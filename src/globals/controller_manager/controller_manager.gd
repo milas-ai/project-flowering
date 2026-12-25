@@ -8,6 +8,7 @@ enum TYPE {
 	XBOX,
 	PLAYSTATION,
 	SWITCH,
+	TOUCHSCREEN,
 }
 
 var input_lock: bool = false
@@ -21,6 +22,7 @@ var _keyboard_controller_layout := ControllerLayout.new(TYPE.KEYBOARD)
 var _xbox_controller_layout := ControllerLayout.new(TYPE.XBOX)
 var _playstation_controller_layout := ControllerLayout.new(TYPE.PLAYSTATION)
 var _switch_controller_layout := ControllerLayout.new(TYPE.SWITCH)
+var _touchscreen_controller_layout := ControllerLayout.new(TYPE.TOUCHSCREEN)
 var _current_mouse_mode: int = Input.get_mouse_mode()
 
 
@@ -41,6 +43,10 @@ func _input(event: InputEvent) -> void:
 			return
 		controller_layout = _keyboard_controller_layout
 		Input.set_mouse_mode(_current_mouse_mode)
+
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		controller_layout = _touchscreen_controller_layout
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 func set_mouse_mode(mode: int) -> void:
@@ -111,3 +117,11 @@ class ControllerLayout:
 				SLIDE = load(AssetUID.TEXTURE.UI.PROMPT.SWITCH.L)
 				STUN = load(AssetUID.TEXTURE.UI.PROMPT.SWITCH.X)
 				PUSH = load(AssetUID.TEXTURE.UI.PROMPT.SWITCH.A)
+			TYPE.TOUCHSCREEN:
+				type = TYPE.TOUCHSCREEN
+				INTERACT = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.INTERACT)
+				ATTACK = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.ATTACK)
+				BLOCK = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.BLOCK)
+				SLIDE = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.SLIDE)
+				STUN = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.STUN)
+				PUSH = load(AssetUID.TEXTURE.UI.PROMPT.TOUCHSCREEN.PUSH)
