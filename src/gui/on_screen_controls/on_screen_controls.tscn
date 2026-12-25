@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dysu72l7is2vq" path="res://assets/gui/controller_prompts/touch/push.png" id="7_akvc2"]
 [ext_resource type="Texture2D" uid="uid://dpsufsn1kf3aa" path="res://assets/gui/controller_prompts/touch/shield.png" id="8_sg53m"]
 [ext_resource type="Texture2D" uid="uid://cyvnhyh6wbqc8" path="res://assets/gui/controller_prompts/touch/slide.png" id="9_1bxfs"]
+[ext_resource type="Texture2D" uid="uid://ddpmkqavvm46b" path="res://assets/gui/controller_prompts/touch/options.png" id="9_tn6lv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nhhn2"]
 radius = 13.0
@@ -32,6 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 67
+theme_override_constants/margin_top = 67
 theme_override_constants/margin_right = 67
 theme_override_constants/margin_bottom = 67
 
@@ -116,3 +118,15 @@ texture_normal = ExtResource("8_sg53m")
 texture_pressed = ExtResource("8_sg53m")
 shape = SubResource("CircleShape2D_nhhn2")
 action = "block"
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=836102216]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="MarginContainer/Control" unique_id=1784271620]
+position = Vector2(-92, 0)
+scale = Vector2(6, 6)
+texture_normal = ExtResource("9_tn6lv")
+texture_pressed = ExtResource("9_tn6lv")
+action = "pause"
