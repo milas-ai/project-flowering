@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfxpktu2apofu"]
+
+[ext_resource type="Script" uid="uid://covp13r35k0mb" path="res://src/gui/interaction_popup/interaction_popup.gd" id="2_hprle"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kumjr"]
+radius = 0.12
+
+[node name="InteractionPopup" type="Sprite3D" unique_id=520547247]
+transform = Transform3D(5, -1.1641532e-09, 0, 1.1641532e-09, 5, 0, 0, 0, 5, 0, 0, 0)
+layers = 524288
+gi_mode = 0
+billboard = 1
+texture_filter = 0
+render_priority = 1
+script = ExtResource("2_hprle")
+
+[node name="TouchArea3D" type="Area3D" parent="." unique_id=207653981]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TouchArea3D" unique_id=205066326]
+shape = SubResource("SphereShape3D_kumjr")
+
+[connection signal="input_event" from="TouchArea3D" to="." method="_on_touch_area_3d_input_event"]
