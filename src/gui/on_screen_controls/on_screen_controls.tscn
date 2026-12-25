@@ -65,6 +65,10 @@ size_flags_vertical = 8
 joystick_size = 300.0
 tip_size = 125.0
 clampzone_ratio = 0.67
+action_left = &"camera_left"
+action_right = &"camera_right"
+action_up = &"camera_up"
+action_down = &"camera_down"
 
 [node name="JumpTouchButton" type="TouchScreenButton" parent="MarginContainer/CameraJoystick" unique_id=537516621]
 unique_name_in_owner = true
