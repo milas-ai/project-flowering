@@ -24,11 +24,16 @@ var _current_stage_uid: String
 @onready var hud_root: HudRoot = %HudRoot
 @onready var pause_root: Control = %PauseRoot
 @onready var _game_container: SubViewportContainer = %GameViewport
+@onready var _on_screen_controls: Control = %OnScreenControls
+@onready var _unscaled_viewport: SubViewportContainer = %UnscaledViewport
 
 
 func _ready() -> void:
+	ControllerManager.controller_layout_changed.connect(_on_controller_layout_changed)
+
 	_load_save_data()
 	_init_player()
+	
 	if debug_stage:
 		_current_stage_uid = stage_id_to_uid(debug_stage)
 		init_game()
@@ -82,7 +87,7 @@ func init_game(new_game: bool = false) -> void:
 		SaveManager.delete_save()
 		_current_stage_uid = SceneUID.STAGES.PROLOGUE_VILLAGE
 	await _setup_stage(_current_stage_uid)
-	ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	_init_controls()
 
 
 func position_camera_to_stage(camera_node: Node3D) -> void:
@@ -271,3 +276,20 @@ func _on_player_dead() -> void:
 	player.state_machine.transition_to("StatePlayerIdle")
 	await hud_root.animate_vignette(aspect_ratio / (4.0/3.0), 1.25)
 	ControllerManager.input_lock = false
+
+
+func _init_controls() -> void:
+	ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	if OS.has_feature("mobile"):
+		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+		_on_screen_controls.show()
+
+
+func _on_controller_layout_changed() -> void:
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
+		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+		_on_screen_controls.show()
+	else:
+		_on_screen_controls.hide()
+		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_IGNORE
