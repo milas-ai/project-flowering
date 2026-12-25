@@ -44,6 +44,13 @@ class TEXTURE:
 			class MOUSE:
 				const LEFT: String = "uid://cpfmy5ipa81sc"
 				const RIGHT: String = "uid://c4jcad03kniba"
+			class TOUCHSCREEN:
+				const INTERACT: String = "uid://dckb74orl4pq0"
+				const ATTACK: String = "uid://cpigi1ob8k2m6"
+				const PUSH: String = "uid://dysu72l7is2vq"
+				const BLOCK: String = "uid://dpsufsn1kf3aa"
+				const SLIDE: String = "uid://cyvnhyh6wbqc8"
+				const STUN: String = "uid://dx10f1gkonwrl"
 
 	class TERRAIN:
 		class SIGN:
