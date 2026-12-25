@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bi17bhvu7eoa" path="res://src/globals/main_game/pause_root.gd" id="4_77o2r"]
 [ext_resource type="PackedScene" uid="uid://bflec4vjqdtrs" path="res://src/gui/dialog_box/dialog_box.tscn" id="5_eimqg"]
 [ext_resource type="Shader" uid="uid://dgi21d1i4ys8a" path="res://src/shaders/vignette.gdshader" id="6_2ep51"]
+[ext_resource type="PackedScene" uid="uid://c54avvfs2ce12" path="res://src/gui/on_screen_controls/on_screen_controls.tscn" id="7_kumjr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fkujh"]
 shader = ExtResource("2_w4awf")
@@ -27,6 +28,7 @@ anti_aliasing = false
 
 [node name="MainGame" type="Node" unique_id=1025930605]
 script = ExtResource("1_tt0k7")
+debug_stage = 1
 
 [node name="GameViewport" type="SubViewportContainer" parent="." unique_id=422820909]
 unique_name_in_owner = true
@@ -67,6 +69,7 @@ process_mode = 3
 layer = 10
 
 [node name="UnscaledViewport" type="SubViewportContainer" parent="HudLayer" unique_id=1498961529]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -81,6 +84,7 @@ metadata/_edit_use_anchors_ = true
 [node name="SubViewport" type="SubViewport" parent="HudLayer/UnscaledViewport" unique_id=617909259]
 transparent_bg = true
 handle_input_locally = false
+physics_object_picking = true
 size = Vector2i(1600, 1200)
 render_target_update_mode = 4
 
@@ -89,6 +93,10 @@ unique_name_in_owner = true
 cull_mask = 524288
 projection = 1
 size = 15.0
+
+[node name="OnScreenControls" parent="HudLayer" unique_id=377785170 instance=ExtResource("7_kumjr")]
+unique_name_in_owner = true
+visible = false
 
 [node name="HudRoot" type="Control" parent="HudLayer" unique_id=1616494610]
 unique_name_in_owner = true
