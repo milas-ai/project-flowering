@@ -29,7 +29,8 @@ func free_main_stage_hud() -> void:
 
 func display_dialog(dialog_text: String) -> void:
 	ControllerManager.input_lock = true
-	_main_game.hide_on_screen_controls()
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
+		_main_game.hide_on_screen_controls()
 	_dialog_box.process_mode = PROCESS_MODE_INHERIT
 	_dialog_box.display_dialog(_trim_dialog_text(dialog_text))
 
@@ -94,7 +95,8 @@ func init_main_menu() -> void:
 
 func _on_dialog_box_dialog_finished() -> void:
 	_dialog_box.process_mode = PROCESS_MODE_DISABLED
-	_main_game.show_on_screen_controls()
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
+		_main_game.show_on_screen_controls()
 	ControllerManager.input_lock = false
 
 

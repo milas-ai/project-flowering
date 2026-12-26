@@ -114,15 +114,13 @@ func get_last_stage_uid() -> String:
 
 
 func show_on_screen_controls() -> void:
-	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
-		_on_screen_controls.show()
-		_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
+	_on_screen_controls.show()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
 
 
 func hide_on_screen_controls() -> void:
-	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
-		_on_screen_controls.hide()
-		_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
+	_on_screen_controls.hide()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
 
 
 func _load_stage(stage_scene_uid: String) -> void:
