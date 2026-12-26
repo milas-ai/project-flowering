@@ -1,6 +1,8 @@
 extends Control
 
 
+const RUN_THRESHOLD: float = 0.8
+
 var _is_running: bool = false
 
 @onready var _movement_joystick = %MovementJoystick
@@ -17,7 +19,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var stick_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var should_run := stick_vector.length() >= 0.9
+	var should_run := stick_vector.length() >= RUN_THRESHOLD
 	
 	if should_run != _is_running:
 		_is_running = should_run
