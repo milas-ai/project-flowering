@@ -54,7 +54,7 @@ static func language_string_to_index(language_string: StringName) -> int:
 
 func _init(data: Dictionary = {}):
 	volume.assign(data.get("volume", {"master": 100, "music": 100, "sfx": 100}))
-	retro_aspect_ratio = data.get("retro_aspect_ratio", true)
+	retro_aspect_ratio = data.get("retro_aspect_ratio", not OS.has_feature("mobile"))
 	fullscreen = data.get("fullscreen", true)
 	language = data.get("language", "pt")
 	if RenderingServer.get_current_rendering_method() != "forward_plus":
