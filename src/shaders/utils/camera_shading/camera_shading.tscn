@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b8yeugu8pl4hr"]
+
+[ext_resource type="Shader" uid="uid://dp3ojjtqy25or" path="res://src/shaders/edge_detection_mobile.gdshader" id="1_bpn5j"]
+[ext_resource type="Script" uid="uid://q0pt6bc4n2a5" path="res://src/shaders/utils/camera_shading/camera_shading.gd" id="2_4b0me"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_efbnw"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xw1uj"]
+render_priority = 0
+shader = ExtResource("1_bpn5j")
+
+[node name="CameraShading" type="MeshInstance3D" unique_id=1792886791]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_efbnw")
+surface_material_override/0 = SubResource("ShaderMaterial_xw1uj")
+script = ExtResource("2_4b0me")
