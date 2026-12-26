@@ -56,6 +56,7 @@ action_up = &"move_up"
 action_down = &"move_down"
 
 [node name="StunTouchButton" type="TouchScreenButton" parent="MarginContainer/MovementJoystick" unique_id=1303122297]
+unique_name_in_owner = true
 position = Vector2(-5, -200)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("6_bdhvo")
@@ -89,6 +90,7 @@ script = ExtResource("4_rw4gb")
 metadata/_custom_type_script = "uid://cimcyp63vtv3l"
 
 [node name="AttackTouchButton" type="TouchScreenButton" parent="MarginContainer/CameraJoystick" unique_id=1401971878]
+unique_name_in_owner = true
 position = Vector2(-40, -185)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("4_m27wy")
@@ -99,6 +101,7 @@ script = ExtResource("4_rw4gb")
 metadata/_custom_type_script = "uid://cimcyp63vtv3l"
 
 [node name="PushTouchButton" type="TouchScreenButton" parent="MarginContainer/CameraJoystick" unique_id=1376423531]
+unique_name_in_owner = true
 position = Vector2(-205, -45)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("7_akvc2")
@@ -109,6 +112,7 @@ script = ExtResource("4_rw4gb")
 metadata/_custom_type_script = "uid://cimcyp63vtv3l"
 
 [node name="SlideTouchButton" type="TouchScreenButton" parent="MarginContainer/CameraJoystick" unique_id=969780652]
+unique_name_in_owner = true
 position = Vector2(-225, 155)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("9_1bxfs")
@@ -119,6 +123,7 @@ script = ExtResource("4_rw4gb")
 metadata/_custom_type_script = "uid://cimcyp63vtv3l"
 
 [node name="BlockTouchButton" type="TouchScreenButton" parent="MarginContainer/CameraJoystick" unique_id=494038826]
+unique_name_in_owner = true
 position = Vector2(-425, 155)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("8_sg53m")
@@ -133,7 +138,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 
-[node name="TouchScreenButton" type="TouchScreenButton" parent="MarginContainer/Control" unique_id=808507740]
+[node name="OptionsTouchButton" type="TouchScreenButton" parent="MarginContainer/Control" unique_id=808507740]
 position = Vector2(-92, 0)
 scale = Vector2(6, 6)
 texture_normal = ExtResource("9_tn6lv")

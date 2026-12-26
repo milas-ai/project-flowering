@@ -4,6 +4,11 @@ extends Control
 var _is_running: bool = false
 
 @onready var _movement_joystick = %MovementJoystick
+@onready var _stun_button = %StunTouchButton
+@onready var _attack_button = %AttackTouchButton
+@onready var _push_button = %PushTouchButton
+@onready var _slide_button = %SlideTouchButton
+@onready var _block_button = %BlockTouchButton
 
 
 func _ready() -> void:
@@ -30,3 +35,20 @@ func _emit_run_action(pressed: bool) -> void:
 	input_event.action = "run"
 	input_event.pressed = pressed
 	Input.parse_input_event(input_event)
+
+
+func _on_player_update_items(items: int) -> void:
+	_stun_button.show()
+	_attack_button.show()
+	_push_button.show()
+	_slide_button.show()
+	_block_button.show()
+
+	if items < BaseStat.PLAYER.ITEMS.FIREFLY:
+		_stun_button.hide()
+	if items < BaseStat.PLAYER.ITEMS.SCISSORS:
+		_attack_button.hide()
+		_push_button.hide()
+	if items < BaseStat.PLAYER.ITEMS.BOTTLE_CAP:
+		_slide_button.hide()
+		_block_button.hide()
