@@ -112,6 +112,16 @@ func get_last_stage_uid() -> String:
 		return stage_uids[max(0, current_index - 1)]
 
 
+func show_on_screen_controls() -> void:
+	_on_screen_controls.show()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
+
+
+func hide_on_screen_controls() -> void:
+	_on_screen_controls.hide()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
+
+
 func _load_stage(stage_scene_uid: String) -> void:
 	if _current_stage:
 		_current_stage.queue_free()
@@ -234,6 +244,7 @@ func _init_player() -> void:
 		return
 
 	player.dead.connect(_on_player_dead)
+	player.update_items.connect(_on_screen_controls._on_player_update_items)
 	player.hide()
 	entity_root.add_child(player)
 
@@ -281,18 +292,18 @@ func _on_player_dead() -> void:
 func _init_controls() -> void:
 	ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
-	if OS.has_feature("mobile"):
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
 		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
-		_on_screen_controls.show()
-		_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
+		show_on_screen_controls()
 
 
 func _on_controller_layout_changed() -> void:
+	if ControllerManager.input_lock:
+		return
+
 	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
 		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
-		_on_screen_controls.show()
-		_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
+		show_on_screen_controls()
 	else:
 		_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
-		_on_screen_controls.hide()
-		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hide_on_screen_controls()
