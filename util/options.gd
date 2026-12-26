@@ -57,7 +57,10 @@ func _init(data: Dictionary = {}):
 	retro_aspect_ratio = data.get("retro_aspect_ratio", true)
 	fullscreen = data.get("fullscreen", true)
 	language = data.get("language", "pt")
-	pixelization_level = data.get("pixelization_level", 5)
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		pixelization_level = data.get("pixelization_level", 4)
+	else:
+		pixelization_level = data.get("pixelization_level", 5)
 	camera_sensitivity = data.get("camera_sensitivity", 5)
 
 

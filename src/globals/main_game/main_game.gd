@@ -29,6 +29,7 @@ var _current_stage_uid: String
 
 
 func _ready() -> void:
+	ControllerManager.input_lock = true
 	ControllerManager.controller_layout_changed.connect(_on_controller_layout_changed)
 
 	_load_save_data()

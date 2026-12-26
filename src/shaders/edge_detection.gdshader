@@ -1,9 +1,9 @@
 shader_type spatial;
 render_mode ambient_light_disabled, specular_disabled;
 
-uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
-uniform sampler2D depth_texture : hint_depth_texture, filter_linear_mipmap;
-uniform sampler2D normal_rough_texture : hint_normal_roughness_texture, filter_nearest;
+uniform sampler2D screen_texture : hint_screen_texture, filter_nearest, repeat_disable;
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest, repeat_disable;
+uniform sampler2D normal_rough_texture : hint_normal_roughness_texture, filter_nearest, repeat_disable;
 
 float linear_depth(vec2 uv, mat4 inv_projection_matrix, float zero_roughness_mask) {
 	float depth_raw = texture(depth_texture, uv).x * zero_roughness_mask;

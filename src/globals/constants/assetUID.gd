@@ -80,3 +80,7 @@ class MATERIAL:
 class MODEL:
 	class TERRAIN:
 		const GRASS: String = "uid://cdcjm0n7xi06o"
+
+
+class SHADER:
+	const EDGE_DETECTION: String = "uid://dpesg4gpgohq"
