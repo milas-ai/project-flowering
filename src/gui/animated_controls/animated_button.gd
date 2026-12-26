@@ -14,6 +14,11 @@ func _ready() -> void:
 	button_down.connect(_on_button_pressed)
 
 
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		accept_event()
+
+
 func _on_button_mouse_entered() -> void:
 	if _tween and _tween.is_valid():
 		_tween.kill()
