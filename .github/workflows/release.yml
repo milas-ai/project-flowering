@@ -21,7 +21,11 @@ jobs:
         run: echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "${{ runner.temp }}/release.keystore"
 
       - name: Set Android version
-        run: VERSION="${{ github.ref_name }}" VERSION="${VERSION#v}" sed -i "s/^version\/code=.*/version\/code=${{ github.run_number }}/" export_presets.cfg sed -i "s/^version\/name=.*/version\/name=\"${VERSION}\"/" export_presets.cfg
+        run: |
+          VERSION="${{ github.ref_name }}"
+          VERSION="${VERSION#v}"
+          sed -i "s/^version\/code=.*/version\/code=${{ github.run_number }}/" export_presets.cfg
+          sed -i "s/^version\/name=.*/version\/name=\"${VERSION}\"/" export_presets.cfg
 
       - name: Export Godot project
         id: export
@@ -55,7 +59,7 @@ jobs:
           cp "${{ steps.export.outputs.archive_directory }}/macos.zip" \
              "release_assets/project-flowering-${VERSION}-macos.zip"
           # Copy standalone Android .apk with version name
-          cp "${{ steps.export.outputs.build_directory }}/Android/project-flowering.apk" \
+          cp "${{ steps.export.outputs.build_directory }}/android/project-flowering.apk" \
              "release_assets/project-flowering-${VERSION}-android.apk"
 
       - name: Create GitHub Release
