@@ -4,6 +4,7 @@ extends Node
 
 const MOUSE_DEGREES_PER_UNIT: float = 0.0002
 const JOYSTICK_DEGREES_PER_UNIT: float = 0.001
+const MOBILE_JOYSTICK_MOVEMENT: float = 1.5
 
 signal jump_pressed
 signal push_pressed
@@ -61,9 +62,9 @@ func _process(delta: float) -> void:
 		_joystick_rotate(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X))
 
 	if Input.is_action_pressed("camera_left"):
-		_joystick_rotate(-0.67)
+		_joystick_rotate(-MOBILE_JOYSTICK_MOVEMENT)
 	elif Input.is_action_pressed("camera_right"):
-		_joystick_rotate(0.67)
+		_joystick_rotate(MOBILE_JOYSTICK_MOVEMENT)
 
 
 func _mouse_rotate(event: InputEventMouseMotion) -> void:
