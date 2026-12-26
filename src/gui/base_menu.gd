@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _on_controller_layout_changed() -> void:
 	if is_visible_in_tree():
-		if ControllerManager.controller_layout.type != ControllerManager.TYPE.KEYBOARD:
+		if not ControllerManager.controller_layout.type in [ControllerManager.TYPE.KEYBOARD, ControllerManager.TYPE.TOUCHSCREEN]:
 			focus_first_control()
 			ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		else:
