@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ctvgrtbvslypc" path="res://src/entities/character/player/player.gd" id="1_kgdbm"]
 [ext_resource type="PackedScene" uid="uid://dvdj30kmiprtu" path="res://assets/models/player/player_model.glb" id="2_wpuif"]
 [ext_resource type="Script" uid="uid://y66w2o3cq0xj" path="res://src/entities/character/character_components/hurtbox_component_3D.gd" id="3_spjpb"]
-[ext_resource type="Shader" uid="uid://dpesg4gpgohq" path="res://src/shaders/edge_detection.gdshader" id="4_txbn4"]
+[ext_resource type="PackedScene" uid="uid://b8yeugu8pl4hr" path="res://src/shaders/utils/camera_shading/camera_shading.tscn" id="4_tr6yw"]
 [ext_resource type="Script" uid="uid://st6j131vol6n" path="res://src/entities/character/player/player_components/player_input.gd" id="5_gygko"]
 [ext_resource type="Script" uid="uid://ccat8kv0r7klk" path="res://src/entities/character/player/player_components/player_state_machine.gd" id="6_833u0"]
 [ext_resource type="Script" uid="uid://ckoymk5deee6w" path="res://src/entities/character/player/player_components/state_player_idle.gd" id="7_tpoe8"]
@@ -39,14 +39,6 @@ radius = 0.47509766
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wpuif"]
 size = Vector3(6, 1, 4)
-
-[sub_resource type="QuadMesh" id="QuadMesh_efbnw"]
-flip_faces = true
-size = Vector2(2, 2)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xw1uj"]
-render_priority = 0
-shader = ExtResource("4_txbn4")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_j5k5y"]
 radius = 7.0
@@ -125,11 +117,7 @@ cull_mask = 524287
 projection = 1
 size = 15.0
 
-[node name="Shading" type="MeshInstance3D" parent="CameraPivot/MainCamera" unique_id=2084889239]
-cast_shadow = 0
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_efbnw")
-surface_material_override/0 = SubResource("ShaderMaterial_xw1uj")
+[node name="CameraShading" parent="CameraPivot/MainCamera" unique_id=1792886791 instance=ExtResource("4_tr6yw")]
 
 [node name="Input" type="Node" parent="." unique_id=1950561987]
 script = ExtResource("5_gygko")
