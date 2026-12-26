@@ -3,6 +3,7 @@ extends Character
 
 
 signal update_health(health: int)
+signal update_items(items: int)
 signal dead()
 
 var input_direction := Vector3.ZERO
@@ -91,3 +92,5 @@ func _update_items_visuals() -> void:
 	
 	if items < BaseStat.PLAYER.ITEMS.SCISSORS:
 		_scissors_node.hide()
+
+	update_items.emit(items)

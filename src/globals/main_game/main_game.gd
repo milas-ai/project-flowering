@@ -24,11 +24,16 @@ var _current_stage_uid: String
 @onready var hud_root: HudRoot = %HudRoot
 @onready var pause_root: Control = %PauseRoot
 @onready var _game_container: SubViewportContainer = %GameViewport
+@onready var _on_screen_controls: Control = %OnScreenControls
+@onready var _unscaled_viewport: SubViewportContainer = %UnscaledViewport
 
 
 func _ready() -> void:
+	ControllerManager.controller_layout_changed.connect(_on_controller_layout_changed)
+
 	_load_save_data()
 	_init_player()
+
 	if debug_stage:
 		_current_stage_uid = stage_id_to_uid(debug_stage)
 		init_game()
@@ -82,7 +87,7 @@ func init_game(new_game: bool = false) -> void:
 		SaveManager.delete_save()
 		_current_stage_uid = SceneUID.STAGES.PROLOGUE_VILLAGE
 	await _setup_stage(_current_stage_uid)
-	ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	_init_controls()
 
 
 func position_camera_to_stage(camera_node: Node3D) -> void:
@@ -105,6 +110,16 @@ func get_last_stage_uid() -> String:
 		return stage_uids[current_index]
 	else:
 		return stage_uids[max(0, current_index - 1)]
+
+
+func show_on_screen_controls() -> void:
+	_on_screen_controls.show()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_INHERIT
+
+
+func hide_on_screen_controls() -> void:
+	_on_screen_controls.hide()
+	_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
 
 
 func _load_stage(stage_scene_uid: String) -> void:
@@ -229,6 +244,7 @@ func _init_player() -> void:
 		return
 
 	player.dead.connect(_on_player_dead)
+	player.update_items.connect(_on_screen_controls._on_player_update_items)
 	player.hide()
 	entity_root.add_child(player)
 
@@ -271,3 +287,23 @@ func _on_player_dead() -> void:
 	player.state_machine.transition_to("StatePlayerIdle")
 	await hud_root.animate_vignette(aspect_ratio / (4.0/3.0), 1.25)
 	ControllerManager.input_lock = false
+
+
+func _init_controls() -> void:
+	ControllerManager.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
+		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+		show_on_screen_controls()
+
+
+func _on_controller_layout_changed() -> void:
+	if ControllerManager.input_lock:
+		return
+
+	if ControllerManager.controller_layout.type == ControllerManager.TYPE.TOUCHSCREEN:
+		_unscaled_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+		show_on_screen_controls()
+	else:
+		_on_screen_controls.process_mode = Control.PROCESS_MODE_DISABLED
+		hide_on_screen_controls()

@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://bhaqfy24k7nbp" path="res://assets/gui/options_menu/grabber/grabber_highlight.png" id="3_lvwp7"]
 [ext_resource type="FontFile" uid="uid://5fhu45ae6gll" path="res://assets/fonts/Moirai_One/MoiraiOne-Regular.ttf" id="3_whmtg"]
 [ext_resource type="FontFile" uid="uid://cir1fbbmf7yoa" path="res://assets/fonts/Tiny5/Tiny5-Regular.ttf" id="7_r42jx"]
+[ext_resource type="Texture2D" uid="uid://bca61m10kmof7" path="res://assets/gui/controller_prompts/touch/joystick_ring.png" id="10_kr06p"]
+[ext_resource type="Texture2D" uid="uid://ddykqdvutkn3n" path="res://assets/gui/controller_prompts/touch/joystick_tip.png" id="11_svkcg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bh28n"]
 texture = ExtResource("1_bh28n")
@@ -67,6 +69,18 @@ base_font = ExtResource("3_whmtg")
 base_font = ExtResource("1_jo68l")
 baseline_offset = -0.06
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_avgnd"]
+texture = ExtResource("10_kr06p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_324ys"]
+texture = ExtResource("11_svkcg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uvkuv"]
+texture = ExtResource("10_kr06p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_846kx"]
+texture = ExtResource("11_svkcg")
+
 [sub_resource type="FontVariation" id="FontVariation_xk5be"]
 base_font = ExtResource("7_r42jx")
 variation_embolden = -0.14
@@ -116,3 +130,7 @@ OptionButton/styles/pressed_mirrored = SubResource("StyleBoxTexture_6iqqx")
 TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
 TooltipLabel/font_sizes/font_size = 24
 TooltipLabel/fonts/font = SubResource("FontVariation_jo68l")
+VirtualJoystick/styles/normal_joystick = SubResource("StyleBoxTexture_avgnd")
+VirtualJoystick/styles/normal_tip = SubResource("StyleBoxTexture_324ys")
+VirtualJoystick/styles/pressed_joystick = SubResource("StyleBoxTexture_uvkuv")
+VirtualJoystick/styles/pressed_tip = SubResource("StyleBoxTexture_846kx")
